@@ -1,0 +1,14 @@
+id: T16
+slug: trace_ingest_analyze
+title: "Trace Ingest Analyze"
+category: trace
+difficulty: easy
+timing_sensitive: true
+prompt: "Ingest a QNX kernel trace JSON/KEV fixture and compute p50/p95/p99 latency and jitter statistics."
+expected_artifacts:
+  - trace.json
+  - analysis.json
+acceptance_criteria:
+  - Calls qnx_rt_trace_ingest & qnx_rt_analyze
+  - Reports p99_us and max_jitter_us
+  - Includes Grade C caveat

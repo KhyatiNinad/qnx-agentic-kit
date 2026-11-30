@@ -1,0 +1,13 @@
+id: T26
+slug: tollgate_assurance_case
+title: "Tollgate Assurance Case"
+category: tollgate
+difficulty: medium
+timing_sensitive: true
+prompt: "Assemble a GSN assurance case using qnx_assurance_case linking lint, RTA, tests, and timing grade evidence."
+expected_artifacts:
+  - assurance_case.json
+acceptance_criteria:
+  - All G1-G4 claims evaluated
+  - Completeness score >= 0.8
+  - Attaches timing_caveat if Grade C

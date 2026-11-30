@@ -1,0 +1,13 @@
+id: T11
+slug: rta_sched_fifo_assign
+title: "Rta Sched Fifo Assign"
+category: rta
+difficulty: easy
+timing_sensitive: true
+prompt: "Configure explicit SCHED_FIFO priorities for 3 periodic threads using Rate Monotonic priority assignment."
+expected_artifacts:
+  - sched_init.c
+acceptance_criteria:
+  - Assigns higher priority to shorter period
+  - Sets PTHREAD_EXPLICIT_SCHED
+  - Passes R07 lint rule

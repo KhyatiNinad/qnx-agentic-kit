@@ -1,0 +1,66 @@
+# Canonical Harness Registry for QNX Agentic Kit
+# Defines supported AI agent harnesses, their tiers, and primary configuration files.
+
+harnesses:
+  claude:
+    name: "Claude Code"
+    tier: 1
+    description: "Anthropic Claude Code CLI & plugin marketplace"
+    hook_format: "json_settings"
+    config_dir: ".claude"
+    mcp_config: "claude_desktop_config.json"
+    bench_runner_cmd: "claude -p '{prompt}' --mcp-config {mcp_config}"
+
+  cursor:
+    name: "Cursor"
+    tier: 1
+    description: "Cursor AI IDE and background agent"
+    hook_format: "hooks_json"
+    config_dir: ".cursor"
+    mcp_config: ".cursor/mcp.json"
+    bench_runner_cmd: "cursor-agent --headless --prompt '{prompt}'"
+
+  codex:
+    name: "OpenAI Codex CLI"
+    tier: 1
+    description: "Codex terminal CLI harness"
+    hook_format: "shell_only"
+    config_dir: ".codex"
+    mcp_config: ".codex/mcp.json"
+    bench_runner_cmd: "codex exec --prompt '{prompt}'"
+
+  copilot:
+    name: "GitHub Copilot"
+    tier: 1
+    description: "GitHub Copilot CLI and VS Code Agent integration"
+    hook_format: "github_hooks"
+    config_dir: ".github/hooks"
+    mcp_config: ".vscode/settings.json"
+    bench_runner_cmd: "gh copilot --prompt '{prompt}'"
+
+  antigravity:
+    name: "Google Antigravity"
+    tier: 1
+    description: "Antigravity Agent Platform (native AGY plugin and MCP execution)"
+    hook_format: "agy_plugin"
+    config_dir: ".gemini/config/plugins"
+    mcp_config: "mcp_servers.json"
+    bench_runner_cmd: "agy run --prompt '{prompt}'"
+
+  opencode:
+    name: "OpenCode"
+    tier: 2
+    description: "OpenCode community markdown skills engine"
+    hook_format: "none"
+    config_dir: ".opencode/skills"
+    mcp_config: "none"
+    bench_runner_cmd: ""
+
+  gemini-cli:
+    name: "Gemini CLI"
+    tier: 2
+    description: "Google Gemini developer CLI"
+    hook_format: "none"
+    config_dir: ".gemini"
+    mcp_config: "gemini_mcp.json"
+    bench_runner_cmd: ""

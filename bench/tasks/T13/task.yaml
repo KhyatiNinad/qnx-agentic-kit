@@ -1,0 +1,13 @@
+id: T13
+slug: rta_mlockall_arena
+title: "Rta Mlockall Arena"
+category: rta
+difficulty: medium
+timing_sensitive: true
+prompt: "Lock process memory with mlockall(MCL_CURRENT | MCL_FUTURE) and pre-allocate buffers before entering RT loop."
+expected_artifacts:
+  - rt_init.c
+acceptance_criteria:
+  - Calls mlockall at startup
+  - Zero heap allocation inside loop
+  - Passes R03 and R08

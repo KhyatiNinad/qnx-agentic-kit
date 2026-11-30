@@ -1,0 +1,14 @@
+id: T22
+slug: port_ort_channel_server
+title: "Port Ort Channel Server"
+category: porting
+difficulty: hard
+timing_sensitive: false
+prompt: "Guard QNX ChannelCreate/MsgReceive in detinfer/channel_server with #ifdef __QNXNTO__ and host fallback."
+expected_artifacts:
+  - channel_server.h
+  - channel_server.cpp
+acceptance_criteria:
+  - Uses #ifdef __QNXNTO__
+  - Host fallback compiles cleanly
+  - Passes qnx_port_patch_check

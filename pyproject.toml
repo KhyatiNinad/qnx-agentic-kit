@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qnx_agentic_kit"
+version = "0.1.0"
+description = "Deterministic Agent Harness, MCP Server, Multi-Harness Adapters, and Real-Time Evidence Stack for QNX 8.0"
+readme = "README.md"
+authors = [{ name = "QNX Harness Adapter Team" }]
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = [
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+mcp = [
+    "mcp>=1.0.0",
+]
+dev = [
+    "pytest>=7.0.0",
+]
+
+[project.scripts]
+qak = "qak.__main__:main"
+qnx-kit-server = "mcp.qnx_kit_server.server:main"
+
+[tool.setuptools.packages.find]
+where = ["cli", "."]
+include = ["qak*", "mcp*", "harnesses*"]

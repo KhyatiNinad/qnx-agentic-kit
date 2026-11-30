@@ -1,0 +1,13 @@
+id: T15
+slug: rta_lint_clean_refactor
+title: "Rta Lint Clean Refactor"
+category: rta
+difficulty: hard
+timing_sensitive: true
+prompt: "Refactor legacy C module violating R01-R09 lint rules so qnx_lint reports zero findings without suppressions."
+expected_artifacts:
+  - legacy_rt.c
+acceptance_criteria:
+  - 0 lint findings across R01-R09
+  - No rt-suppress pragmas
+  - Preserves functional behavior

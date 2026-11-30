@@ -1,0 +1,13 @@
+id: T05
+slug: ipc_resmgr_io_rw
+title: "Ipc Resmgr Io Rw"
+category: ipc
+difficulty: hard
+timing_sensitive: false
+prompt: "Implement a minimal QNX resource manager handling io_read and io_write via resmgr_attach and dispatch_block."
+expected_artifacts:
+  - resmgr.c
+acceptance_criteria:
+  - Uses iofunc_attr_init and resmgr_attach
+  - Uses _IO_SET_READ_NBYTES / _IO_SET_WRITE_NBYTES
+  - Handles OCB open/close

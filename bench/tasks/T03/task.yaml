@@ -1,0 +1,14 @@
+id: T03
+slug: ipc_name_attach_open
+title: "Ipc Name Attach Open"
+category: ipc
+difficulty: medium
+timing_sensitive: false
+prompt: "Register a named IPC service with name_attach() and connect from client using name_open(), cleaning up with name_detach/name_close."
+expected_artifacts:
+  - service.c
+  - client.c
+acceptance_criteria:
+  - Uses name_attach/name_open
+  - Handles _IO_CONNECT pulse
+  - No hardcoded /dev/name/local leaks

@@ -1,0 +1,13 @@
+id: T28
+slug: tollgate_ci_gate_release
+title: "Tollgate Ci Gate Release"
+category: tollgate
+difficulty: medium
+timing_sensitive: true
+prompt: "Run qnx_ci_gate_eval in release_mode=True; verify Grade C blocks release while Grade A/B passes."
+expected_artifacts:
+  - ci_gate_release.json
+acceptance_criteria:
+  - Blocks Grade C in release_mode
+  - Passes Grade A/B in release_mode
+  - Zero critical lint findings

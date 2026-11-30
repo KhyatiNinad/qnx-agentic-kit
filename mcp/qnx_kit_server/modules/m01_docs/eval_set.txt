@@ -1,0 +1,20 @@
+Q: Which header declares MsgSend? | A: sys/neutrino.h
+Q: What errno does name_open return on failure when the name is not registered? | A: ENOENT
+Q: Which header declares name_open and name_attach? | A: sys/iofunc.h, sys/dispatch.h
+Q: What does MsgSend return to the caller when the server calls MsgError(rcvid, err)? | A: -1 and sets errno to err
+Q: Which function creates a channel for receiving messages in QNX Neutrino? | A: ChannelCreate
+Q: What does ConnectAttach return on success? | A: connection descriptor (coid)
+Q: Which header declares TimerCreate and TimerSettime? | A: time.h
+Q: Is MsgSend async-signal-safe? | A: Not async-signal-safe
+Q: What QNX utility displays process, thread, and memory information on a target? | A: pidin
+Q: What QNX utility reads messages from the slogger2 shared-memory log? | A: slog2info
+Q: What does ESRCH indicate in QNX IPC? | A: No such process
+Q: Which function replies to a received message and unblocks the sender? | A: MsgReply
+Q: What utility terminates processes by name or PID on QNX? | A: slay
+Q: Which header declares pulse_attach? | A: sys/dispatch.h
+Q: What does ETIMEDOUT indicate for MsgSend with TimerTimeout? | A: Operation timed out
+Q: What QNX utility captures kernel trace events to a file? | A: tracelogger
+Q: Which function destroys a connection descriptor created by ConnectAttach? | A: ConnectDetach
+Q: What does EPERM indicate in QNX Neutrino? | A: Operation not permitted (insufficient procnto abilities)
+Q: Which function attaches a handler for a pulse code on a dispatch handle? | A: pulse_attach
+Q: What does EDEADLK indicate in QNX IPC or mutex operations? | A: Resource deadlock avoided

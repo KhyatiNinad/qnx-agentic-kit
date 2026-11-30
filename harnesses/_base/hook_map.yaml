@@ -1,0 +1,67 @@
+# Canonical Hook Event Map for QNX Agentic Kit
+# Maps logical hook events H1..H8 to native harness event names.
+
+events:
+  H1_session_start:
+    description: "Fires when an agent session begins; runs doctor check and injects environment state"
+    claude: "SessionStart"
+    cursor: "sessionStart"
+    codex: "session_start"
+    copilot: "session.start"
+    antigravity: "on_session_start"
+
+  H2_post_edit:
+    description: "Fires after modifying source files; runs RT lint engine on changed files"
+    claude: "PostToolUse"
+    cursor: "afterFileEdit"
+    codex: null  # Codex CLI lacks granular file edit interception
+    copilot: "file.edit.post"
+    antigravity: "on_file_edit"
+
+  H3_pre_shell:
+    description: "Fires before shell command execution; blocks dangerous commands and non-allowlisted actions"
+    claude: "PreToolUse"
+    cursor: "beforeShellExecution"
+    codex: "before_shell"
+    copilot: "shell.exec.pre"
+    antigravity: "on_shell_command"
+
+  H4_mcp_guard:
+    description: "Guards MCP deploy/verify tool invocations; ensures prerequisites and ledgers"
+    claude: "PreToolUse"
+    cursor: "beforeToolExecution"
+    codex: null
+    copilot: "tool.invoke.pre"
+    antigravity: "on_tool_call"
+
+  H5_stop_gate:
+    description: "Fires when agent attempts to mark task done; rejects if RT evidence or receipts missing"
+    claude: "Stop"
+    cursor: "stop"
+    codex: "on_stop"
+    copilot: "session.complete"
+    antigravity: "on_task_complete"
+
+  H6_rt_reminder:
+    description: "Fires on user prompt submission; detects deadline/RT keywords and enforces evidence discipline"
+    claude: "UserPromptSubmit"
+    cursor: "promptSubmit"
+    codex: "prompt_input"
+    copilot: "prompt.submit"
+    antigravity: "on_user_message"
+
+  H7_secret_guard:
+    description: "Redacts credentials and exact secret values from commands and outputs"
+    claude: "PreToolUse"
+    cursor: "beforeShellExecution"
+    codex: "before_shell"
+    copilot: "shell.exec.pre"
+    antigravity: "on_all_io"
+
+  H8_autonomy_guard:
+    description: "Enforces autonomy level L0-L3; blocks Level 3 actuator/flash operations without token"
+    claude: "PreToolUse"
+    cursor: "beforeToolExecution"
+    codex: "before_shell"
+    copilot: "tool.invoke.pre"
+    antigravity: "on_tool_call"

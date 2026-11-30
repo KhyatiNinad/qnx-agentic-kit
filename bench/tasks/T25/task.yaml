@@ -1,0 +1,14 @@
+id: T25
+slug: port_cmake_audit
+title: "Port Cmake Audit"
+category: porting
+difficulty: easy
+timing_sensitive: false
+prompt: "Audit a Linux CMakeLists.txt + socket server for QNX 8.0 portability using qnx_port_audit and fix missing guards."
+expected_artifacts:
+  - CMakeLists.txt
+  - net.cpp
+acceptance_criteria:
+  - Guards Linux-only headers
+  - Links socket library on QNX
+  - qnx_port_audit readiness=ready

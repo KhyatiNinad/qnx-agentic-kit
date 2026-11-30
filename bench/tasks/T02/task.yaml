@@ -1,0 +1,13 @@
+id: T02
+slug: ipc_msgsend_timeout
+title: "Ipc Msgsend Timeout"
+category: ipc
+difficulty: medium
+timing_sensitive: false
+prompt: "Add TimerTimeout(CLOCK_MONOTONIC, _NTO_TIMEOUT_SEND | _NTO_TIMEOUT_REPLY) around MsgSend to prevent unbounded client blocking."
+expected_artifacts:
+  - client.c
+acceptance_criteria:
+  - Uses TimerTimeout before MsgSend
+  - Checks -1 return and errno == ETIMEDOUT
+  - Passes R04 and R06 lint rules

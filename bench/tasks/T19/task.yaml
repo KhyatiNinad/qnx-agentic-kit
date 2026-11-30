@@ -1,0 +1,14 @@
+id: T19
+slug: trace_hogs_starvation
+title: "Trace Hogs Starvation"
+category: trace
+difficulty: medium
+timing_sensitive: true
+prompt: "Analyze hogs CPU output with qnx_hogs_top to detect a runaway thread starving lower-priority workers."
+expected_artifacts:
+  - hogs.txt
+  - hogs_report.json
+acceptance_criteria:
+  - Calls qnx_hogs_top
+  - Flags consumer >50% CPU
+  - Identifies PID and %hog

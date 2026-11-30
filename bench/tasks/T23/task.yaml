@@ -1,0 +1,14 @@
+id: T23
+slug: port_llama_frame_queue
+title: "Port Llama Frame Queue"
+category: porting
+difficulty: medium
+timing_sensitive: false
+prompt: "Implement bounded ring-buffer FrameQueue for llama-multimodal/vlm_server that drops oldest frame on overflow."
+expected_artifacts:
+  - frame_queue.h
+  - frame_queue.cpp
+acceptance_criteria:
+  - Fixed capacity ring buffer
+  - Drop-oldest overflow policy
+  - Thread-safe under std::mutex

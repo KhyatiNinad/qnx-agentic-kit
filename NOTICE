@@ -1,0 +1,42 @@
+QNX Agentic Dev Kit
+Copyright 2026 QNX Harness Adapter Contributors
+
+Licensed under the Apache License, Version 2.0 (the "License");
+see LICENSE for the full license text.
+
+---
+
+Third-party components:
+
+1. PyYAML
+   Source:  https://github.com/yaml/pyyaml
+   Licence: MIT License
+   Used by: qak CLI (pyproject.toml: pyyaml>=6.0).
+
+2. mcp (Model Context Protocol Python SDK)
+   Source:  https://github.com/modelcontextprotocol/python-sdk
+   Licence: MIT License
+   Used by: qnx-kit MCP server (optional dependency: mcp>=1.0.0).
+   Not required for CLI-only install.
+
+3. pytest
+   Source:  https://github.com/pytest-dev/pytest
+   Licence: MIT License
+   Used by: dev test runner (optional dev dependency).
+
+4. ONNX Runtime 1.24.4
+   Source:  https://github.com/microsoft/onnxruntime
+   Licence: MIT License
+   Consumed as QNX APK (onnxruntime 1.24.4-r0); not compiled from source.
+   This repository does not include ONNX Runtime source or binaries.
+
+5. llama.cpp
+   Source:  https://github.com/ggml-org/llama.cpp
+   Licence: MIT License
+   Consumed as QNX APK (llama.cpp 0.0.9006-r1); not compiled from source.
+
+QNX is a descriptive term only. Not affiliated with or endorsed by
+BlackBerry Limited or QNX Software Systems.
+
+TIMING NOTE: All benchmark figures were obtained on QEMU x86_64 emulation
+(Grade C). They are relative measurements only — not hardware-grade.

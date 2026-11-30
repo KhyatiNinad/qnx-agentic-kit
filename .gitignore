@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Model weights (never commit)
+*.onnx
+*.onnx_data
+*.gguf

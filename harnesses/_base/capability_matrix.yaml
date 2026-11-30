@@ -1,0 +1,78 @@
+# Capability Matrix for Agent Harnesses supported by QNX Agentic Kit
+
+claude:
+  tier: 1
+  has_mcp: true
+  mcp_transport: "stdio"
+  has_edit_hooks: true
+  has_shell_hooks: true
+  has_stop_hook: true
+  has_plugin_marketplace: true
+  has_slash_commands: true
+  headless_bench_support: true
+
+cursor:
+  tier: 1
+  has_mcp: true
+  mcp_transport: "stdio"
+  has_edit_hooks: true
+  has_shell_hooks: true
+  has_stop_hook: true
+  has_plugin_marketplace: true
+  has_slash_commands: true
+  headless_bench_support: true
+
+codex:
+  tier: 1
+  has_mcp: true
+  mcp_transport: "stdio"
+  has_edit_hooks: false
+  has_shell_hooks: true
+  has_stop_hook: true
+  has_plugin_marketplace: true
+  has_slash_commands: true
+  headless_bench_support: true
+
+copilot:
+  tier: 1
+  has_mcp: true
+  mcp_transport: "stdio"
+  has_edit_hooks: true
+  has_shell_hooks: true
+  has_stop_hook: true
+  has_plugin_marketplace: true
+  has_slash_commands: true
+  headless_bench_support: true
+
+antigravity:
+  tier: 1
+  has_mcp: true
+  mcp_transport: "stdio"
+  has_edit_hooks: true
+  has_shell_hooks: true
+  has_stop_hook: true
+  has_plugin_marketplace: true
+  has_slash_commands: true
+  headless_bench_support: true
+
+opencode:
+  tier: 2
+  has_mcp: false
+  mcp_transport: "none"
+  has_edit_hooks: false
+  has_shell_hooks: false
+  has_stop_hook: false
+  has_plugin_marketplace: false
+  has_slash_commands: false
+  headless_bench_support: false
+
+gemini-cli:
+  tier: 2
+  has_mcp: true
+  mcp_transport: "stdio"
+  has_edit_hooks: false
+  has_shell_hooks: false
+  has_stop_hook: false
+  has_plugin_marketplace: false
+  has_slash_commands: false
+  headless_bench_support: false

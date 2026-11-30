@@ -1,0 +1,26 @@
+{
+  "benchmark": "W1_RT_SEEDED_FAULTS",
+  "rules_covered": ["R03", "R07", "R08"],
+  "cases": [
+    {
+      "path": "good/servo_control_good.c",
+      "expect_clean": true,
+      "expected_rules": []
+    },
+    {
+      "path": "bad/servo_r03_malloc.c",
+      "expect_clean": false,
+      "expected_rules": ["R03"]
+    },
+    {
+      "path": "bad/servo_r07_nosched.c",
+      "expect_clean": false,
+      "expected_rules": ["R07"]
+    },
+    {
+      "path": "bad/servo_r08_nomlock.c",
+      "expect_clean": false,
+      "expected_rules": ["R08"]
+    }
+  ]
+}

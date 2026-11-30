@@ -1,0 +1,13 @@
+id: T04
+slug: ipc_pulse_notification
+title: "Ipc Pulse Notification"
+category: ipc
+difficulty: medium
+timing_sensitive: false
+prompt: "Deliver asynchronous notifications from a worker thread to a channel server using MsgSendPulse with SIGEV_PULSE."
+expected_artifacts:
+  - pulse_worker.c
+acceptance_criteria:
+  - Initializes SIGEV_PULSE_INIT
+  - Uses MsgSendPulse at bounded priority
+  - Checks return status

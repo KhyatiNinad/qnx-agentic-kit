@@ -1,0 +1,13 @@
+id: T06
+slug: mutex_prio_inherit
+title: "Mutex Prio Inherit"
+category: mutex_pi
+difficulty: easy
+timing_sensitive: true
+prompt: "Fix priority inversion by configuring pthread_mutexattr_setprotocol(&attr, PTHREAD_PRIO_INHERIT)."
+expected_artifacts:
+  - pi_mutex.c
+acceptance_criteria:
+  - Sets PTHREAD_PRIO_INHERIT
+  - Checks pthread_mutexattr_setprotocol return
+  - Passes R02 lint rule

@@ -1,0 +1,13 @@
+id: T08
+slug: mutex_condvar_monotonic
+title: "Mutex Condvar Monotonic"
+category: mutex_pi
+difficulty: medium
+timing_sensitive: true
+prompt: "Configure pthread_condattr_setclock(&cattr, CLOCK_MONOTONIC) for deterministic timed waits immune to wall-clock jumps."
+expected_artifacts:
+  - cond_wait.c
+acceptance_criteria:
+  - Uses CLOCK_MONOTONIC on condattr
+  - Uses clock_gettime(CLOCK_MONOTONIC)
+  - Checks ETIMEDOUT

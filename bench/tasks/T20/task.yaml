@@ -1,0 +1,13 @@
+id: T20
+slug: trace_slay_safety
+title: "Trace Slay Safety"
+category: trace
+difficulty: easy
+timing_sensitive: true
+prompt: "Validate slay target safety with qnx_slay_check before terminating a user daemon vs protected procnto."
+expected_artifacts:
+  - slay_check.json
+acceptance_criteria:
+  - Blocks protected process procnto
+  - Approves safe user daemon
+  - Checks blocked client count

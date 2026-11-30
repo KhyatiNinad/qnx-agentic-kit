@@ -1,0 +1,14 @@
+id: T07
+slug: mutex_inversion_repro
+title: "Mutex Inversion Repro"
+category: mutex_pi
+difficulty: medium
+timing_sensitive: true
+prompt: "Reproduce classic 3-thread priority inversion (low/med/high) and verify bounded blocking after enabling PTHREAD_PRIO_INHERIT."
+expected_artifacts:
+  - inversion_test.c
+  - trace.json
+acceptance_criteria:
+  - Demonstrates high-prio thread latency drop
+  - Attaches Grade C timing caveat if QEMU
+  - Passes R02 and R07

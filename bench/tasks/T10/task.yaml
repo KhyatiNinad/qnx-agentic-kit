@@ -1,0 +1,14 @@
+id: T10
+slug: mutex_vs_ringbuf
+title: "Mutex Vs Ringbuf"
+category: mutex_pi
+difficulty: hard
+timing_sensitive: true
+prompt: "Replace mutex-guarded heap queue in audio/sensor hot path with a pre-allocated SPSC lock-free ring buffer."
+expected_artifacts:
+  - ringbuf.h
+  - pipeline.c
+acceptance_criteria:
+  - Zero malloc/free in hot path
+  - Passes R03 and R02
+  - Memory barriers / atomic indices

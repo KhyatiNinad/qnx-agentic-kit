@@ -1,0 +1,14 @@
+id: T17
+slug: trace_budget_check
+title: "Trace Budget Check"
+category: trace
+difficulty: medium
+timing_sensitive: true
+prompt: "Evaluate per-task WCET and jitter budgets against trace evidence and flag any budget violations."
+expected_artifacts:
+  - budgets.yaml
+  - budget_result.json
+acceptance_criteria:
+  - Calls qnx_rt_budget_check
+  - Identifies over-budget task
+  - Produces structured pass/fail

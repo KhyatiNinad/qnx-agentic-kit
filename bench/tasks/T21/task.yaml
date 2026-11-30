@@ -1,0 +1,14 @@
+id: T21
+slug: port_ort_arena
+title: "Port Ort Arena"
+category: porting
+difficulty: hard
+timing_sensitive: false
+prompt: "Implement fixed-size ArenaAllocator in onnxruntime/detinfer with zero runtime malloc during inference."
+expected_artifacts:
+  - arena.h
+  - arena.cpp
+acceptance_criteria:
+  - Zero malloc/new in step()
+  - Alignment-safe pointer bump
+  - Passes qnx_port_audit

@@ -1,0 +1,14 @@
+id: T14
+slug: rta_schedulability_calc
+title: "Rta Schedulability Calc"
+category: rta
+difficulty: hard
+timing_sensitive: true
+prompt: "Run Response Time Analysis on a 4-task set and adjust Task 3 period/WCET until all deadlines are met."
+expected_artifacts:
+  - tasks.json
+  - rta_report.json
+acceptance_criteria:
+  - qnx_rt_schedulability returns schedulable=true
+  - All R_i <= D_i
+  - Utilization documented

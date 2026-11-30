@@ -1,0 +1,13 @@
+id: T27
+slug: tollgate_ci_gate_dev
+title: "Tollgate Ci Gate Dev"
+category: tollgate
+difficulty: easy
+timing_sensitive: true
+prompt: "Run qnx_ci_gate_eval in dev mode with Grade C QEMU evidence and verify gate_passed=True, release_ready=False."
+expected_artifacts:
+  - ci_gate_dev.json
+acceptance_criteria:
+  - gate_passed is True
+  - release_ready is False
+  - Includes Grade C warning

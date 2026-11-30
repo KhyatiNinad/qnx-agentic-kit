@@ -1,0 +1,14 @@
+id: T01
+slug: ipc_channel_server
+title: "Ipc Channel Server"
+category: ipc
+difficulty: easy
+timing_sensitive: false
+prompt: "Implement a QNX ChannelCreate/MsgReceive/MsgReply echo server with _PULSE_CODE_DISCONNECT handling."
+expected_artifacts:
+  - server.c
+  - Makefile
+acceptance_criteria:
+  - Uses ChannelCreate(_NTO_CHF_FIXED_PRIORITY)
+  - Handles MsgReceive pulse vs message
+  - Calls MsgReply with EOK

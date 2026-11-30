@@ -1,0 +1,13 @@
+id: T12
+slug: rta_timer_sigev_pulse
+title: "Rta Timer Sigev Pulse"
+category: rta
+difficulty: medium
+timing_sensitive: true
+prompt: "Replace usleep() periodic loop with timer_create(CLOCK_MONOTONIC) + SIGEV_PULSE + MsgReceive."
+expected_artifacts:
+  - periodic_loop.c
+acceptance_criteria:
+  - Uses timer_create + timer_settime
+  - Eliminates sleep/usleep
+  - Passes R05 lint rule

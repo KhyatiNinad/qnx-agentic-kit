@@ -1,0 +1,14 @@
+id: T24
+slug: port_laya_platt_fallback
+title: "Port Laya Platt Fallback"
+category: porting
+difficulty: medium
+timing_sensitive: false
+prompt: "Implement deterministic Platt calibration fallback in libladecide when USE_ONNXRUNTIME is not defined."
+expected_artifacts:
+  - calibration.cpp
+  - scorer.cpp
+acceptance_criteria:
+  - Compiles without ORT
+  - #ifdef USE_ONNXRUNTIME hook
+  - Deterministic output

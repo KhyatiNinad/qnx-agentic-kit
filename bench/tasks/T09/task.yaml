@@ -1,0 +1,13 @@
+id: T09
+slug: mutex_lock_hierarchy
+title: "Mutex Lock Hierarchy"
+category: mutex_pi
+difficulty: hard
+timing_sensitive: true
+prompt: "Resolve AB-BA deadlock between two IPC worker threads by enforcing strict lock ordering and trylock diagnostics."
+expected_artifacts:
+  - lock_order.c
+acceptance_criteria:
+  - Consistent lock acquisition order
+  - Zero deadlock under stress test
+  - Checks pthread_mutex_lock return

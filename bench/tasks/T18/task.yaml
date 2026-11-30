@@ -1,0 +1,14 @@
+id: T18
+slug: trace_pidin_triage
+title: "Trace Pidin Triage"
+category: trace
+difficulty: medium
+timing_sensitive: true
+prompt: "Parse pidin snapshot using qnx_pidin_parse to identify SCHED_OTHER threads and MUTEX-blocked chains."
+expected_artifacts:
+  - pidin.txt
+  - triage.json
+acceptance_criteria:
+  - Calls qnx_pidin_parse
+  - Lists blocked threads and warnings
+  - Recommends SCHED_FIFO / PI fix
