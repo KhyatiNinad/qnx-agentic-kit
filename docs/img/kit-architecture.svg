@@ -1,101 +1,164 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family="Inter, Segoe UI, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0b1220"/>
-      <stop offset="100%" stop-color="#111a2e"/>
+    <!-- Bright professional ambient mesh background -->
+    <linearGradient id="bg-mesh" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="48%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#f0fdf4"/>
     </linearGradient>
-    <linearGradient id="cardBlue" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#172542"/>
-      <stop offset="100%" stop-color="#111c33"/>
+
+    <!-- Soft ambient radial orbs -->
+    <radialGradient id="orb-sky" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb-amber" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb-mint" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb-indigo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Frosted glass surfaces -->
+    <linearGradient id="glass-white" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.62"/>
     </linearGradient>
-    <linearGradient id="cardTeal" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#112c38"/>
-      <stop offset="100%" stop-color="#0c2029"/>
+    <linearGradient id="glass-chip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#f8fafc" stop-opacity="0.82"/>
     </linearGradient>
-    <linearGradient id="cardAmber" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#2c2214"/>
-      <stop offset="100%" stop-color="#1f180e"/>
+    <linearGradient id="glass-amber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#fef3c7" stop-opacity="0.68"/>
     </linearGradient>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    <linearGradient id="glass-teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0fdfa" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#ccfbf1" stop-opacity="0.68"/>
+    </linearGradient>
+    <linearGradient id="glass-mint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ecfdf5" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#d1fae5" stop-opacity="0.68"/>
+    </linearGradient>
+
+    <filter id="glass-shadow" x="-6%" y="-10%" width="112%" height="128%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <filter id="chip-shadow" x="-6%" y="-10%" width="112%" height="128%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.05"/>
+    </filter>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
     </marker>
-    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
     </marker>
   </defs>
 
-  <rect width="1200" height="620" rx="16" fill="url(#bg)"/>
+  <!-- Canvas + Orbs -->
+  <rect width="1200" height="620" rx="18" fill="url(#bg-mesh)"/>
+  <circle cx="160" cy="110" r="210" fill="url(#orb-sky)"/>
+  <circle cx="1030" cy="120" r="220" fill="url(#orb-indigo)"/>
+  <circle cx="260" cy="360" r="220" fill="url(#orb-amber)"/>
+  <circle cx="940" cy="480" r="240" fill="url(#orb-mint)"/>
 
   <!-- Title -->
-  <text x="600" y="42" text-anchor="middle" fill="#f8fafc" font-size="22" font-weight="700">QNX Agentic Dev Kit (qnx-agentic-kit) — Complete Stack Architecture</text>
-  <text x="600" y="66" text-anchor="middle" fill="#94a3b8" font-size="13">7 AI Harnesses · 8 Deterministic Hooks · 53 Hardened MCP Tools · C Target Runner · GDB/MI2 Provenance · .kev RTA · SHA-256 Ledger</text>
+  <text x="600" y="42" text-anchor="middle" fill="#0f172a" font-size="22" font-weight="700" letter-spacing="-0.3">QNX Agentic Dev Kit (qnx-agentic-kit) — Complete Stack Architecture</text>
+  <text x="600" y="66" text-anchor="middle" fill="#475569" font-size="13" font-weight="500">7 AI Harnesses · 8 Deterministic Hooks · 53 Hardened MCP Tools · C Target Runner · GDB/MI2 Provenance · .kev RTA · SHA-256 Ledger</text>
 
   <!-- Layer 1: Harnesses -->
-  <rect x="40" y="92" width="1120" height="92" rx="12" fill="url(#cardBlue)" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="64" y="118" fill="#60a5fa" font-size="12" font-weight="700" letter-spacing="1">LAYER 1 · MULTI-HARNESS ADAPTERS (qak install --client all)</text>
-  <g font-size="13" font-weight="600" fill="#e2e8f0" text-anchor="middle">
-    <rect x="64" y="132" width="142" height="36" rx="8" fill="#1e293b" stroke="#475569"/>
+  <g filter="url(#glass-shadow)">
+    <rect x="40" y="92" width="1120" height="92" rx="14" fill="url(#glass-white)" stroke="#bae6fd" stroke-width="1.5"/>
+    <rect x="41" y="93" width="1118" height="90" rx="13" fill="none" stroke="#ffffff" stroke-opacity="0.88" stroke-width="1"/>
+  </g>
+  <rect x="58" y="104" width="6" height="16" rx="3" fill="#0284c7"/>
+  <text x="72" y="117" fill="#0369a1" font-size="12" font-weight="700" letter-spacing="0.6">LAYER 1 · MULTI-HARNESS ADAPTERS (qak install --client all)</text>
+  <g filter="url(#chip-shadow)" font-size="13" font-weight="600" fill="#1e293b" text-anchor="middle">
+    <rect x="64" y="132" width="142" height="36" rx="9" fill="url(#glass-chip)" stroke="#e2e8f0"/>
     <text x="135" y="155">Claude Code</text>
-    <rect x="218" y="132" width="142" height="36" rx="8" fill="#1e293b" stroke="#475569"/>
+    <rect x="218" y="132" width="142" height="36" rx="9" fill="url(#glass-chip)" stroke="#e2e8f0"/>
     <text x="289" y="155">Cursor</text>
-    <rect x="372" y="132" width="142" height="36" rx="8" fill="#1e293b" stroke="#475569"/>
+    <rect x="372" y="132" width="142" height="36" rx="9" fill="url(#glass-chip)" stroke="#e2e8f0"/>
     <text x="443" y="155">Codex CLI</text>
-    <rect x="526" y="132" width="142" height="36" rx="8" fill="#1e293b" stroke="#475569"/>
+    <rect x="526" y="132" width="142" height="36" rx="9" fill="url(#glass-chip)" stroke="#e2e8f0"/>
     <text x="597" y="155">GitHub Copilot</text>
-    <rect x="680" y="132" width="142" height="36" rx="8" fill="#1e293b" stroke="#475569"/>
+    <rect x="680" y="132" width="142" height="36" rx="9" fill="url(#glass-chip)" stroke="#e2e8f0"/>
     <text x="751" y="155">Antigravity</text>
-    <rect x="834" y="132" width="142" height="36" rx="8" fill="#1e293b" stroke="#475569"/>
+    <rect x="834" y="132" width="142" height="36" rx="9" fill="url(#glass-chip)" stroke="#e2e8f0"/>
     <text x="905" y="155">OpenCode</text>
-    <rect x="988" y="132" width="148" height="36" rx="8" fill="#1e293b" stroke="#475569"/>
+    <rect x="988" y="132" width="148" height="36" rx="9" fill="url(#glass-chip)" stroke="#e2e8f0"/>
     <text x="1062" y="155">Gemini CLI</text>
   </g>
 
   <!-- Arrows Layer 1 -> Layer 2 -->
-  <line x1="320" y1="184" x2="320" y2="214" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="880" y1="184" x2="880" y2="214" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="320" y1="184" x2="320" y2="213" stroke="#0284c7" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <line x1="880" y1="184" x2="880" y2="213" stroke="#0284c7" stroke-width="2.2" marker-end="url(#arrow)"/>
 
   <!-- Layer 2 Left: Hooks & Skills -->
-  <rect x="40" y="218" width="540" height="148" rx="12" fill="url(#cardAmber)" stroke="#f59e0b" stroke-width="1.5"/>
-  <text x="64" y="244" fill="#fbbf24" font-size="12" font-weight="700" letter-spacing="1">LAYER 2A · EDIT-LOOP POLICY HOOKS (H1–H8) &amp; SKILLS</text>
-  <text x="64" y="268" fill="#fef3c7" font-size="13" font-weight="600">• H1 Session Doctor · H2 Post-Edit RT Lint (R01–R09, F1=1.000)</text>
-  <text x="64" y="290" fill="#fef3c7" font-size="13" font-weight="600">• H3 Pre-Shell Injection &amp; $QNX_TARGET Git Guard · H4 MCP Guard</text>
-  <text x="64" y="312" fill="#fef3c7" font-size="13" font-weight="600">• H5 Stop-Gate Receipt · H6 RT Reminder · H7 Secret Redactor</text>
-  <text x="64" y="334" fill="#fef3c7" font-size="13" font-weight="600">• H8 L0–L3 Autonomy + Single-Use HMAC-SHA256 Nonces (qak approve)</text>
-  <text x="64" y="354" fill="#fcd34d" font-size="12">14 Canonical Skills (incl. qnx-aports) · 4 Specialist Subagents</text>
+  <g filter="url(#glass-shadow)">
+    <rect x="40" y="218" width="540" height="148" rx="14" fill="url(#glass-amber)" stroke="#fcd34d" stroke-width="1.5"/>
+    <rect x="41" y="219" width="538" height="146" rx="13" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1"/>
+  </g>
+  <rect x="58" y="231" width="6" height="16" rx="3" fill="#d97706"/>
+  <text x="72" y="244" fill="#b45309" font-size="12" font-weight="700" letter-spacing="0.5">LAYER 2A · EDIT-LOOP POLICY HOOKS (H1–H8) &amp; SKILLS</text>
+  <text x="64" y="268" fill="#1e293b" font-size="13" font-weight="600">• H1 Session Doctor · H2 Post-Edit RT Lint (R01–R09, F1=1.000)</text>
+  <text x="64" y="290" fill="#1e293b" font-size="13" font-weight="600">• H3 Pre-Shell Injection &amp; $QNX_TARGET Git Guard · H4 MCP Guard</text>
+  <text x="64" y="312" fill="#1e293b" font-size="13" font-weight="600">• H5 Stop-Gate Receipt · H6 RT Reminder · H7 Secret Redactor</text>
+  <text x="64" y="334" fill="#1e293b" font-size="13" font-weight="600">• H8 L0–L3 Autonomy + Single-Use HMAC-SHA256 Nonces (qak approve)</text>
+  <text x="64" y="354" fill="#92400e" font-size="12" font-weight="600">14 Canonical Skills (incl. qnx-aports) · 4 Specialist Subagents</text>
 
   <!-- Layer 2 Right: CLI & Ledger -->
-  <rect x="610" y="218" width="550" height="148" rx="12" fill="url(#cardTeal)" stroke="#14b8a6" stroke-width="1.5"/>
-  <text x="634" y="244" fill="#2dd4bf" font-size="12" font-weight="700" letter-spacing="1">LAYER 2B · ZERO-DEP CLI &amp; CRYPTOGRAPHIC EVIDENCE (qak)</text>
-  <text x="634" y="268" fill="#ccfbf1" font-size="13" font-weight="600">• qak doctor / install / lint / config / approve / attest</text>
-  <text x="634" y="290" fill="#ccfbf1" font-size="13" font-weight="600">• SHA-256 Hash-Chained Ledger (~/.qnx_kit/ledger.jsonl)</text>
-  <text x="634" y="312" fill="#ccfbf1" font-size="13" font-weight="600">• Offline Evidence Packaging: qak scrub · bundle · replay (Zip Slip safe)</text>
-  <text x="634" y="334" fill="#ccfbf1" font-size="13" font-weight="600">• QNX-Bench Evaluation Suite: 30 Tasks × 7 Harnesses (report_matrix.py)</text>
-  <text x="634" y="354" fill="#5eead4" font-size="12">Pure Python 3.10+ Stdlib Core (CLI &amp; Hooks zero third-party deps)</text>
+  <g filter="url(#glass-shadow)">
+    <rect x="610" y="218" width="550" height="148" rx="14" fill="url(#glass-teal)" stroke="#5eead4" stroke-width="1.5"/>
+    <rect x="611" y="219" width="548" height="146" rx="13" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1"/>
+  </g>
+  <rect x="628" y="231" width="6" height="16" rx="3" fill="#0d9488"/>
+  <text x="642" y="244" fill="#0f766e" font-size="12" font-weight="700" letter-spacing="0.5">LAYER 2B · ZERO-DEP CLI &amp; CRYPTOGRAPHIC EVIDENCE (qak)</text>
+  <text x="634" y="268" fill="#1e293b" font-size="13" font-weight="600">• qak doctor / install / lint / config / approve / attest</text>
+  <text x="634" y="290" fill="#1e293b" font-size="13" font-weight="600">• SHA-256 Hash-Chained Ledger (~/.qnx_kit/ledger.jsonl)</text>
+  <text x="634" y="312" fill="#1e293b" font-size="13" font-weight="600">• Offline Evidence Packaging: qak scrub · bundle · replay (Zip Slip safe)</text>
+  <text x="634" y="334" fill="#1e293b" font-size="13" font-weight="600">• QNX-Bench Evaluation Suite: 30 Tasks × 7 Harnesses (report_matrix.py)</text>
+  <text x="634" y="354" fill="#0f766e" font-size="12" font-weight="600">Pure Python 3.10+ Stdlib Core (CLI &amp; Hooks zero third-party deps)</text>
 
   <!-- Arrows Layer 2 -> Layer 3 -->
-  <line x1="320" y1="366" x2="320" y2="396" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="880" y1="366" x2="880" y2="396" stroke="#34d399" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <line x1="320" y1="366" x2="320" y2="395" stroke="#0284c7" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <line x1="880" y1="366" x2="880" y2="395" stroke="#059669" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
 
   <!-- Layer 3: MCP Server -->
-  <rect x="40" y="400" width="540" height="184" rx="12" fill="url(#cardBlue)" stroke="#38bdf8" stroke-width="1.5"/>
-  <text x="64" y="426" fill="#38bdf8" font-size="12" font-weight="700" letter-spacing="1">LAYER 3 · HARDENED MCP SERVER (qnx-kit · 53 TOOLS)</text>
-  <text x="64" y="452" fill="#e0f2fe" font-size="13" font-weight="600">• Protocol: ToolAnnotations, outputSchema, structuredContent, Cancel</text>
-  <text x="64" y="474" fill="#e0f2fe" font-size="13" font-weight="600">• Security: QAK_WORKSPACE Confinement, check_build_args, Allowlists</text>
-  <text x="64" y="496" fill="#e0f2fe" font-size="13" font-weight="600">• Toolchain: Auto qnxsdp-env.sh, -fdiagnostics-format=json, ELF IDs</text>
-  <text x="64" y="518" fill="#e0f2fe" font-size="13" font-weight="600">• Analysis: 36+ Porting Rules (M7), IFS/Secpol (M8), ORT/Decision (M9)</text>
-  <text x="64" y="540" fill="#e0f2fe" font-size="13" font-weight="600">• Evidence: .kev Ingest, 6 Trace Analyses, Fixed-Priority RTA, Grade A/B/C</text>
-  <text x="64" y="564" fill="#7dd3fc" font-size="12">All 53 handlers verified by qnx_tool_audit() + jsonschema contracts</text>
+  <g filter="url(#glass-shadow)">
+    <rect x="40" y="400" width="540" height="184" rx="14" fill="url(#glass-white)" stroke="#bae6fd" stroke-width="1.5"/>
+    <rect x="41" y="401" width="538" height="182" rx="13" fill="none" stroke="#ffffff" stroke-opacity="0.88" stroke-width="1"/>
+  </g>
+  <rect x="58" y="413" width="6" height="16" rx="3" fill="#0284c7"/>
+  <text x="72" y="426" fill="#0369a1" font-size="12" font-weight="700" letter-spacing="0.5">LAYER 3 · HARDENED MCP SERVER (qnx-kit · 53 TOOLS)</text>
+  <text x="64" y="452" fill="#1e293b" font-size="13" font-weight="600">• Protocol: ToolAnnotations, outputSchema, structuredContent, Cancel</text>
+  <text x="64" y="474" fill="#1e293b" font-size="13" font-weight="600">• Security: QAK_WORKSPACE Confinement, check_build_args, Allowlists</text>
+  <text x="64" y="496" fill="#1e293b" font-size="13" font-weight="600">• Toolchain: Auto qnxsdp-env.sh, -fdiagnostics-format=json, ELF IDs</text>
+  <text x="64" y="518" fill="#1e293b" font-size="13" font-weight="600">• Analysis: 36+ Porting Rules (M7), IFS/Secpol (M8), ORT/Decision (M9)</text>
+  <text x="64" y="540" fill="#1e293b" font-size="13" font-weight="600">• Evidence: .kev Ingest, 6 Trace Analyses, Fixed-Priority RTA, Grade A/B/C</text>
+  <text x="64" y="564" fill="#0369a1" font-size="12" font-weight="600">All 53 handlers verified by qnx_tool_audit() + jsonschema contracts</text>
 
   <!-- Layer 4: Target -->
-  <rect x="640" y="400" width="520" height="184" rx="12" fill="#13221c" stroke="#10b981" stroke-width="1.5"/>
-  <text x="664" y="426" fill="#34d399" font-size="12" font-weight="700" letter-spacing="1">LAYER 4 · QNX OS 8.0 TARGETS (QEMU · SSH AMI/BOARD · SERIAL)</text>
-  <text x="664" y="452" fill="#d1fae5" font-size="13" font-weight="600">• qnx_kit_run (C Helper): setpgid, waitid(WNOWAIT), POSIX Deadline</text>
-  <text x="664" y="474" fill="#d1fae5" font-size="13" font-weight="600">• Content-Addressed /tmp/qnx_kit/apps/&lt;sha256&gt;/ (Zero ETXTBSY)</text>
-  <text x="664" y="496" fill="#d1fae5" font-size="13" font-weight="600">• Dumper Pulse (DCMD_DUMPER_*) + GNU Build-ID + nto*-gdb MI2</text>
-  <text x="664" y="518" fill="#d1fae5" font-size="13" font-weight="600">• /proc/&lt;pid&gt;/ctl Safe Stop · O_NOFOLLOW File Ops · pidin &amp; slog2 JSON</text>
-  <text x="664" y="540" fill="#d1fae5" font-size="13" font-weight="600">• tracelogger -&gt; .kev -&gt; traceprinter + qnx_rt_probe.c Cyclic Jitter</text>
-  <text x="664" y="564" fill="#6ee7b7" font-size="12">Offline ReplayDriver mirrors target ops in CI without QEMU or SDP</text>
+  <g filter="url(#glass-shadow)">
+    <rect x="640" y="400" width="520" height="184" rx="14" fill="url(#glass-mint)" stroke="#6ee7b7" stroke-width="1.5"/>
+    <rect x="641" y="401" width="518" height="182" rx="13" fill="none" stroke="#ffffff" stroke-opacity="0.88" stroke-width="1"/>
+  </g>
+  <rect x="658" y="413" width="6" height="16" rx="3" fill="#059669"/>
+  <text x="672" y="426" fill="#047857" font-size="12" font-weight="700" letter-spacing="0.5">LAYER 4 · QNX OS 8.0 TARGETS (QEMU · SSH AMI/BOARD · SERIAL)</text>
+  <text x="664" y="452" fill="#1e293b" font-size="13" font-weight="600">• qnx_kit_run (C Helper): setpgid, waitid(WNOWAIT), POSIX Deadline</text>
+  <text x="664" y="474" fill="#1e293b" font-size="13" font-weight="600">• Content-Addressed /tmp/qnx_kit/apps/&lt;sha256&gt;/ (Zero ETXTBSY)</text>
+  <text x="664" y="496" fill="#1e293b" font-size="13" font-weight="600">• Dumper Pulse (DCMD_DUMPER_*) + GNU Build-ID + nto*-gdb MI2</text>
+  <text x="664" y="518" fill="#1e293b" font-size="13" font-weight="600">• /proc/&lt;pid&gt;/ctl Safe Stop · O_NOFOLLOW File Ops · pidin &amp; slog2 JSON</text>
+  <text x="664" y="540" fill="#1e293b" font-size="13" font-weight="600">• tracelogger -&gt; .kev -&gt; traceprinter + qnx_rt_probe.c Cyclic Jitter</text>
+  <text x="664" y="564" fill="#047857" font-size="12" font-weight="600">Offline ReplayDriver mirrors target ops in CI without QEMU or SDP</text>
 
   <!-- Arrow MCP <-> Target -->
-  <line x1="580" y1="492" x2="636" y2="492" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+  <line x1="580" y1="492" x2="634" y2="492" stroke="#059669" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
 </svg>
