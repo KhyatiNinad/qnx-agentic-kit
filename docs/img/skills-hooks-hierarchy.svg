@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 700" width="1280" height="700" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="bg-sh" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="50%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#f5f3ff"/>
+    </linearGradient>
+    <radialGradient id="orb-sh1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb-sh2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb-sh3" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb-sh4" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#c084fc" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="glass-root-sh" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#dbeafe" stop-opacity="0.78"/>
+    </linearGradient>
+    <linearGradient id="glass-card-sh" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.64"/>
+    </linearGradient>
+    <linearGradient id="glass-amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#fef3c7" stop-opacity="0.76"/>
+    </linearGradient>
+    <linearGradient id="glass-emerald" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ecfdf5" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#d1fae5" stop-opacity="0.76"/>
+    </linearGradient>
+    <linearGradient id="glass-indigo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eef2ff" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#e0e7ff" stop-opacity="0.76"/>
+    </linearGradient>
+    <linearGradient id="glass-purple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#faf5ff" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#f3e8ff" stop-opacity="0.76"/>
+    </linearGradient>
+
+    <filter id="sh-shadow" x="-6%" y="-10%" width="112%" height="128%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-sh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="700" rx="18" fill="url(#bg-sh)"/>
+  <circle cx="170" cy="390" r="230" fill="url(#orb-sh1)"/>
+  <circle cx="480" cy="400" r="230" fill="url(#orb-sh2)"/>
+  <circle cx="800" cy="400" r="230" fill="url(#orb-sh3)"/>
+  <circle cx="1110" cy="390" r="230" fill="url(#orb-sh4)"/>
+
+  <!-- Root Node -->
+  <g filter="url(#sh-shadow)">
+    <rect x="330" y="22" width="620" height="58" rx="14" fill="url(#glass-root-sh)" stroke="#93c5fd" stroke-width="1.8"/>
+    <rect x="331" y="23" width="618" height="56" rx="13" fill="none" stroke="#ffffff" stroke-opacity="0.9" stroke-width="1"/>
+  </g>
+  <text x="640" y="48" text-anchor="middle" fill="#0f172a" font-size="17" font-weight="700">Canonical Skills (14) · Policy Hooks (H1–H8) · Commands (8) · Agents (4)</text>
+  <text x="640" y="68" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="600">Single Canonical Source → Rendered Across All 7 AI Harnesses via `qak install`</text>
+
+  <!-- Tree Connectors -->
+  <path d="M 640 80 L 640 104 M 165 104 L 1115 104" stroke="#94a3b8" stroke-width="2" fill="none"/>
+  <line x1="165" y1="104" x2="165" y2="127" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr-sh)"/>
+  <line x1="482" y1="104" x2="482" y2="127" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr-sh)"/>
+  <line x1="798" y1="104" x2="798" y2="127" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr-sh)"/>
+  <line x1="1115" y1="104" x2="1115" y2="127" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr-sh)"/>
+
+  <!-- COLUMN 1: Policy Hooks (H1-H8) -->
+  <g filter="url(#sh-shadow)">
+    <rect x="24" y="132" width="282" height="52" rx="11" fill="url(#glass-amber)" stroke="#fcd34d" stroke-width="1.6"/>
+  </g>
+  <text x="165" y="155" text-anchor="middle" fill="#92400e" font-size="14" font-weight="700">1. Lifecycle Policy Hooks (8)</text>
+  <text x="165" y="173" text-anchor="middle" fill="#b45309" font-size="11" font-weight="600">Python Stdlib · Zero-Dep Guardrails</text>
+
+  <g filter="url(#sh-shadow)" font-size="11.5" fill="#1e293b">
+    <rect x="24" y="196" width="282" height="106" rx="10" fill="url(#glass-card-sh)" stroke="#fde68a" stroke-width="1.3"/>
+    <text x="38" y="216" fill="#b45309" font-weight="700">Session &amp; Prompt Context (2)</text>
+    <text x="38" y="238">• H1_session_start (doctor + policy)</text>
+    <text x="38" y="258">• H6_rt_reminder (RT evidence prompt)</text>
+    <text x="38" y="284" fill="#64748b" font-size="10.5">Primes SDP state &amp; deadline discipline</text>
+
+    <rect x="24" y="312" width="282" height="122" rx="10" fill="url(#glass-card-sh)" stroke="#fde68a" stroke-width="1.3"/>
+    <text x="38" y="332" fill="#b45309" font-weight="700">Edit &amp; Shell Interception (2)</text>
+    <text x="38" y="354">• H2_post_edit (R01–R09 RT Lint)</text>
+    <text x="38" y="374">• H3_pre_shell (rm -rf, $QNX_TARGET,</text>
+    <text x="48" y="390">mkqnximage &amp; ssh write guard)</text>
+    <text x="38" y="416" fill="#64748b" font-size="10.5">Stops RT bugs &amp; leaks before build</text>
+
+    <rect x="24" y="444" width="282" height="132" rx="10" fill="url(#glass-card-sh)" stroke="#fde68a" stroke-width="1.3"/>
+    <text x="38" y="464" fill="#b45309" font-weight="700">MCP, Secrets &amp; Autonomy (3)</text>
+    <text x="38" y="486">• H4_mcp_guard (pre-deploy checks)</text>
+    <text x="38" y="506">• H7_secret_guard (nested key redact)</text>
+    <text x="38" y="526">• H8_autonomy_guard (L0–L3 + HMAC</text>
+    <text x="48" y="542">single-use nonces for hw:* ops)</text>
+    <text x="38" y="564" fill="#64748b" font-size="10.5">Blocks replayed tokens &amp; spoofed policy</text>
+
+    <rect x="24" y="586" width="282" height="84" rx="10" fill="url(#glass-card-sh)" stroke="#fde68a" stroke-width="1.3"/>
+    <text x="38" y="606" fill="#b45309" font-weight="700">Completion Gate (1)</text>
+    <text x="38" y="628">• H5_stop_gate (blocks completion</text>
+    <text x="48" y="644">until lint + budget receipt in ledger)</text>
+  </g>
+
+  <!-- COLUMN 2: Core QNX & RT Skills (7) -->
+  <g filter="url(#sh-shadow)">
+    <rect x="341" y="132" width="282" height="52" rx="11" fill="url(#glass-emerald)" stroke="#6ee7b7" stroke-width="1.6"/>
+  </g>
+  <text x="482" y="155" text-anchor="middle" fill="#065f46" font-size="14" font-weight="700">2. Core &amp; RT Skills (7)</text>
+  <text x="482" y="173" text-anchor="middle" fill="#047857" font-size="11" font-weight="600">Agent Skills Standard (SKILL.md)</text>
+
+  <g filter="url(#sh-shadow)" font-size="11.5" fill="#1e293b">
+    <rect x="341" y="196" width="282" height="148" rx="10" fill="url(#glass-card-sh)" stroke="#a7f3d0" stroke-width="1.3"/>
+    <text x="355" y="216" fill="#047857" font-weight="700">Onboarding &amp; Architecture (3)</text>
+    <text x="355" y="240">• qnx-getting-started</text>
+    <text x="367" y="256" fill="#64748b" font-size="10.5">SDP 8.0 doctor + QEMU hello-world</text>
+    <text x="355" y="278">• qnx-journey</text>
+    <text x="367" y="294" fill="#64748b" font-size="10.5">End-to-end scaffold → verify workflow</text>
+    <text x="355" y="316">• qnx-codelab-writer</text>
+    <text x="367" y="332" fill="#64748b" font-size="10.5">Evidence-backed tutorial authoring</text>
+
+    <rect x="341" y="354" width="282" height="154" rx="10" fill="url(#glass-card-sh)" stroke="#a7f3d0" stroke-width="1.3"/>
+    <text x="355" y="374" fill="#047857" font-weight="700">Real-Time &amp; Microkernel IPC (2)</text>
+    <text x="355" y="398">• qnx-realtime-design</text>
+    <text x="367" y="414" fill="#64748b" font-size="10.5">FIFO/RR, prio-inheritance, mlockall, RTA</text>
+    <text x="355" y="440">• qnx-ipc-and-resmgr</text>
+    <text x="367" y="456" fill="#64748b" font-size="10.5">MsgSend/Receive/Reply, pulses, iofunc</text>
+    <text x="355" y="488" fill="#64748b" font-size="10.5">Prevents priority inversion &amp; deadlocks</text>
+
+    <rect x="341" y="518" width="282" height="152" rx="10" fill="url(#glass-card-sh)" stroke="#a7f3d0" stroke-width="1.3"/>
+    <text x="355" y="538" fill="#047857" font-weight="700">Diagnostics &amp; Kernel Traces (2)</text>
+    <text x="355" y="562">• qnx-debugging</text>
+    <text x="367" y="578" fill="#64748b" font-size="10.5">dumper cores, GDB/MI2, pidin, slog2</text>
+    <text x="355" y="604">• qnx-trace-analysis</text>
+    <text x="367" y="620" fill="#64748b" font-size="10.5">.kev / traceprinter jitter &amp; CPU hogs</text>
+    <text x="355" y="650" fill="#64748b" font-size="10.5">Grounds root cause in target evidence</text>
+  </g>
+
+  <!-- COLUMN 3: Porting, Security & AI Skills (7) -->
+  <g filter="url(#sh-shadow)">
+    <rect x="657" y="132" width="282" height="52" rx="11" fill="url(#glass-indigo)" stroke="#a5b4fc" stroke-width="1.6"/>
+  </g>
+  <text x="798" y="155" text-anchor="middle" fill="#312e81" font-size="14" font-weight="700">3. Porting, Sec &amp; AI Skills (7)</text>
+  <text x="798" y="173" text-anchor="middle" fill="#4338ca" font-size="11" font-weight="600">Ecosystem &amp; Governance Playbooks</text>
+
+  <g filter="url(#sh-shadow)" font-size="11.5" fill="#1e293b">
+    <rect x="657" y="196" width="282" height="148" rx="10" fill="url(#glass-card-sh)" stroke="#c7d2fe" stroke-width="1.3"/>
+    <text x="671" y="216" fill="#4338ca" font-weight="700">Linux→QNX 8.0 Porting (2)</text>
+    <text x="671" y="240">• qnx-porting</text>
+    <text x="683" y="256" fill="#64748b" font-size="10.5">CMake/Autotools/Meson &amp; POSIX gaps</text>
+    <text x="671" y="280">• qnx-aports</text>
+    <text x="683" y="296" fill="#64748b" font-size="10.5">Alpine APKBUILD, -lsocket, __QNXNTO__</text>
+    <text x="671" y="324" fill="#64748b" font-size="10.5">Backed by 36+ static porting rules</text>
+
+    <rect x="657" y="354" width="282" height="154" rx="10" fill="url(#glass-card-sh)" stroke="#c7d2fe" stroke-width="1.3"/>
+    <text x="671" y="374" fill="#4338ca" font-weight="700">Image, AI &amp; Simulation (3)</text>
+    <text x="671" y="398">• qnx-image-and-security</text>
+    <text x="683" y="414" fill="#64748b" font-size="10.5">mkifs .build &amp; secpol least privilege</text>
+    <text x="671" y="436">• qnx-ml-inference</text>
+    <text x="683" y="452" fill="#64748b" font-size="10.5">ONNX Runtime &amp; llama.cpp jitter bounds</text>
+    <text x="671" y="474">• qnx-sim-bridge</text>
+    <text x="683" y="490" fill="#64748b" font-size="10.5">Deterministic HIL/SIL step-lock timing</text>
+
+    <rect x="657" y="518" width="282" height="152" rx="10" fill="url(#glass-card-sh)" stroke="#c7d2fe" stroke-width="1.3"/>
+    <text x="671" y="538" fill="#4338ca" font-weight="700">Assurance &amp; CI Gates (2)</text>
+    <text x="671" y="562">• qnx-assurance</text>
+    <text x="683" y="578" fill="#64748b" font-size="10.5">GSN claims linked to ledger receipts</text>
+    <text x="671" y="604">• qnx-ci-gates</text>
+    <text x="683" y="620" fill="#64748b" font-size="10.5">Deterministic RT &amp; release tollgates</text>
+    <text x="671" y="650" fill="#64748b" font-size="10.5">Enforces Grade A/B/C timing honesty</text>
+  </g>
+
+  <!-- COLUMN 4: Commands (8), Agents (4) & Harnesses (7) -->
+  <g filter="url(#sh-shadow)">
+    <rect x="974" y="132" width="282" height="52" rx="11" fill="url(#glass-purple)" stroke="#d8b4fe" stroke-width="1.6"/>
+  </g>
+  <text x="1115" y="155" text-anchor="middle" fill="#581c87" font-size="14" font-weight="700">4. Commands, Agents &amp; Clients</text>
+  <text x="1115" y="173" text-anchor="middle" fill="#7e22ce" font-size="11" font-weight="600">8 Commands · 4 Agents · 7 Harnesses</text>
+
+  <g filter="url(#sh-shadow)" font-size="11.5" fill="#1e293b">
+    <rect x="974" y="196" width="282" height="156" rx="10" fill="url(#glass-card-sh)" stroke="#e9d5ff" stroke-width="1.3"/>
+    <text x="988" y="216" fill="#7e22ce" font-weight="700">Slash Commands (8)</text>
+    <text x="988" y="240">• /qnx-doctor · /qnx-build</text>
+    <text x="988" y="260">• /qnx-lint · /qnx-port</text>
+    <text x="988" y="280">• /qnx-trace · /qnx-rta</text>
+    <text x="988" y="300">• /qnx-gate · /qnx-bench</text>
+    <text x="988" y="330" fill="#64748b" font-size="10.5">One-shot workflows in IDE chat</text>
+
+    <rect x="974" y="362" width="282" height="146" rx="10" fill="url(#glass-card-sh)" stroke="#e9d5ff" stroke-width="1.3"/>
+    <text x="988" y="382" fill="#7e22ce" font-weight="700">Specialist Subagents (4)</text>
+    <text x="988" y="406">• qnx-rt-reviewer (RT safety audit)</text>
+    <text x="988" y="428">• qnx-trace-analyst (.kev &amp; RTA)</text>
+    <text x="988" y="450">• qnx-porter (Linux→QNX 8 ports)</text>
+    <text x="988" y="472">• qnx-bench-verifier (30-task eval)</text>
+    <text x="988" y="494" fill="#64748b" font-size="10.5">Role-scoped prompts in agents/</text>
+
+    <rect x="974" y="518" width="282" height="152" rx="10" fill="url(#glass-card-sh)" stroke="#e9d5ff" stroke-width="1.3"/>
+    <text x="988" y="538" fill="#7e22ce" font-weight="700">7 Supported Harnesses (Tier 1 &amp; 2)</text>
+    <text x="988" y="562">• Claude Code · Cursor · Copilot</text>
+    <text x="988" y="584">• Antigravity · Codex CLI</text>
+    <text x="988" y="606">• OpenCode · Gemini CLI</text>
+    <text x="988" y="636" fill="#64748b" font-size="10.5">Drift-checked by harnesses/_base/verify.py</text>
+    <text x="988" y="652" fill="#64748b" font-size="10.5">(7/7 adapters passing)</text>
+  </g>
+</svg>
