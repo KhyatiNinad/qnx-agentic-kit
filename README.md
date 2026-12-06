@@ -4,7 +4,8 @@
 *7 AI Coding Harnesses · 8 Deterministic Policy Hooks · 53 Hardened MCP Tools · Target C Runner & GDB/MI2 Crash Provenance · `.kev` Kernel Trace & RTA Evidence · Cryptographic Governance Ledger · 14 Canonical Skills · 30-Task `QNX-Bench`*
 
 > **Trademark Notice:** `"QNX"` is a descriptive term only. This project is not affiliated with, sponsored by, or endorsed by BlackBerry Limited or QNX Software Systems.  
-> **Timing Honesty (`Grade A/B/C`):** QEMU/TCG measurements carry `TIMING_CAVEAT: QEMU timing is relative only — not hardware-grade`.
+> **Timing Honesty (`Grade A/B/C`):** QEMU/TCG measurements carry `TIMING_CAVEAT: QEMU timing is relative only — not hardware-grade`.  
+> **Hands-On Codelab:** Walk through installation, 7-harness wiring, RT lint, crash provenance, `.kev` RTA, and cryptographic governance in **[docs/codelab-qnx-agentic-kit.md](docs/codelab-qnx-agentic-kit.md)**.
 
 ---
 
@@ -30,61 +31,128 @@ Standard AI coding assistants write C/C++ that looks clean on Linux — and sile
 | **4. Zero-Orphan Target Runner & Verified Crash Provenance (`M4`)** | Target C helper (`qnx_kit_run.c`), `DCMD_DUMPER_NOTIFYEVENT`/`GETPATH`, GNU build-ID & PID provenance, `ntox86_64-gdb`/`ntoaarch64-gdb` MI2 backtraces, `/proc/<pid>/ctl` verified `qnx_process_stop`, `O_NOFOLLOW` file ops, QEMU + SSH-only AMI/board + Serial drivers | No raw target shell needed; timeouts leave zero orphans; stale/rebuilt cores are refused (`core_mismatch`); running binaries never hit `ETXTBSY`. |
 | **5. Real-Time Kernel Trace & RTA Evidence (`M5`)** | Live `.kev` capture (`tracelogger` + `traceprinter`), `qnx_rt_probe.c`, **6 trace analyses**, fixed-priority **RTA schedulability**, YAML budget checks, **Mann-Whitney U + bootstrap CI** regression comparison, SVG/HTML reports, **Grade A/B/C** tagging | Replaces "it felt fast" with statistical timing proof and honest hardware-vs-QEMU caveats. |
 | **6. Cryptographic Governance (`qak` CLI)** | Single-use **HMAC-SHA256 `L3` approval nonces** (`qak approve`), OS-locked **SHA-256 hash-chained `ledger.jsonl`** (`qak ledger verify`), credential scrubber (`qak scrub`), Zip-Slip-safe **offline bundles** (`qak bundle`/`replay`), and PR attestation (`qak attest`) | Every AI-assisted build, lint pass, and trace check is cryptographically linked and replayable offline. |
-| **7. Knowledge, Scaffolding, Bench & Codelab** | **5 grounded doc tools (`M1`)**, **5 project scaffolds (`M2`)**, **4 AI/decision tools (`M9`)**, **14 canonical skills** (incl. `qnx-aports`), **4 specialist agents**, **30-task `QNX-Bench`**, and **20-min Codelab** | Ready for day-one onboarding, Linux-to-QNX porting, and deterministic ONNX/decision workloads. |
+| **7. Knowledge, Scaffolding, Bench & Codelab** | **5 grounded doc tools (`M1`)**, **5 project scaffolds (`M2`)**, **4 AI/decision tools (`M9`)**, **14 canonical skills** (incl. `qnx-aports`), **4 specialist agents**, **30-task `QNX-Bench`**, and **Full Step-by-Step Codelab** | Ready for day-one onboarding, Linux-to-QNX porting, and deterministic ONNX/decision workloads. |
 
 ---
 
 ## Architecture
 
-### Full Agentic Stack: Harnesses, Hooks, Hardened MCP Core & QNX 8.0 Targets
+![QNX Agentic Dev Kit Architecture](docs/img/kit-architecture.svg)
+
+### Closed-Loop Verification & Crash Provenance Flow
+
+![Closed-Loop QNX Verification & Crash Provenance](docs/img/verification-loop.svg)
+
+---
+
+## Hierarchical MCP Tool Architecture (53 Hardened Tools)
+
+Every MCP tool in `qnx-kit` declares `ToolAnnotations` (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint: false`), `outputSchema`, `structuredContent`, strict required-field schema validation, cooperative `notifications/cancelled` process termination, and `QakToolError` envelopes (`{ok: false, error: {code, message, hint, details}}`).
+
+![53 MCP Tools Hierarchy](docs/img/mcp-hierarchy.svg)
 
 ```mermaid
-flowchart LR
-  subgraph Host["Developer / CI Host (Linux / WSL2 / macOS / Windows)"]
-    H["7 AI Harnesses\nClaude · Cursor · Codex · Copilot · Antigravity · OpenCode · Gemini CLI"]
-    HK["Policy Hooks H1–H8\nR01–R09 RT Lint · Secret Guard · Shell Guard · L0–L3 HMAC Nonces"]
-    CLI["qak CLI (Python Stdlib Only)\ndoctor · install · lint · approve · ledger · scrub · bundle · replay · attest"]
-    MCP["qnx-kit MCP Server (53 Tools, Cooperative Cancel, QAK_WORKSPACE Confined)\nM1 Docs · M2 Scaffold · M3 Lint · M4 Build/Run/Crash · M5 .kev/RTA\nM6 Live Pidin/Hogs · M7 36+ Port Rules · M8 IFS/Secpol · M9 ORT/Decision · M10–M12"]
-    H -->|"Pre/Post Edit, Shell, Stop"| HK
-    H -->|"JSON-RPC stdio + structuredContent"| MCP
-    HK -->|"HMAC Nonce / Hash Chain"| CLI
-  end
+flowchart TD
+  ROOT["qnx-kit MCP Server (53 Typed Tools · 4 Domains · 14 Groups)"]
 
-  subgraph Target["QNX Neutrino RTOS 8.0 Target (QEMU · Hardware Board / AMI · Serial)"]
-    RUNNER["qnx_kit_run (C Helper)\nsetpgid · waitid(WNOWAIT) · POSIX Timer\nDCMD_DUMPER_* · /proc/<pid>/ctl · O_NOFOLLOW"]
-    DUMPER["dumper + slogger2 + pidin + hogs"]
-    TRACE["tracelogger -> .kev -> traceprinter\nqnx_rt_probe.c + ORT / Decision Workers"]
-    RUNNER --> DUMPER
-  end
+  ROOT --> D1["1. Target Runtime, Build & Crash (16 · M4)"]
+  ROOT --> D2["2. RT Safety, Evidence & Introspection (12 · M3, M5, M6)"]
+  ROOT --> D3["3. Docs, Scaffolding, Porting & Security (11 · M1, M2, M7, M8)"]
+  ROOT --> D4["4. AI Inference, Sim, Assurance & Quality (14 · Core, Jobs, M9–M12)"]
 
-  MCP -->|"sdk_env + qcc JSON diags + Content-Addressed Deploy"| RUNNER
-  MCP -->|"Verified Core + GDB/MI2 + Build-ID Check"| DUMPER
-  TRACE -->|"M5 Ingest + RTA + Mann-Whitney U + Grade A/B/C"| MCP
-  MCP -->|"SHA-256 Chain"| LEDGER["~/.qnx_kit/ledger.jsonl"]
+  D1 --> G1A["Target Lifecycle & Pinning (5)<br/>qnx_target_up · qnx_target_down · qnx_target_status<br/>qnx_target_register · qnx_target_unregister"]
+  D1 --> G1B["Build & Bounded Execution (5)<br/>qnx_build · qnx_deploy_run<br/>qnx_run_start · qnx_run_poll · qnx_run_stop"]
+  D1 --> G1C["Crash Provenance, Logs & Control (3)<br/>qnx_get_crash · qnx_logs · qnx_process_stop"]
+  D1 --> G1D["Symlink-Safe File Ops (3)<br/>qnx_file_put · qnx_file_get · qnx_file_list"]
+
+  D2 --> G2A["RT Static Lint · M3 (2)<br/>qnx_rt_lint · qnx_rt_lint_explain"]
+  D2 --> G2B[".kev Trace & RTA Evidence · M5 (7)<br/>qnx_rt_capture_kev · qnx_rt_trace_ingest · qnx_rt_analyze<br/>qnx_rt_schedulability · qnx_rt_budget_check · qnx_rt_compare · qnx_rt_report"]
+  D2 --> G2C["Live & Offline Introspection · M6 (3)<br/>qnx_pidin_parse · qnx_slay_check · qnx_hogs_top"]
+
+  D3 --> G3A["Grounded QNX 8.0 Docs · M1 (5)<br/>qnx_docs_search · qnx_api_lookup · qnx_docs_fetch<br/>qnx_explain_error · qnx_utility_usage"]
+  D3 --> G3B["Deterministic Scaffolds · M2 (2)<br/>qnx_scaffold_project · qnx_scaffold_resmgr"]
+  D3 --> G3C["Linux→QNX 8 Porting · M7 (2)<br/>qnx_port_audit · qnx_port_patch_check"]
+  D3 --> G3D["IFS Image & Secpol · M8 (2)<br/>qnx_ifs_audit · qnx_secpol_check"]
+
+  D4 --> G4A["Deterministic AI & Decision · M9 (4)<br/>qnx_infer_benchmark · qnx_ort_worker_check<br/>qnx_decision_probe · qnx_tokenizer_parity"]
+  D4 --> G4B["Simulation Bridge · M10 (2)<br/>qnx_sim_bridge_status · qnx_sim_step"]
+  D4 --> G4C["Assurance & CI Gate · M11 (2)<br/>qnx_assurance_case · qnx_ci_gate_eval"]
+  D4 --> G4D["Core, Jobs & Self-Audit (6)<br/>qnx_env_check · qnx_version · qnx_job_status<br/>qnx_job_cancel · qnx_mcp_health · qnx_tool_audit"]
 ```
 
-### Closed-Loop Real-Time Verification & Crash Provenance Flow
+---
 
-```mermaid
-sequenceDiagram
-  participant Agent as AI Agent (Any of 7 Harnesses)
-  participant Hooks as H2/H4/H5/H8 Hooks
-  participant MCP as qnx-kit MCP (53 Tools)
-  participant Runner as qnx_kit_run (QNX 8.0)
+### Complete Tool-by-Tool Reference (All 53 Tools)
 
-  Agent->>Hooks: Edit C/C++ source (H2 post_edit)
-  Hooks-->>Agent: Run M3 R01–R09 RT lint (blocks/warns on malloc/MsgSend/mlockall)
-  Agent->>MCP: qnx_build(project_dir, cflags, target)
-  MCP-->>Agent: Structured -fdiagnostics-format=json + ELF build_id
-  Agent->>Hooks: Invoke qnx_deploy_run / qnx_run_start (H4/H8)
-  Hooks->>Hooks: Verify L0–L3 policy + single-use HMAC nonce (hw:*)
-  Agent->>MCP: qnx_deploy_run(local_path, args=[...], timeout_s=30)
-  MCP->>Runner: Content-addressed upload -> setpgid + dumper pulse + deadline
-  Runner-->>MCP: JSON outcome (exited/crashed/timeout, group_clean=true, core_path)
-  MCP->>MCP: qnx_get_crash -> verify core exe/PID/GNU build ID -> nto*-gdb MI2
-  Agent->>MCP: qnx_rt_capture_kev -> qnx_rt_schedulability -> qnx_rt_report
-  Agent->>Hooks: Complete task (H5 stop_gate + ledger receipt)
-```
+#### Domain 1 · Target Runtime, Build & Crash (`M4` — 16 Tools)
+
+| Subgroup | Tool | What It Does & QNX 8.0 Mechanism |
+|---|---|---|
+| **Lifecycle & Pinning (5)** | `qnx_target_up` | Boots or connects to a QNX 8.0 target (`qemu`, `serial`, or `replay`), invoking `mkqnximage` when needed. |
+| | `qnx_target_down` | Cleanly terminates the managed target job. |
+| | `qnx_target_status` | Probes target liveness, architecture, `/proc/dumper` presence, `uname`, and lists registered targets. |
+| | `qnx_target_register` | Registers an existing QNX 8.0 SSH-only target (Raspberry Pi 5, AWS Graviton AMI) gated by `QAK_SSH_HOSTS` and `SHA256:` host-key fingerprint pinning (`StrictHostKeyChecking=yes`). |
+| | `qnx_target_unregister` | Removes a registered target and local key pin without touching the remote hardware. |
+| **Build & Bounded Run (5)** | `qnx_build` | Auto-sources `qnxsdp-env.sh`, enforces `check_build_args`, compiles C/C++ (`qcc`/`CMake`/`Make`), Rust, or Python, parses `-fdiagnostics-format=json`, and inspects ELF `ldqnx` & GNU `build_id`. |
+| | `qnx_deploy_run` | Snapshots binary, uploads content-addressed `/tmp/qnx_kit/apps/<sha256_16>/` (no `ETXTBSY`), executes via `qnx_kit_run` with `setpgid`, POSIX timer deadline, stdin-EOF kill, optional `QAK_RUN_AS` drop, or `remote_binary` policy check. |
+| | `qnx_run_start` | Launches a bounded background service via `qnx_kit_run -B` with an `fcntl`-locked PID file and control FIFO (`dir/ctl`). |
+| | `qnx_run_poll` | Streams incremental `stdout`/`stderr` from byte offsets (`stdout_next`, `stderr_next`) without re-reading prior output. |
+| | `qnx_run_stop` | Requests clean termination through the owning runner's control FIFO (`qnx_kit_run -K`). |
+| **Crash, Logs & Control (3)** | `qnx_get_crash` | Captures dumper path (`DCMD_DUMPER_NOTIFYEVENT`/`GETPATH`), verifies core SHA-256, exe path, PID & GNU build ID (`core_mismatch` refusal on stale/rebuilt binaries), and extracts `ntox86_64-gdb`/`ntoaarch64-gdb` MI2 backtrace, locals, `$_siginfo`, and 64 thread stacks. |
+| | `qnx_logs` | Runs non-blocking `slog2info -f -s -t` and returns structured JSON entries filtered by `process`, `min_severity`, `since_s`, `contains`, and `limit`. |
+| | `qnx_process_stop` | Stops a user process verified by `/proc/<pid>/ctl` (`DCMD_PROC_INFO` creation `start_time` token + `/proc/<pid>/exefile`), refusing PID 1, `procnto*`, critical processes, and system dirs before sending `DCMD_PROC_SIGNAL`. |
+| **Symlink-Safe File Ops (3)** | `qnx_file_put` | Uploads a file from `QAK_WORKSPACE` into `/tmp` or `/data` (never `/tmp/qnx_kit`) using `O_NOFOLLOW` directory traversal and SHA-256 verification. |
+| | `qnx_file_get` | Downloads a remote file with size cap and SHA-256 verification into `QAK_WORKSPACE`. |
+| | `qnx_file_list` | Read-only directory listing via `lstat` (`max_entries <= 1000`, `30s` alarm guard, never follows symlinks). |
+
+#### Domain 2 · Real-Time Safety, Evidence & Introspection (`M3`, `M5`, `M6` — 12 Tools)
+
+| Subgroup | Tool | What It Does & QNX 8.0 Mechanism |
+|---|---|---|
+| **RT Static Lint · `M3` (2)** | `qnx_rt_lint` | Scans C/C++ for deterministic RT violations `R01`–`R09` (channel fixed priority, `PTHREAD_PRIO_NONE`, `malloc` in loop, unbounded `MsgSend`, non-periodic `sleep`, unchecked kernel returns, missing `SCHED_FIFO`, missing `mlockall`, hot-path `stdio`) with `// rt-suppress:R03` support. |
+| | `qnx_rt_lint_explain` | Returns rule rationale, bad vs. good QNX code examples, fix steps, and doc references. |
+| **`.kev` & RTA Evidence · `M5` (7)** | `qnx_rt_capture_kev` | Captures live QNX kernel trace via `tracelogger` + `traceprinter` (or ingests traceprinter text) and summarizes tasks with Grade A/B/C tagging. |
+| | `qnx_rt_trace_ingest` | Parses `traceprinter` text, CSV, or JSON event logs into per-task latency/WCET/jitter profiles. |
+| | `qnx_rt_analyze` | Runs 6 targeted analyses: `latency_distribution`, `jitter_bounds`, `deadline_misses`, `priority_inversions`, `cpu_utilization`, `ipc_blocking`. |
+| | `qnx_rt_schedulability` | Computes fixed-priority Response Time Analysis (RTA) across task sets or ingested `.kev` traces. |
+| | `qnx_rt_budget_check` | Validates observed task profiles against `qak-budgets.yaml` deadlines and `max_p99_us` limits. |
+| | `qnx_rt_compare` | Performs non-parametric Mann-Whitney U + bootstrap CI regression testing between baseline and candidate runs. |
+| | `qnx_rt_report` | Generates standalone HTML reports with embedded SVG latency histograms, RTA tables, and `TIMING_CAVEAT` badges. |
+| **Introspection · `M6` (3)** | `qnx_pidin_parse` | Queries a live target (`pidin -F ...`) or parses pasted `pidin` output into structured thread states (`SEND`, `RECEIVE`, `REPLY`, `MUTEX`, `SCHED_OTHER` warnings). |
+| | `qnx_slay_check` | Pre-flight safety evaluator checking protected QNX system processes and `MsgSend`-blocked client impact before `slay`. |
+| | `qnx_hogs_top` | Queries a live target (`hogs -n 1`) or parses `hogs` output to rank top CPU consumers and flag threshold breaches. |
+
+#### Domain 3 · Knowledge, Scaffolds, Porting & Security (`M1`, `M2`, `M7`, `M8` — 11 Tools)
+
+| Subgroup | Tool | What It Does & QNX 8.0 Mechanism |
+|---|---|---|
+| **Docs Grounding · `M1` (5)** | `qnx_docs_search` | Searches indexed QNX 8.0 documentation titles and excerpts to prevent API guessing. |
+| | `qnx_api_lookup` | Returns exact QNX 8.0 header, signature, thread/async safety, and documentation URL for kernel/POSIX symbols. |
+| | `qnx_docs_fetch` | Fetches and trims official `qnx.com` doc pages with strict SSRF protection (blocks `file://`, subdomain spoofing). |
+| | `qnx_explain_error` | Decodes QNX `errno`, signals, and `slog2` lines into QNX-specific root causes and remediation steps. |
+| | `qnx_utility_usage` | Surfaces QNX target utility flags (`use <name>` or doc fallback) for `pidin`, `tracelogger`, `io-sock`, etc. |
+| **Scaffolds · `M2` (2)** | `qnx_scaffold_project` | Generates deterministic C/C++ project skeletons (`rt_loop`, `ipc_server`, `resmgr`, `ort_worker`, `decision_adapter`) with `CMakeLists.txt` and `qak-budgets.yaml`. |
+| | `qnx_scaffold_resmgr` | Generates a QNX 8.0 `iofunc`/`dispatch_create`/`resmgr_attach` resource manager skeleton for `/dev/...`. |
+| **Porting Audit · `M7` (2)** | `qnx_port_audit` | Audits C/C++/CMake against **36+ Linux-to-QNX 8.0 rules** (`epoll`, `eventfd`, `timerfd`, `signalfd`, `sched_setaffinity`, `memfd_create`, `SCHED_APS_*` removed in 8.0, `io-pkt` → `io-sock`, `-lsocket`). |
+| | `qnx_port_patch_check` | Verifies unified diffs for QNX portability regressions, `system()`/`popen()` introduction, and hardcoded Linux host paths. |
+| **Image & Secpol · `M8` (2)** | `qnx_ifs_audit` | Audits QNX `mkifs` `.build` files for exposed debug daemons (`qconn`, `telnetd`, `pdebug`), `777`/`666` permissions, `procnto`, `[+script]`, and `secpol`. |
+| | `qnx_secpol_check` | Audits QNX security policy (`secpol`) rules for wildcard `allow *`, `procmgr_ability ALL`, or overly broad `untrusted`/`setuid` grants. |
+
+#### Domain 4 · AI Inference, Simulation, Assurance & Server Quality (`Core`, `Jobs`, `M9`–`M12` — 14 Tools)
+
+| Subgroup | Tool | What It Does & QNX 8.0 Mechanism |
+|---|---|---|
+| **AI & Decision · `M9` (4)** | `qnx_infer_benchmark` | Computes `min`/`max`/`mean`/`p50`/`p95`/`p99`/`std` inference latencies (µs) and budget pass/fail. |
+| | `qnx_ort_worker_check` | Validates ONNX Runtime `.onnx` model path and deterministic single-thread/preallocated-arena RT worker contract. |
+| | `qnx_decision_probe` | Probes `/v1/systemone` or `/v1/decisions` HTTP endpoints (CRLF-hardened) and enforces SPDX license rules on `decision_manifest.yaml`. |
+| | `qnx_tokenizer_parity` | Inspects HuggingFace `tokenizer.json` (`BPE`/`Unigram`/`WordPiece`) vocab and special token IDs for C++/Python parity. |
+| **Sim Bridge · `M10` (2)** | `qnx_sim_bridge_status` | Reports deterministic step-lock simulation plant state and Grade C caveat. |
+| | `qnx_sim_step` | Advances the offline deterministic plant model by `dt_ms` and returns position/velocity/risk telemetry. |
+| **Assurance & CI · `M11` (2)** | `qnx_assurance_case` | Assembles and scores structured GSN claims (`G1`–`G5`) across lint, RTA, tests, timing grade, and porting hygiene. |
+| | `qnx_ci_gate_eval` | Evaluates release/CI tollgates (blocks production release if critical lint > 0, RTA fails, or timing is Grade C when hardware grade required). |
+| **Core, Jobs & Audit (6)** | `qnx_env_check` / `qnx_version` | Host SDP/compiler/QEMU/KVM diagnostics (`run_doctor`) and server version/tool count metadata. |
+| | `qnx_job_status` / `qnx_job_cancel` | Inspects stdout/stderr log tails and cancels background host jobs (such as QEMU instances). |
+| | `qnx_mcp_health` / `qnx_tool_audit` | Verifies all 12 modules import cleanly and audits 1-to-1 parity between `AVAILABLE_TOOLS`, `_TOOL_HANDLERS`, and Python signatures. |
 
 ---
 
@@ -106,7 +174,7 @@ python3 -m cli.qak doctor --brief
 # Preview configs for all 7 clients (claude, cursor, codex, copilot, antigravity, opencode, gemini-cli)
 python3 -m cli.qak install --client all --host linux --dry-run
 
-# Or install for a specific client (e.g., Windows + WSL2 Antigravity or Linux Claude Code)
+# Or install for a specific client (use --host wsl on Windows + WSL2)
 python3 -m cli.qak install --client claude --host linux
 python3 harnesses/_base/verify.py
 ```
@@ -126,7 +194,7 @@ bash codelab/test.sh
 
 | Check | Scope | Observed Result |
 |---|---|---|
-| **Offline Unit & Contract Suite** | `python3 -m unittest discover -s tests -v` / `pytest` | **25/25 PASS** (MCP 53-tool schema/annotation audit, cooperative cancellation, `QAK_WORKSPACE` confinement, `check_build_args`, ELF build-ID & `core_mismatch` provenance, GDB/MI2 parser, `QAK_ALLOW_TARGETS`/`QAK_SSH_HOSTS`, 36+ `M7` rules, `H3`/`H4`/`H7`/`H8`, Zip Slip, HMAC single-use nonces) |
+| **Offline Unit & Contract Suite** | `python3 -m unittest discover -s tests -v` / `pytest` | **25/25 PASS** (53-tool schema/annotation audit, cooperative cancellation, `QAK_WORKSPACE` confinement, `check_build_args`, ELF build-ID & `core_mismatch` provenance, GDB/MI2 parser, `QAK_ALLOW_TARGETS`/`QAK_SSH_HOSTS`, 36+ `M7` rules, `H3`/`H4`/`H7`/`H8`, Zip Slip, HMAC single-use nonces) |
 | **7-Harness Config Generator** | `python3 harnesses/_base/verify.py` | **7/7 PASS** (`claude`, `cursor`, `codex`, `copilot`, `antigravity`, `opencode`, `gemini-cli`) |
 | **W1 Seeded-Fault RT Lint** | `python3 bench/seeded_faults/w1/run_w1_recall.py --include-fixtures` | **`precision=1.000, recall=1.000, f1=1.000`** (`tp=12, fp=0, fn=0`) |
 | **`QNX-Bench` Matrix (Replay)** | `python3 -m bench.report_matrix --condition C4` | **30/30 tasks × 7/7 harnesses** (`pass@1=1.00, lint_clean=1.00, evidence=1.00, grade=C`) |
@@ -134,29 +202,9 @@ bash codelab/test.sh
 
 ---
 
-## Complete Capability Catalog
+## `qak` CLI, Skills & Specialist Agents
 
-### 53 Hardened MCP Tools (`mcp/qnx_kit_server/server.py`)
-
-Every tool declares `ToolAnnotations` (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint: false`), `outputSchema`, `structuredContent`, required-field validation, and `QakToolError` envelopes (`{ok: false, error: {code, message, hint, details}}`).
-
-| Module | Count | Tools |
-|---|---|---|
-| **Core & Jobs** | 4 | `qnx_env_check`, `qnx_version`, `qnx_job_status`, `qnx_job_cancel` |
-| **M1 Docs Grounding** | 5 | `qnx_docs_search`, `qnx_api_lookup`, `qnx_docs_fetch` (SSRF-hardened), `qnx_explain_error`, `qnx_utility_usage` |
-| **M2 Scaffolds** | 2 | `qnx_scaffold_project` (`rt_loop`, `ipc_server`, `resmgr`, `ort_worker`, `decision_adapter`), `qnx_scaffold_resmgr` |
-| **M3 RT Static Lint** | 2 | `qnx_rt_lint` (`R01`–`R09` + `// rt-suppress:R03`), `qnx_rt_lint_explain` |
-| **M4 Target, Build, Run, Crash & File/Proc Ops** | 16 | `qnx_target_up`, `qnx_target_down`, `qnx_target_status`, `qnx_target_register`, `qnx_target_unregister`, `qnx_build` (JSON diagnostics + ELF build ID + `check_build_args`), `qnx_deploy_run` (content-addressed + `qnx_kit_run` + `remote_binary` + `run_as`), `qnx_run_start`, `qnx_run_poll`, `qnx_run_stop`, `qnx_get_crash` (dumper provenance + `nto*-gdb` MI2), `qnx_logs` (non-blocking `slog2info` JSON), `qnx_process_stop` (`/proc/<pid>/ctl` verified), `qnx_file_put`, `qnx_file_get`, `qnx_file_list` (`lstat`, no symlink follow) |
-| **M5 Real-Time Evidence** | 7 | `qnx_rt_trace_ingest`, `qnx_rt_capture_kev` (`tracelogger`+`traceprinter`), `qnx_rt_analyze` (6 analyses), `qnx_rt_schedulability` (fixed-priority RTA), `qnx_rt_budget_check`, `qnx_rt_compare` (Mann-Whitney U + bootstrap CI), `qnx_rt_report` (SVG + HTML) |
-| **M6 Introspection** | 3 | `qnx_pidin_parse` (live target query or text parse), `qnx_slay_check`, `qnx_hogs_top` (live target query or text parse) |
-| **M7 Porting Audit** | 2 | `qnx_port_audit` (**36+ QNX 8.0 rules**: `epoll`, `eventfd`, `timerfd`, `signalfd`, `sched_setaffinity`, `SCHED_APS_*`, `io-pkt`→`io-sock`, `-lsocket`), `qnx_port_patch_check` |
-| **M8 Image & Security** | 2 | `qnx_ifs_audit` (QNX `mkifs` `.build`), `qnx_secpol_check` (least-privilege `secpol`) |
-| **M9 Inference & Decision** | 4 | `qnx_infer_benchmark`, `qnx_ort_worker_check`, `qnx_decision_probe` (`/v1/systemone` + SPDX manifest), `qnx_tokenizer_parity` |
-| **M10 Sim Bridge** | 2 | `qnx_sim_bridge_status`, `qnx_sim_step` |
-| **M11 Assurance & CI** | 2 | `qnx_assurance_case` (GSN claims), `qnx_ci_gate_eval` |
-| **M12 Self-Audit** | 2 | `qnx_mcp_health`, `qnx_tool_audit` (handler + schema parity verification) |
-
-### `qak` CLI Commands (`cli/qak/`, Zero-Dependency Python Stdlib)
+### `qak` CLI (`cli/qak/`, Zero-Dependency Python Stdlib)
 
 | Command | Purpose |
 |---|---|
@@ -170,7 +218,6 @@ Every tool declares `ToolAnnotations` (`readOnlyHint`, `destructiveHint`, `idemp
 | `qak attest` | Emit PR/CI build & environment attestation JSON |
 
 ### 14 Canonical Skills (`skills/`) & 4 Specialist Agents (`agents/`)
-
 - **Skills:** `qnx-getting-started`, `qnx-journey`, `qnx-realtime-design`, `qnx-ipc-and-resmgr`, `qnx-debugging`, `qnx-trace-analysis`, `qnx-porting`, `qnx-aports` (Alpine `APKBUILD` porting), `qnx-image-and-security`, `qnx-ml-inference`, `qnx-sim-bridge`, `qnx-assurance`, `qnx-ci-gates`, `qnx-codelab-writer`.
 - **Agents:** `qnx-rt-reviewer`, `qnx-trace-analyst`, `qnx-porter`, `qnx-bench-verifier`.
 
@@ -187,9 +234,9 @@ Every tool declares `ToolAnnotations` (`readOnlyHint`, `destructiveHint`, `idemp
 
 ---
 
-## Project Layout & Docs
+## Documentation & Codelabs
 
-- **Implementation Plans:** [implementation-plan.md](implementation-plan.md) · [implementation-plan-new.md](implementation-plan-new.md) (v2 architecture & roadmap)
-- **Test Plan & Bench:** [test-plan.md](test-plan.md) · `bench/tasks/T01`–`T30` · [installation-guide.md](installation-guide.md)
-- **Hands-On Lab:** [codelab/codelab.md](codelab/codelab.md) · [codelab/test.sh](codelab/test.sh)
+- **Full Step-by-Step Codelab:** [docs/codelab-qnx-agentic-kit.md](docs/codelab-qnx-agentic-kit.md) *(install → 7-harness wiring → RT lint → build/deploy → crash provenance → `.kev`/RTA → HMAC & ledger)*
+- **20-Minute Offline Smoke Lab:** [codelab/codelab.md](codelab/codelab.md) · [codelab/test.sh](codelab/test.sh)
+- **Architecture & Planning:** [implementation-plan.md](implementation-plan.md) · [implementation-plan-new.md](implementation-plan-new.md) · [test-plan.md](test-plan.md) · [installation-guide.md](installation-guide.md)
 - **License:** Apache License, Version 2.0 ([LICENSE](LICENSE) · [NOTICE](NOTICE))

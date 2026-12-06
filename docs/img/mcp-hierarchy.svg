@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090f1c"/>
+      <stop offset="100%" stop-color="#111a2d"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="760" rx="16" fill="url(#bg2)"/>
+
+  <!-- Root Node -->
+  <rect x="440" y="24" width="400" height="56" rx="12" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2"/>
+  <text x="640" y="49" text-anchor="middle" fill="#ffffff" font-size="17" font-weight="700">qnx-kit MCP Server (53 Typed Tools)</text>
+  <text x="640" y="69" text-anchor="middle" fill="#bfdbfe" font-size="12">JSON-RPC stdio · ToolAnnotations · outputSchema · Cooperative Cancel</text>
+
+  <!-- Tree Connectors Root -> 4 Domains -->
+  <path d="M 640 80 L 640 104 M 165 104 L 1115 104" stroke="#64748b" stroke-width="2" fill="none"/>
+  <line x1="165" y1="104" x2="165" y2="128" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="482" y1="104" x2="482" y2="128" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="798" y1="104" x2="798" y2="128" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="1115" y1="104" x2="1115" y2="128" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- DOMAIN 1: Target Runtime, Build & Crash (16) -->
+  <rect x="24" y="132" width="282" height="50" rx="10" fill="#0f3d2e" stroke="#10b981" stroke-width="1.8"/>
+  <text x="165" y="155" text-anchor="middle" fill="#ecfdf5" font-size="14" font-weight="700">1. Target, Build &amp; Crash (16)</text>
+  <text x="165" y="173" text-anchor="middle" fill="#6ee7b7" font-size="11">Module M4 · Shell-Free Execution</text>
+
+  <g font-size="11.5" fill="#d1fae5">
+    <rect x="24" y="196" width="282" height="122" rx="8" fill="#0f1e24" stroke="#10b981" stroke-opacity="0.5"/>
+    <text x="38" y="216" fill="#34d399" font-weight="700">Target Lifecycle &amp; Pinning (5)</text>
+    <text x="38" y="236">• qnx_target_up / qnx_target_down</text>
+    <text x="38" y="254">• qnx_target_status</text>
+    <text x="38" y="272">• qnx_target_register (SHA256 pin)</text>
+    <text x="38" y="290">• qnx_target_unregister</text>
+    <text x="38" y="308" fill="#94a3b8" font-size="10.5">QEMU · SSH AMI/Board · Serial · Replay</text>
+
+    <rect x="24" y="328" width="282" height="128" rx="8" fill="#0f1e24" stroke="#10b981" stroke-opacity="0.5"/>
+    <text x="38" y="348" fill="#34d399" font-weight="700">Build &amp; Bounded Run (5)</text>
+    <text x="38" y="368">• qnx_build (qcc/CMake/Make/Rust/Py)</text>
+    <text x="38" y="386">• qnx_deploy_run (content-addressed)</text>
+    <text x="38" y="404">• qnx_run_start (daemon + FIFO)</text>
+    <text x="38" y="422">• qnx_run_poll (byte cursors)</text>
+    <text x="38" y="440">• qnx_run_stop (control FIFO stop)</text>
+
+    <rect x="24" y="466" width="282" height="122" rx="8" fill="#0f1e24" stroke="#10b981" stroke-opacity="0.5"/>
+    <text x="38" y="486" fill="#34d399" font-weight="700">Crash Provenance &amp; Logs (3)</text>
+    <text x="38" y="506">• qnx_get_crash (dumper+BuildID+GDB)</text>
+    <text x="38" y="524">• qnx_logs (slog2info JSON filters)</text>
+    <text x="38" y="542">• qnx_process_stop (/proc token check)</text>
+    <text x="38" y="564" fill="#94a3b8" font-size="10.5">Refuses PID 1, procnto, shells, stale cores</text>
+
+    <rect x="24" y="598" width="282" height="114" rx="8" fill="#0f1e24" stroke="#10b981" stroke-opacity="0.5"/>
+    <text x="38" y="618" fill="#34d399" font-weight="700">Symlink-Safe File Ops (3)</text>
+    <text x="38" y="638">• qnx_file_put (O_NOFOLLOW + SHA256)</text>
+    <text x="38" y="656">• qnx_file_get (size-capped + SHA256)</text>
+    <text x="38" y="674">• qnx_file_list (lstat, no symlink follow)</text>
+    <text x="38" y="694" fill="#94a3b8" font-size="10.5">Confined to /tmp, /data &amp; QAK_WORKSPACE</text>
+  </g>
+
+  <!-- DOMAIN 2: Real-Time Safety & Evidence (12) -->
+  <rect x="341" y="132" width="282" height="50" rx="10" fill="#422006" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="482" y="155" text-anchor="middle" fill="#fef3c7" font-size="14" font-weight="700">2. RT Safety &amp; Evidence (12)</text>
+  <text x="482" y="173" text-anchor="middle" fill="#fcd34d" font-size="11">Modules M3 · M5 · M6</text>
+
+  <g font-size="11.5" fill="#fef3c7">
+    <rect x="341" y="196" width="282" height="122" rx="8" fill="#1e1710" stroke="#f59e0b" stroke-opacity="0.5"/>
+    <text x="355" y="216" fill="#fbbf24" font-weight="700">RT Static Lint Engine · M3 (2)</text>
+    <text x="355" y="238">• qnx_rt_lint (Rules R01–R09)</text>
+    <text x="355" y="258">• qnx_rt_lint_explain (fixes + docs)</text>
+    <text x="355" y="282" fill="#cbd5e1" font-size="10.5">Flags malloc in loops, unbounded MsgSend,</text>
+    <text x="355" y="298" fill="#cbd5e1" font-size="10.5">missing mlockall/SCHED_FIFO (F1=1.000)</text>
+
+    <rect x="341" y="328" width="282" height="224" rx="8" fill="#1e1710" stroke="#f59e0b" stroke-opacity="0.5"/>
+    <text x="355" y="348" fill="#fbbf24" font-weight="700">.kev Trace &amp; RTA Engine · M5 (7)</text>
+    <text x="355" y="370">• qnx_rt_capture_kev (tracelogger)</text>
+    <text x="355" y="390">• qnx_rt_trace_ingest (text/CSV/JSON)</text>
+    <text x="355" y="410">• qnx_rt_analyze (6 RT trace analyses)</text>
+    <text x="355" y="430">• qnx_rt_schedulability (fixed-prio RTA)</text>
+    <text x="355" y="450">• qnx_rt_budget_check (YAML limits)</text>
+    <text x="355" y="470">• qnx_rt_compare (Mann-Whitney U + CI)</text>
+    <text x="355" y="490">• qnx_rt_report (SVG + HTML report)</text>
+    <text x="355" y="518" fill="#cbd5e1" font-size="10.5">Strict Grade A (HW) / B (KVM) / C (QEMU)</text>
+    <text x="355" y="534" fill="#cbd5e1" font-size="10.5">caveat propagation on every artifact</text>
+
+    <rect x="341" y="562" width="282" height="150" rx="8" fill="#1e1710" stroke="#f59e0b" stroke-opacity="0.5"/>
+    <text x="355" y="582" fill="#fbbf24" font-weight="700">System Introspection · M6 (3)</text>
+    <text x="355" y="604">• qnx_pidin_parse (live target or text)</text>
+    <text x="355" y="624">• qnx_hogs_top (live CPU or text)</text>
+    <text x="355" y="644">• qnx_slay_check (blocked-client guard)</text>
+    <text x="355" y="670" fill="#cbd5e1" font-size="10.5">Detects SEND/REPLY/MUTEX deadlocks &amp;</text>
+    <text x="355" y="686" fill="#cbd5e1" font-size="10.5">SCHED_OTHER threads on RT paths</text>
+  </g>
+
+  <!-- DOMAIN 3: Knowledge, Scaffolds, Porting & Sec (11) -->
+  <rect x="657" y="132" width="282" height="50" rx="10" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.8"/>
+  <text x="798" y="155" text-anchor="middle" fill="#e0e7ff" font-size="14" font-weight="700">3. Docs, Porting &amp; Sec (11)</text>
+  <text x="798" y="173" text-anchor="middle" fill="#a5b4fc" font-size="11">Modules M1 · M2 · M7 · M8</text>
+
+  <g font-size="11.5" fill="#e0e7ff">
+    <rect x="657" y="196" width="282" height="156" rx="8" fill="#151630" stroke="#818cf8" stroke-opacity="0.5"/>
+    <text x="671" y="216" fill="#a5b4fc" font-weight="700">Grounded QNX 8.0 Docs · M1 (5)</text>
+    <text x="671" y="238">• qnx_docs_search (indexed titles)</text>
+    <text x="671" y="258">• qnx_api_lookup (headers/safety)</text>
+    <text x="671" y="278">• qnx_docs_fetch (SSRF-protected)</text>
+    <text x="671" y="298">• qnx_explain_error (errno/sig/slog2)</text>
+    <text x="671" y="318">• qnx_utility_usage (`use &lt;util&gt;`)</text>
+    <text x="671" y="340" fill="#94a3b8" font-size="10.5">Zero hallucinated QNX API signatures</text>
+
+    <rect x="657" y="362" width="282" height="114" rx="8" fill="#151630" stroke="#818cf8" stroke-opacity="0.5"/>
+    <text x="671" y="382" fill="#a5b4fc" font-weight="700">Project Scaffolds · M2 (2)</text>
+    <text x="671" y="404">• qnx_scaffold_project</text>
+    <text x="683" y="422" fill="#c7d2fe" font-size="10.5">rt_loop | ipc_server | ort_worker |</text>
+    <text x="683" y="438" fill="#c7d2fe" font-size="10.5">decision_adapter</text>
+    <text x="671" y="458">• qnx_scaffold_resmgr (iofunc)</text>
+
+    <rect x="657" y="486" width="282" height="112" rx="8" fill="#151630" stroke="#818cf8" stroke-opacity="0.5"/>
+    <text x="671" y="506" fill="#a5b4fc" font-weight="700">Linux→QNX 8 Porting · M7 (2)</text>
+    <text x="671" y="528">• qnx_port_audit (36+ QNX8 rules)</text>
+    <text x="671" y="548">• qnx_port_patch_check (diff safety)</text>
+    <text x="671" y="572" fill="#94a3b8" font-size="10.5">Flags epoll, sched_setaffinity, APS, io-pkt</text>
+
+    <rect x="657" y="608" width="282" height="104" rx="8" fill="#151630" stroke="#818cf8" stroke-opacity="0.5"/>
+    <text x="671" y="628" fill="#a5b4fc" font-weight="700">Image &amp; Secpol Audit · M8 (2)</text>
+    <text x="671" y="650">• qnx_ifs_audit (mkifs .build audit)</text>
+    <text x="671" y="670">• qnx_secpol_check (least privilege)</text>
+    <text x="671" y="692" fill="#94a3b8" font-size="10.5">Catches qconn/777 perms/wildcard allow</text>
+  </g>
+
+  <!-- DOMAIN 4: AI, Sim, Assurance & Quality (14) -->
+  <rect x="974" y="132" width="282" height="50" rx="10" fill="#3b0764" stroke="#c084fc" stroke-width="1.8"/>
+  <text x="1115" y="155" text-anchor="middle" fill="#faf5ff" font-size="14" font-weight="700">4. AI, Sim &amp; Assurance (14)</text>
+  <text x="1115" y="173" text-anchor="middle" fill="#e9d5ff" font-size="11">Core · Jobs · M9 · M10 · M11 · M12</text>
+
+  <g font-size="11.5" fill="#f3e8ff">
+    <rect x="974" y="196" width="282" height="142" rx="8" fill="#201133" stroke="#c084fc" stroke-opacity="0.5"/>
+    <text x="988" y="216" fill="#d8b4fe" font-weight="700">Inference &amp; Decision · M9 (4)</text>
+    <text x="988" y="238">• qnx_infer_benchmark (p50/p95/p99)</text>
+    <text x="988" y="258">• qnx_ort_worker_check (ONNX contract)</text>
+    <text x="988" y="278">• qnx_decision_probe (/v1/systemone)</text>
+    <text x="988" y="298">• qnx_tokenizer_parity (BPE/Unigram)</text>
+    <text x="988" y="320" fill="#94a3b8" font-size="10.5">Enforces SPDX license &amp; latency budgets</text>
+
+    <rect x="974" y="348" width="282" height="100" rx="8" fill="#201133" stroke="#c084fc" stroke-opacity="0.5"/>
+    <text x="988" y="368" fill="#d8b4fe" font-weight="700">Simulation Bridge · M10 (2)</text>
+    <text x="988" y="390">• qnx_sim_bridge_status</text>
+    <text x="988" y="410">• qnx_sim_step (step-lock plant)</text>
+    <text x="988" y="432" fill="#94a3b8" font-size="10.5">Deterministic offline step verification</text>
+
+    <rect x="974" y="458" width="282" height="104" rx="8" fill="#201133" stroke="#c084fc" stroke-opacity="0.5"/>
+    <text x="988" y="478" fill="#d8b4fe" font-weight="700">Assurance &amp; CI Gate · M11 (2)</text>
+    <text x="988" y="500">• qnx_assurance_case (GSN G1–G5)</text>
+    <text x="988" y="520">• qnx_ci_gate_eval (release policy)</text>
+    <text x="988" y="544" fill="#94a3b8" font-size="10.5">Blocks release on Grade C or lint errors</text>
+
+    <rect x="974" y="572" width="282" height="140" rx="8" fill="#201133" stroke="#c084fc" stroke-opacity="0.5"/>
+    <text x="988" y="592" fill="#d8b4fe" font-weight="700">Core, Jobs &amp; Self-Audit (6)</text>
+    <text x="988" y="614">• qnx_env_check / qnx_version (Core)</text>
+    <text x="988" y="634">• qnx_job_status / qnx_job_cancel (Jobs)</text>
+    <text x="988" y="654">• qnx_mcp_health (M12 runtime)</text>
+    <text x="988" y="674">• qnx_tool_audit (M12 schema parity)</text>
+    <text x="988" y="696" fill="#94a3b8" font-size="10.5">Zero orphan/missing handlers enforced</text>
+  </g>
+</svg>
