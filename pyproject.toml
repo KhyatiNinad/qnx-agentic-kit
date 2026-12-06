@@ -29,3 +29,12 @@ qnx-kit-server = "mcp.qnx_kit_server.server:main"
 [tool.setuptools.packages.find]
 where = ["cli", "."]
 include = ["qak*", "mcp*", "harnesses*"]
+
+[tool.setuptools.package-data]
+"mcp.qnx_kit_server" = [
+    "modules/m04_build_run/runner/*.c",
+    "modules/m05_evidence/*.c",
+    "modules/m02_scaffold/templates/**/*",
+    "modules/m03_lint/fixtures/*",
+    "modules/m01_docs/*.txt",
+]

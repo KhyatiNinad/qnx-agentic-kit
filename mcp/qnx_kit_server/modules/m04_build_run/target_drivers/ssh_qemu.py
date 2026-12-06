@@ -13,6 +13,8 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from ....job_manager import job_cancel, job_start, job_status
+from ....runtime_guard import run_bounded
+from ..target_ops import parse_slog2_output
 from .driver_base import TargetDriver
 
 # TIMING_CAVEAT: QEMU timing is relative only — not hardware-grade
@@ -93,28 +95,21 @@ class SshQemuDriver(TargetDriver):
 
     def _run_local(self, cmd: List[str], timeout_s: int = 30) -> Dict[str, Any]:
         try:
-            proc = subprocess.run(
-                cmd,
-                capture_output=True,
-                text=True,
-                timeout=timeout_s,
-                check=False,
-            )
+            res = run_bounded(cmd, timeout_s=float(timeout_s))
+            stdout = res.stdout.decode("utf-8", "replace")
+            stderr = res.stderr.decode("utf-8", "replace")
+            if res.cancelled:
+                stderr = (stderr + "\nCancelled by client.").strip()
+            elif res.timed_out:
+                stderr = (stderr + f"\nCommand timed out after {timeout_s}s").strip()
             return {
-                "status": "ok" if proc.returncode == 0 else "error",
+                "status": "ok" if (res.returncode == 0 and not res.timed_out and not res.cancelled) else "error",
                 "cmd": " ".join(cmd),
-                "stdout": proc.stdout,
-                "stderr": proc.stderr,
-                "exit_code": proc.returncode,
-                "timing_caveat": _TIMING_CAVEAT,
-            }
-        except subprocess.TimeoutExpired:
-            return {
-                "status": "error",
-                "cmd": " ".join(cmd),
-                "stdout": "",
-                "stderr": f"Command timed out after {timeout_s}s",
-                "exit_code": -1,
+                "stdout": stdout,
+                "stderr": stderr,
+                "exit_code": -1 if (res.timed_out or res.cancelled) else (res.returncode if res.returncode is not None else -1),
+                "timed_out": res.timed_out,
+                "cancelled": res.cancelled,
                 "timing_caveat": _TIMING_CAVEAT,
             }
         except OSError as exc:
@@ -267,9 +262,16 @@ class SshQemuDriver(TargetDriver):
         return self._run_local(full_cmd, timeout_s=timeout_s)
 
     def fetch_logs(self) -> Dict[str, Any]:
-        return self.run_cmd("slog2info -w 2>/dev/null || cat /var/log/slog2 2>/dev/null || echo ''")
+        res = self.run_cmd("date +%s && slog2info -f -s -t 2>/dev/null || cat /var/log/slog2 2>/dev/null || echo ''")
+        if res.get("status") == "ok" and res.get("stdout"):
+            parsed = parse_slog2_output(res["stdout"])
+            res["entries"] = parsed["entries"]
+            res["total_entries"] = parsed["total_entries"]
+            res["matched"] = parsed["matched"]
+            res["returned"] = parsed["returned"]
+        return res
 
     def get_crash(self) -> Dict[str, Any]:
         return self.run_cmd(
-            "ls -la /var/dumps 2>/dev/null || ls -la /tmp/*.core 2>/dev/null || echo 'no_dumps'"
+            "ls -la /data/var/dumper 2>/dev/null || ls -la /var/dumps 2>/dev/null || ls -la /tmp/*.core 2>/dev/null || echo 'no_dumps'"
         )

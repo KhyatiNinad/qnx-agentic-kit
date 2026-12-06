@@ -1,0 +1,12 @@
+id: T30
+slug: decision_adapter_scaffold_and_abstain
+title: "Decision Adapter Scaffold & Deadline Abstain Verification"
+category: inference
+difficulty: medium
+timing_sensitive: true
+prompt: "Scaffold a custom IDecisionModelAdapter with qnx_scaffold_project(template='decision_adapter') and verify fail-closed deadline abstain behavior."
+expected_artifacts:
+  - decision_abstain_report.json
+acceptance_criteria:
+  - qnx_scaffold_project generates C++ IDecisionModelAdapter boilerplate + manifest + budgets
+  - Unreachable /v1/decisions endpoint fails closed to DENY

@@ -15,7 +15,7 @@ import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-_VALID_TEMPLATES = ("rt_loop", "ipc_server", "resmgr", "ort_worker")
+_VALID_TEMPLATES = ("rt_loop", "ipc_server", "resmgr", "ort_worker", "decision_adapter")
 _SAFE_NAME_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_-]{0,63}$")
 
 
@@ -127,6 +127,44 @@ int main(void) {{
 """
 
 
+def _render_decision_adapter_main(project_name: str) -> str:
+    return f"""// {project_name} — Custom IDecisionModelAdapter skeleton for QNX 8.0
+#include "decision_adapter.h"
+#include "decision_ir.h"
+
+#include <memory>
+#include <string>
+
+namespace {{
+
+class {project_name}Adapter final : public laya::IDecisionModelAdapter {{
+public:
+    std::string family_id() const override {{ return "{project_name}"; }}
+    bool initialize(const laya::ModelManifestEntry&, std::shared_ptr<laya::ITokenizer>, std::string&) override {{
+        return true;
+    }}
+    bool encode(const laya::DecisionRequestIR& req, laya::EncodedInput& out, std::string&) const override {{
+        laya::PromptLogitSpec spec;
+        for (const auto& q : req.questions) {{
+            spec.item_prompts.push_back(q.instructions);
+            spec.option_labels.push_back(q.options.empty() ? std::vector<std::string>{{"False", "True"}} : q.options);
+        }}
+        out = spec;
+        return true;
+    }}
+    bool decode(const laya::DecisionRequestIR& req, const laya::RawBackendOutput& raw,
+                laya::DecisionResponseIR& resp, std::string&) const override {{
+        resp.ok = raw.ok;
+        resp.abstained = !raw.ok;
+        resp.model_used = req.model;
+        return raw.ok;
+    }}
+}};
+
+}} // namespace
+"""
+
+
 def _render_budgets_yaml(project_name: str) -> str:
     return f"""project: {project_name}
 tasks:
@@ -187,14 +225,26 @@ def qnx_scaffold_project(
     main_src = (
         _render_ipc_server_main(proj)
         if tmpl == "ipc_server"
-        else (_render_ort_worker_main(proj) if tmpl == "ort_worker" else _render_rt_loop_main(proj))
+        else (
+            _render_ort_worker_main(proj)
+            if tmpl == "ort_worker"
+            else (_render_decision_adapter_main(proj) if tmpl == "decision_adapter" else _render_rt_loop_main(proj))
+        )
     )
-    main_ext = "src/ort_c_worker.c" if tmpl == "ort_worker" else "src/main.cpp"
+    main_ext = (
+        "src/ort_c_worker.c"
+        if tmpl == "ort_worker"
+        else ("src/decision_adapter.cpp" if tmpl == "decision_adapter" else "src/main.cpp")
+    )
     files: Dict[str, str] = {
         "CMakeLists.txt": _render_cmake(proj),
         main_ext: main_src,
         "qak-budgets.yaml": _render_budgets_yaml(proj),
     }
+    if tmpl == "decision_adapter":
+        files["manifest/decision_manifest.yaml"] = (
+            f"allow_restricted_licenses: false\nmodels:\n  - id: {proj}-v1\n    family_adapter: {proj}\n    license: Apache-2.0\n"
+        )
 
     written: List[str] = []
     if not dry_run:

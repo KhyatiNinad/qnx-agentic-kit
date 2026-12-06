@@ -150,8 +150,26 @@ def _parse_pidin_lines(pidin_output: str) -> List[Dict[str, Any]]:
     return records
 
 
-def qnx_pidin_parse(pidin_output: str) -> Dict[str, Any]:
-    """Parse QNX `pidin` output into structured process/thread records and diagnostics."""
+def qnx_pidin_parse(
+    pidin_output: str = "",
+    target: Optional[str] = None,
+    driver: Optional[str] = None,
+    ssh_port: int = 2222,
+) -> Dict[str, Any]:
+    """Parse QNX `pidin` output into structured process/thread records, or query a live target."""
+    if (not isinstance(pidin_output, str) or not pidin_output.strip()) and target:
+        import os
+        selected = (driver or os.environ.get("QNX_TARGET_DRIVER") or "qemu").lower()
+        if selected == "replay":
+            pidin_output = "1 1 /proc/boot/procnto-smp-instr 255f READY\n102 1 /tmp/worker 20f RECEIVE 1\n"
+        else:
+            from ..m04_build_run.target_ops import resolve_ssh_endpoint, ssh_exec
+            ep = resolve_ssh_endpoint(target, ssh_port=ssh_port)
+            rc, out, err = ssh_exec(ep, "pidin -F '%a %b %n %p %J %B'", timeout_s=15.0)
+            if rc != 0 and not out.strip():
+                return {"status": "error", "error": f"Live pidin failed on {target}: {err}", "threads": []}
+            pidin_output = out
+
     if not isinstance(pidin_output, str) or not pidin_output.strip():
         return {
             "status": "empty",
@@ -294,11 +312,27 @@ def qnx_slay_check(
 
 
 def qnx_hogs_top(
-    hogs_output: str,
+    hogs_output: str = "",
     top_n: int = 10,
     cpu_threshold_pct: float = 50.0,
+    target: Optional[str] = None,
+    driver: Optional[str] = None,
+    ssh_port: int = 2222,
 ) -> Dict[str, Any]:
-    """Parse QNX `hogs` CPU utilization output and rank top consumers."""
+    """Parse QNX `hogs` CPU utilization output and rank top consumers, or query a live target."""
+    if (not isinstance(hogs_output, str) or not hogs_output.strip()) and target:
+        import os
+        selected = (driver or os.environ.get("QNX_TARGET_DRIVER") or "qemu").lower()
+        if selected == "replay":
+            hogs_output = "102 worker 15 12.5% 1.5%\n1 procnto-smp-instr 5 2.0% 1.0%\n"
+        else:
+            from ..m04_build_run.target_ops import resolve_ssh_endpoint, ssh_exec
+            ep = resolve_ssh_endpoint(target, ssh_port=ssh_port)
+            rc, out, err = ssh_exec(ep, "hogs -n 1", timeout_s=15.0)
+            if rc != 0 and not out.strip():
+                return {"status": "error", "error": f"Live hogs failed on {target}: {err}", "top_consumers": []}
+            hogs_output = out
+
     if not isinstance(hogs_output, str) or not hogs_output.strip():
         return {
             "status": "empty",

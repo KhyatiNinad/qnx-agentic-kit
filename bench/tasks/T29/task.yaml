@@ -1,0 +1,13 @@
+id: T29
+slug: systemone_parity_probe
+title: "Decision Inference /v1/systemone Parity & Manifest Probe"
+category: inference
+difficulty: medium
+timing_sensitive: false
+prompt: "Probe /v1/systemone, inspect tokenizer parity, and validate decision_manifest.yaml SPDX policy."
+expected_artifacts:
+  - decision_probe.json
+acceptance_criteria:
+  - qnx_decision_probe validates endpoint URL safely (no CRLF/non-http)
+  - qnx_tokenizer_parity detects Unigram/WordPiece/BPE families accurately
+  - Blocked restricted SPDX model licenses flagged fail-closed

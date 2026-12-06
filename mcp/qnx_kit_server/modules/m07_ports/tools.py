@@ -21,12 +21,37 @@ _LINUX_ONLY_HEADERS: Tuple[Tuple[re.Pattern[str], str, str], ...] = (
     (re.compile(r'#\s*include\s*[<"]sys/timerfd\.h[>"]'), "PORT-003", "Linux timerfd.h is unavailable on QNX 8.0; use timer_create() with SIGEV_PULSE."),
     (re.compile(r'#\s*include\s*[<"]linux/[^>"]+[>"]'), "PORT-004", "Linux kernel header detected; guard with #ifndef __QNXNTO__ or replace with POSIX/QNX API."),
     (re.compile(r'#\s*include\s*[<"]execinfo\.h[>"]'), "PORT-005", "glibc execinfo.h backtrace() is not standard on QNX; guard with #ifndef __QNXNTO__."),
+    (re.compile(r'#\s*include\s*[<"]sys/signalfd\.h[>"]'), "PORT-006", "Linux signalfd.h is unavailable on QNX 8.0; use sigwaitinfo() or SIGEV_PULSE."),
+    (re.compile(r'#\s*include\s*[<"]sys/inotify\.h[>"]'), "PORT-007", "Linux inotify.h is unavailable on QNX 8.0; use ionotify() or polling."),
+    (re.compile(r'#\s*include\s*[<"]sys/prctl\.h[>"]'), "PORT-008", "Linux prctl.h is unavailable on QNX 8.0; use pthread_setname_np() or procmgr APIs."),
+    (re.compile(r'#\s*include\s*[<"]sys/sendfile\.h[>"]'), "PORT-009", "Linux sendfile.h is unavailable on QNX 8.0; copy via read()/write() loop."),
+    (re.compile(r'#\s*include\s*[<"]sys/sysinfo\.h[>"]'), "PORT-013", "Linux sys/sysinfo.h is unavailable on QNX 8.0; query _syspage_ptr or /proc."),
+    (re.compile(r'#\s*include\s*[<"]gnu/libc-version\.h[>"]'), "PORT-014", "glibc gnu/libc-version.h is unavailable on QNX libc."),
+    (re.compile(r'#\s*include\s*[<"]features\.h[>"]'), "PORT-015", "glibc features.h is non-portable; rely on <sys/platform.h> or POSIX feature macros."),
+    (re.compile(r'#\s*include\s*[<"]byteswap\.h[>"]'), "PORT-016", "Linux byteswap.h is unavailable on QNX; use <gulliver.h> (ENDIAN_SWAP*) or compiler builtins."),
+    (re.compile(r'#\s*include\s*[<"]endian\.h[>"]'), "PORT-017", "Linux endian.h may differ; on QNX check <sys/param.h> or <gulliver.h>."),
 )
 
 _GLIBC_ISMS: Tuple[Tuple[re.Pattern[str], str, str], ...] = (
     (re.compile(r"\bmalloc_trim\s*\("), "PORT-010", "glibc malloc_trim() is unavailable on QNX; remove or guard with #ifndef __QNXNTO__."),
     (re.compile(r"\bpthread_yield\s*\("), "PORT-011", "pthread_yield() is deprecated/Linux-specific; use sched_yield()."),
     (re.compile(r"\bstrdupa\s*\("), "PORT-012", "glibc strdupa() is non-portable; use strdup() with explicit free or stack buffer."),
+    (re.compile(r"\bstrndupa\s*\("), "PORT-018", "glibc strndupa() is non-portable; use strndup() or bounded stack buffer."),
+    (re.compile(r"\bsched_setaffinity\s*\("), "PORT-019", "Linux sched_setaffinity() is unavailable on QNX 8.0; use ThreadCtl(_NTO_TCTL_RUNMASK, ...)."),
+    (re.compile(r"\bsched_getaffinity\s*\("), "PORT-022", "Linux sched_getaffinity() is unavailable on QNX 8.0; use ThreadCtl(_NTO_TCTL_RUNMASK_GET_AND_SET_INHERIT, ...)."),
+    (re.compile(r"\bpthread_setaffinity_np\s*\("), "PORT-023", "pthread_setaffinity_np() is unavailable on QNX 8.0; use ThreadCtl(_NTO_TCTL_RUNMASK, ...)."),
+    (re.compile(r"\bmemfd_create\s*\("), "PORT-024", "Linux memfd_create() is unavailable on QNX 8.0; use shm_open() + shm_ctl()."),
+    (re.compile(r"\bgettid\s*\("), "PORT-025", "Linux gettid() syscall wrapper is unavailable on QNX; use pthread_self() or gettid via Neutrino."),
+    (re.compile(r"\bsyscall\s*\(\s*SYS_"), "PORT-026", "Linux raw syscall(SYS_*) is invalid on QNX Neutrino microkernel."),
+    (re.compile(r"\bprctl\s*\("), "PORT-027", "Linux prctl() is unavailable on QNX; guard with #ifndef __QNXNTO__."),
+    (re.compile(r"\bmallopt\s*\("), "PORT-028", "glibc mallopt() extensions differ on QNX allocator; guard or review."),
+    (re.compile(r"\bdlvsym\s*\("), "PORT-029", "GNU dlvsym() is unavailable on QNX ldqnx; use standard dlsym()."),
+    (re.compile(r"\bsecure_getenv\s*\("), "PORT-031", "GNU secure_getenv() is unavailable on QNX; check issetugid() + getenv()."),
+    (re.compile(r"\brawmemchr\s*\("), "PORT-032", "GNU rawmemchr() is unavailable on QNX; use standard memchr() or strchr()."),
+    (re.compile(r"\bSO_REUSEPORT\b"), "PORT-033", "Verify SO_REUSEPORT support under QNX 8.0 io-sock; guard with #ifdef SO_REUSEPORT."),
+    (re.compile(r"\b(?:SCHED_APS_|SchedCtl\s*\(\s*SCHED_APS)"), "PORT-034", "Adaptive Partitioning Scheduler (APS) was removed in QNX OS 8.0; use priority/runmask scheduling."),
+    (re.compile(r"\bio-pkt\b"), "PORT-035", "io-pkt was replaced by io-sock in QNX OS 8.0; update network configuration."),
+    (re.compile(r"\bepoll_(?:create1?|ctl|wait)\s*\("), "PORT-036", "Linux epoll API is unavailable on QNX 8.0; port to ionotify() or select()/poll()."),
 )
 
 _RT_ALLOC_RE = re.compile(r"\b(malloc|calloc|realloc|new\s+[A-Za-z_])\b")

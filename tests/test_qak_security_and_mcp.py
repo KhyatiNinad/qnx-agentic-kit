@@ -137,7 +137,7 @@ class TestMcpServerAndModules(unittest.TestCase):
 
         health = qnx_mcp_health()
         self.assertEqual(health["status"], "ok", health)
-        self.assertEqual(health["registered_tools"], 41)
+        self.assertEqual(health["registered_tools"], 53)
 
         audit = qnx_tool_audit()
         self.assertEqual(audit["status"], "ok", audit)
@@ -262,6 +262,36 @@ class TestMcpServerAndModules(unittest.TestCase):
         mres = run_matrix(condition_key="C4", replay=True, tasks_filter=["T01"])
         self.assertEqual(mres["harnesses_tested"], 7)
         self.assertTrue(all(r["pass_at_1"] == 1.0 for r in mres["matrix"]))
+
+    def test_m09_decision_probe_tokenizer_and_adapter_scaffold(self) -> None:
+        from qnx_kit_server.modules.m02_scaffold.tools import qnx_scaffold_project
+        from qnx_kit_server.modules.m09_inference.tools import qnx_decision_probe, qnx_tokenizer_parity
+
+        sc = qnx_scaffold_project("my_ptr_adapter", template="decision_adapter", dry_run=True)
+        self.assertEqual(sc["status"], "ok", sc)
+        self.assertIn("src/decision_adapter.cpp", sc["files"])
+        self.assertIn("manifest/decision_manifest.yaml", sc["files"])
+
+        bad_probe = qnx_decision_probe("http://127.0.0.1:8081/v1\r\nX-Injected: 1")
+        self.assertEqual(bad_probe["status"], "error")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            man = Path(tmp) / "decision_manifest.yaml"
+            man.write_text(
+                "allow_restricted_licenses: false\nmodels:\n  - id: laya\n    license: Apache-2.0\n  - id: lfm3\n    license: LFM-Open-1.0\n",
+                encoding="utf-8",
+            )
+            pr = qnx_decision_probe("http://127.0.0.1:1/v1/systemone", manifest_path=str(man), timeout_sec=0.5)
+            self.assertEqual(pr["status"], "unreachable")
+            self.assertEqual(pr["fail_closed_verdict"], "DENY")
+            self.assertIn("lfm3", pr["manifest"]["spdx_blocked_models"])
+
+            tok = Path(tmp) / "tokenizer.json"
+            tok.write_text('{"added_tokens":[{"id":0,"content":"<s>"}],"model":{"type":"Unigram","vocab":[["<s>",-1.0],["▁ok",-1.2]]}}', encoding="utf-8")
+            tp = qnx_tokenizer_parity(str(tok), "Is this ok?")
+            self.assertEqual(tp["status"], "ok")
+            self.assertEqual(tp["tokenizer_kind"], "Unigram")
+            self.assertEqual(tp["vocab_size"], 2)
 
 
 if __name__ == "__main__":
