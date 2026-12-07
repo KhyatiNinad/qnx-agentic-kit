@@ -227,3 +227,6 @@ __marimo__/
 *.onnx
 *.onnx_data
 *.gguf
+
+# Local hackathon submission media (large binaries)
+submissions/

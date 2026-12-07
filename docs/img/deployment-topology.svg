@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 500" width="1280" height="500" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="bg-top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="50%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#f5f3ff"/>
+    </linearGradient>
+    <radialGradient id="orb-t1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb-t2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb-t3" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="card-indigo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef2ff" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.86"/>
+    </linearGradient>
+    <linearGradient id="card-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0f9ff" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.86"/>
+    </linearGradient>
+    <linearGradient id="card-emerald" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ecfdf5" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.86"/>
+    </linearGradient>
+    <filter id="glass-sh-top" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="500" rx="20" fill="url(#bg-top)"/>
+  <circle cx="200" cy="120" r="220" fill="url(#orb-t1)"/>
+  <circle cx="640" cy="390" r="230" fill="url(#orb-t2)"/>
+  <circle cx="1080" cy="140" r="220" fill="url(#orb-t3)"/>
+
+  <!-- Header -->
+  <text x="48" y="54" fill="#0f172a" font-size="28" font-weight="800" letter-spacing="-0.4">Where Everything Runs (Deployment Topology)</text>
+  <text x="48" y="80" fill="#475569" font-size="14" font-weight="500">Clean separation across Developer IDE, QNX Host (WSL2 or Native Linux), and QNX OS 8.0 Target</text>
+
+  <!-- COLUMN 1: Developer Machine -->
+  <g filter="url(#glass-sh-top)">
+    <rect x="44" y="108" width="340" height="352" rx="18" fill="url(#card-indigo)" stroke="#a5b4fc" stroke-width="1.5"/>
+    <rect x="44" y="108" width="340" height="54" rx="18" fill="#4f46e5" fill-opacity="0.10"/>
+    <text x="68" y="138" fill="#3730a3" font-size="17" font-weight="800">1. Developer Machine</text>
+    <text x="68" y="156" fill="#4f46e5" font-size="12" font-weight="600">Windows 11 or Linux Desktop</text>
+
+    <rect x="64" y="178" width="300" height="66" rx="12" fill="#ffffff" fill-opacity="0.9" stroke="#c7d2fe" stroke-width="1.2"/>
+    <text x="80" y="201" fill="#0f172a" font-size="14" font-weight="700">7 AI Harnesses (IDE / CLI)</text>
+    <text x="80" y="222" fill="#475569" font-size="11.5" font-family="'Cascadia Code', Consolas, monospace">claude · codex · gemini · antigravity</text>
+    <text x="80" y="236" fill="#475569" font-size="11.5" font-family="'Cascadia Code', Consolas, monospace">opencode · cursor · copilot</text>
+
+    <rect x="64" y="256" width="300" height="54" rx="12" fill="#ffffff" fill-opacity="0.9" stroke="#c7d2fe" stroke-width="1.2"/>
+    <text x="80" y="279" fill="#0f172a" font-size="14" font-weight="700">MCP Client</text>
+    <text x="80" y="298" fill="#475569" font-size="12">Discovers &amp; invokes 53 typed tools</text>
+
+    <rect x="64" y="322" width="300" height="58" rx="12" fill="#ffffff" fill-opacity="0.9" stroke="#c7d2fe" stroke-width="1.2"/>
+    <text x="80" y="345" fill="#0f172a" font-size="14" font-weight="700">14 Skills &amp; Commands / Agents</text>
+    <text x="80" y="364" fill="#475569" font-size="12">Loaded into the harness via `qak install`</text>
+
+    <rect x="64" y="392" width="300" height="52" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+    <text x="80" y="414" fill="#92400e" font-size="14" font-weight="700">8 Policy Hooks (H1–H8)</text>
+    <text x="80" y="432" fill="#78350f" font-size="12">Pre-shell, RT lint, secret guard, HMAC</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="388" y1="284" x2="462" y2="284" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arrow-head)"/>
+  <rect x="392" y="236" width="68" height="36" rx="8" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1"/>
+  <text x="426" y="252" text-anchor="middle" fill="#3730a3" font-size="10.5" font-weight="700">MCP stdio</text>
+  <text x="426" y="265" text-anchor="middle" fill="#4f46e5" font-size="10" font-weight="600">wsl.exe / sh</text>
+
+  <!-- COLUMN 2: QNX Host (WSL2 / Linux) -->
+  <g filter="url(#glass-sh-top)">
+    <rect x="470" y="108" width="340" height="352" rx="18" fill="url(#card-sky)" stroke="#7dd3fc" stroke-width="1.5"/>
+    <rect x="470" y="108" width="340" height="54" rx="18" fill="#0284c7" fill-opacity="0.10"/>
+    <text x="494" y="138" fill="#0c4a6e" font-size="17" font-weight="800">2. QNX Host Environment</text>
+    <text x="494" y="156" fill="#0369a1" font-size="12" font-weight="600">WSL2 (on Windows) or Native Linux</text>
+
+    <rect x="490" y="178" width="300" height="82" rx="12" fill="#ffffff" fill-opacity="0.92" stroke="#bae6fd" stroke-width="1.2"/>
+    <text x="506" y="202" fill="#0f172a" font-size="14" font-weight="700">qnx-kit MCP Server (53 Tools)</text>
+    <text x="506" y="222" fill="#475569" font-size="12">Hosted here with QNX env sourced</text>
+    <text x="506" y="241" fill="#0369a1" font-size="11.5" font-weight="600">Build, lint, port, crash MI2, RTA, CI</text>
+
+    <rect x="490" y="274" width="300" height="80" rx="12" fill="#ffffff" fill-opacity="0.92" stroke="#bae6fd" stroke-width="1.2"/>
+    <text x="506" y="298" fill="#0f172a" font-size="14" font-weight="700">QNX SDP 8.0 Toolchain</text>
+    <text x="506" y="318" fill="#475569" font-size="12" font-family="'Cascadia Code', Consolas, monospace">qcc · ntox86_64-gdb · traceprinter</text>
+    <text x="506" y="337" fill="#475569" font-size="12">mkqnximage · secpol · QEMU/KVM</text>
+
+    <rect x="490" y="368" width="300" height="76" rx="12" fill="#ffffff" fill-opacity="0.92" stroke="#bae6fd" stroke-width="1.2"/>
+    <text x="506" y="392" fill="#0f172a" font-size="14" font-weight="700">qak CLI &amp; Governance Ledger</text>
+    <text x="506" y="412" fill="#475569" font-size="12">SHA-256 ledger.jsonl + HMAC nonces</text>
+    <text x="506" y="430" fill="#475569" font-size="12">Offline bundles &amp; QNX-Bench runner</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="814" y1="284" x2="888" y2="284" stroke="#059669" stroke-width="2.5" marker-end="url(#arrow-emerald)"/>
+  <rect x="818" y="236" width="68" height="36" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="852" y="252" text-anchor="middle" fill="#065f46" font-size="10.5" font-weight="700">SSH / SCP</text>
+  <text x="852" y="265" text-anchor="middle" fill="#059669" font-size="10" font-weight="600">PGID safe</text>
+
+  <!-- COLUMN 3: QNX 8.0 Target -->
+  <g filter="url(#glass-sh-top)">
+    <rect x="896" y="108" width="340" height="352" rx="18" fill="url(#card-emerald)" stroke="#6ee7b7" stroke-width="1.5"/>
+    <rect x="896" y="108" width="340" height="54" rx="18" fill="#059669" fill-opacity="0.10"/>
+    <text x="920" y="138" fill="#064e3b" font-size="17" font-weight="800">3. QNX OS 8.0 Target</text>
+    <text x="920" y="156" fill="#059669" font-size="12" font-weight="600">QEMU VM (KVM) or Real Hardware Board</text>
+
+    <rect x="916" y="178" width="300" height="66" rx="12" fill="#ffffff" fill-opacity="0.92" stroke="#a7f3d0" stroke-width="1.2"/>
+    <text x="932" y="201" fill="#0f172a" font-size="14" font-weight="700">QNX OS 8.0 Kernel &amp; Binaries</text>
+    <text x="932" y="221" fill="#475569" font-size="12">Deployed ELFs run under qnx_kit_run</text>
+    <text x="932" y="236" fill="#059669" font-size="11.5" font-weight="600">Bounded timeouts · Zero orphans</text>
+
+    <rect x="916" y="256" width="300" height="60" rx="12" fill="#ffffff" fill-opacity="0.92" stroke="#a7f3d0" stroke-width="1.2"/>
+    <text x="932" y="279" fill="#0f172a" font-size="14" font-weight="700">Crash Provenance (/proc/dumper)</text>
+    <text x="932" y="299" fill="#475569" font-size="12">Core dumps matched by GNU Build ID</text>
+
+    <rect x="916" y="328" width="300" height="60" rx="12" fill="#ffffff" fill-opacity="0.92" stroke="#a7f3d0" stroke-width="1.2"/>
+    <text x="932" y="351" fill="#0f172a" font-size="14" font-weight="700">Kernel Trace (tracelogger)</text>
+    <text x="932" y="371" fill="#475569" font-size="12">.kev captures (Grade C under QEMU)</text>
+
+    <rect x="916" y="400" width="300" height="44" rx="12" fill="#ffffff" fill-opacity="0.92" stroke="#a7f3d0" stroke-width="1.2"/>
+    <text x="932" y="427" fill="#0f172a" font-size="13.5" font-weight="700">Live Telemetry: pidin · hogs · slog2</text>
+  </g>
+</svg>

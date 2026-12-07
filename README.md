@@ -1,7 +1,21 @@
 # `qnx-agentic-kit` (`qnx-kit` / `qak`)
 
-**The Complete Agentic Engineering Kit for QNX Neutrino RTOS 8.0**  
+**The Complete Agentic Engineering Kit for QNX OS 8.0**  
 *7 AI Coding Harnesses · 8 Deterministic Policy Hooks · 53 Hardened MCP Tools · Target C Runner & GDB/MI2 Crash Provenance · `.kev` Kernel Trace & RTA Evidence · Cryptographic Governance Ledger · 14 Canonical Skills · 30-Task `QNX-Bench`*
+
+<p align="center">
+  <img src="docs/img/hero-four-layers.svg" alt="QNX Agentic Kit — One Kit, Four Layers" width="100%"/>
+</p>
+
+## What Is `qnx-agentic-kit`?
+
+**`qnx-agentic-kit`** is a complete, harness-agnostic engineering kit for **QNX OS 8.0** teams who want AI coding agents to build, lint, deploy, debug, and profile real-time targets safely. With one `qak install` command, it wires **53 typed MCP tools**, **14 domain skills**, and **8 deterministic policy hooks (`H1`–`H8`)** into **7 AI harnesses** (`claude`, `codex`, `gemini-cli`, `antigravity`, `opencode`, `cursor`, and `copilot`) — replacing ad-hoc SSH shells with bounded, process-group-tracked runs that leave zero orphan processes. When a binary faults, `qnx_get_crash` matches `/proc/dumper` cores against the local ELF's GNU Build ID and PID before returning a GDB/MI2 source-level backtrace, refusing stale symbols (`core_mismatch`), while `.kev` trace tools report schedulability with explicit **Grade C (QEMU)** vs hardware timing provenance. You don't even need QNX SDP 8.0 installed to explore the kit: on any machine you can run `qak doctor` to inspect missing host tools and fix hints, validate all 7 harness configs, and run the **25 offline unit and security tests** (`pytest -q`).
+
+## Where Everything Runs (Deployment Topology)
+
+<p align="center">
+  <img src="docs/img/deployment-topology.svg" alt="QNX Agentic Kit — Deployment Topology (Developer Machine, QNX Host/WSL2, QNX 8.0 Target)" width="100%"/>
+</p>
 
 > **Hands-On Codelab:** Walk through installation, 7-harness wiring, RT lint, crash provenance, `.kev` RTA, and cryptographic governance in **[docs/codelab-qnx-agentic-kit.md](docs/codelab-qnx-agentic-kit.md)**.
 

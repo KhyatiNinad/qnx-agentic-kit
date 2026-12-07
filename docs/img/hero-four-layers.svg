@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" width="1280" height="540" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="bg-hero" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="50%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#f5f3ff"/>
+    </linearGradient>
+    <radialGradient id="orb-h1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb-h2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb-h3" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb-h4" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#c084fc" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="glass-row-indigo" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#eef2ff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.82"/>
+    </linearGradient>
+    <linearGradient id="glass-row-purple" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#faf5ff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.82"/>
+    </linearGradient>
+    <linearGradient id="glass-row-sky" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f0f9ff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.82"/>
+    </linearGradient>
+    <linearGradient id="glass-row-emerald" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ecfdf5" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.82"/>
+    </linearGradient>
+
+    <filter id="glass-shadow-hero" x="-4%" y="-8%" width="108%" height="122%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Bright Glassmorphic Mesh Background -->
+  <rect width="1280" height="540" rx="20" fill="url(#bg-hero)"/>
+  <circle cx="190" cy="95" r="240" fill="url(#orb-h1)"/>
+  <circle cx="1100" cy="120" r="250" fill="url(#orb-h2)"/>
+  <circle cx="240" cy="460" r="220" fill="url(#orb-h3)"/>
+  <circle cx="960" cy="430" r="240" fill="url(#orb-h4)"/>
+
+  <!-- Title -->
+  <text x="56" y="72" fill="#0f172a" font-size="40" font-weight="800" letter-spacing="-0.6">One kit. Four layers.</text>
+  <rect x="970" y="42" width="254" height="34" rx="17" fill="#eef2ff" stroke="#6366f1" stroke-width="1.2"/>
+  <text x="1097" y="64" text-anchor="middle" fill="#4338ca" font-size="12" font-weight="700" letter-spacing="0.4">QNX OS 8.0</text>
+
+  <!-- Layer 1: 7 AI harnesses -->
+  <g filter="url(#glass-shadow-hero)">
+    <rect x="56" y="106" width="1168" height="86" rx="18" fill="url(#glass-row-indigo)" stroke="#c7d2fe" stroke-width="1.4"/>
+    <path d="M74 106 L64 106 Q56 106 56 114 L56 184 Q56 192 64 192 L74 192" fill="none" stroke="#6366f1" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="96" cy="149" r="6" fill="#6366f1"/>
+    <text x="118" y="157" fill="#4338ca" font-size="23" font-weight="700">7 AI harnesses</text>
+    <text x="410" y="143" fill="#1e293b" font-size="18" font-weight="600" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace">claude  ·  codex  ·  gemini  ·  antigravity  ·  opencode</text>
+    <text x="410" y="170" fill="#1e293b" font-size="18" font-weight="600" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace">cursor  ·  copilot</text>
+  </g>
+
+  <!-- Layer 2: 8 policy hooks -->
+  <g filter="url(#glass-shadow-hero)">
+    <rect x="56" y="210" width="1168" height="86" rx="18" fill="url(#glass-row-purple)" stroke="#e9d5ff" stroke-width="1.4"/>
+    <path d="M74 210 L64 210 Q56 210 56 218 L56 288 Q56 296 64 296 L74 296" fill="none" stroke="#8b5cf6" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="96" cy="253" r="6" fill="#8b5cf6"/>
+    <text x="118" y="261" fill="#6d28d9" font-size="23" font-weight="700">8 policy hooks</text>
+    <text x="410" y="260" fill="#334155" font-size="19" font-weight="500">Pre-shell safety, post-edit RT lint, secret redaction, stop gate</text>
+  </g>
+
+  <!-- Layer 3: 53 MCP tools -->
+  <g filter="url(#glass-shadow-hero)">
+    <rect x="56" y="314" width="1168" height="86" rx="18" fill="url(#glass-row-sky)" stroke="#bae6fd" stroke-width="1.4"/>
+    <path d="M74 314 L64 314 Q56 314 56 322 L56 392 Q56 400 64 400 L74 400" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="96" cy="357" r="6" fill="#0284c7"/>
+    <text x="118" y="365" fill="#0369a1" font-size="23" font-weight="700">53 MCP tools</text>
+    <text x="410" y="364" fill="#334155" font-size="19" font-weight="500">Build, run, crash triage, kernel trace, porting, image audit</text>
+  </g>
+
+  <!-- Layer 4: QNX 8.0 target -->
+  <g filter="url(#glass-shadow-hero)">
+    <rect x="56" y="418" width="1168" height="86" rx="18" fill="url(#glass-row-emerald)" stroke="#a7f3d0" stroke-width="1.4"/>
+    <path d="M74 418 L64 418 Q56 418 56 426 L56 496 Q56 504 64 504 L74 504" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="96" cy="461" r="6" fill="#10b981"/>
+    <text x="118" y="469" fill="#047857" font-size="23" font-weight="700">QNX 8.0 target</text>
+    <text x="410" y="468" fill="#334155" font-size="19" font-weight="500">QEMU or real board, with zero orphan processes</text>
+  </g>
+</svg>
