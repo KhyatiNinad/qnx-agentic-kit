@@ -1,6 +1,8 @@
-# `qnx-agentic-kit` (`qnx-kit` / `qak`)
+# QNX Agentic Kit (`qak`) — Agentic Engineering Harness for QNX OS 8.0
 
-**The Complete Agentic Engineering Kit for QNX OS 8.0**  
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![Target: QNX OS 8.0](https://img.shields.io/badge/Target-QNX%20OS%208.0-green.svg)](#prerequisites)
+
 *7 AI Coding Harnesses · 8 Deterministic Policy Hooks · 53 Hardened MCP Tools · Target C Runner & GDB/MI2 Crash Provenance · `.kev` Kernel Trace & RTA Evidence · Cryptographic Governance Ledger · 14 Canonical Skills · 30-Task `QNX-Bench`*
 
 <p align="center">
