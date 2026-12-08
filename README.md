@@ -228,6 +228,12 @@ flowchart TD
 
 ## 60-Second Quickstart
 
+- **QNX Version:** QNX OS 8.0 / QNX SDP 8.0.0 (`qnx800`)
+- **Target:** QEMU `x86_64` with KVM (`QSTI` image: `output/ifs.bin` + `output/disk-qemu.vmdk`, 6 vCPUs, 8 GB RAM, SSH on `127.0.0.1:2222` as `qnxuser`), booted via `run-qsti-8g-fast.sh` (also supports `aarch64le`, SSH-only boards/AMIs, and serial targets)
+- **Toolchain:** QNX SDP 8.0 `qcc` / `q++` (`gcc_ntox86_64` / `gcc_ntoaarch64le`) and Python 3.10+ stdlib `qak` CLI / MCP server on WSL2 Ubuntu 24.04
+
+For full step-by-step instructions on installing WSL2, QNX SDP 8.0, QEMU/KVM, unpacking and booting the QSTI image with `run-qsti-8g-fast.sh`, configuring passwordless SSH, and installing `onnxruntime` APKs, see the **[QNX OS 8.0 Environment Setup Guide](docs/qnx-environment-setup.md)**.
+
 ### 1. Install & Check Environment
 ```bash
 git clone https://github.com/KhyatiNinad/qnx-agentic-kit.git
