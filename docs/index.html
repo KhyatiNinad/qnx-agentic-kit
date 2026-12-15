@@ -79,19 +79,18 @@
 </td></tr>
 </table>
 <h2 is-upgraded>Host Preparation (Live QEMU Track)</h2>
-<p>If you are setting up a fresh Ubuntu build box for QNX 8.0 QEMU targets:</p>
+<p>Follow our interactive <a href="qnx-environment-setup/index.html#0" target="_blank"><strong>QNX 8.0 Environment Setup Guide</strong></a> for Windows + WSL2 + nested KVM (<code>.wslconfig</code>) + QSTI QEMU (<code>127.0.0.1:2222</code>, user <code>qnxuser</code>, <code>~/.ssh/qnx-target</code>). For a bare Ubuntu host or <code>libvirt</code> <code>virbr0</code> setup:</p>
 <ol type="1">
 <li>Obtain a non-commercial QNX SDP 8.0 license following <a href="https://qnx.github.io/codelabs/get-non-commercial-qnx-license/" target="_blank">Get a Free Non-Commercial QNX 8.0 License</a> and install into <code>~/qnx800</code>.</li>
-<li>Install virtualization &amp; OpenSSH packages and join the <code>kvm</code> / <code>libvirt</code> groups: <pre><code language="language-bash" class="language-bash">sudo apt-get update
-sudo apt-get install -y qemu-system-x86 libvirt-daemon-system bridge-utils python3-venv git openssh-client cmake
-sudo adduser &#34;$USER&#34; kvm
-sudo adduser &#34;$USER&#34; libvirt
+<li>Install virtualization &amp; OpenSSH packages and join the <code>kvm</code> group (plus optional <code>libvirt</code> if using <code>virbr0</code>): <pre><code language="language-bash" class="language-bash">sudo apt-get update
+sudo apt-get install -y qemu-system-x86 bridge-utils python3-venv git openssh-client cmake
+sudo usermod -aG kvm &#34;$USER&#34;
+# Optional for mkqnximage --run / virbr0:
+# sudo apt-get install -y libvirt-daemon-system &amp;&amp; sudo usermod -aG libvirt &#34;$USER&#34;
 # Log out and back in for group membership to take effect
 </code></pre>
 </li>
-<li>Generate an ed25519 SSH key if you do not already have one, and verify <code>virbr0</code>: <pre><code language="language-bash" class="language-bash">[ -f ~/.ssh/id_ed25519 ] || ssh-keygen -t ed25519 -N &#39;&#39; -f ~/.ssh/id_ed25519
-virsh -c qemu:///system net-list
-~/qnx800/host/common/mkqnximage/qemu/check-net
+<li>Generate an ed25519 SSH key for QSTI QEMU (<code>~/.ssh/qnx-target</code> or <code>~/.ssh/id_ed25519</code>): <pre><code language="language-bash" class="language-bash">[ -f ~/.ssh/qnx-target ] || ssh-keygen -t ed25519 -N &#39;&#39; -f ~/.ssh/qnx-target
 </code></pre>
 </li>
 </ol>
@@ -114,7 +113,10 @@ pip install -e &#34;./qnx-agentic-kit[mcp,dev]&#34;
 </code></pre>
 </li>
 <li><strong>Configure security confinement boundaries:</strong><pre><code language="language-bash" class="language-bash">export QAK_WORKSPACE=&#34;$QAK_LAB/work&#34;
-export QAK_ALLOW_TARGETS=&#34;dev*,cl*&#34;
+export QAK_ALLOW_TARGETS=&#34;qemu*,dev*,cl*&#34;
+export QAK_SSH_HOSTS=&#34;127.0.0.1,localhost&#34;
+export QAK_TRUST_FIRST_USE=1
+export QAK_NONCE_SECRET=&#34;demo-secret-2026&#34;
 export QAK_STATE_DIR=&#34;$QAK_LAB/state&#34;
 export QAK_TARGETS_DIR=&#34;$QAK_LAB/targets&#34;
 </code></pre>
@@ -148,7 +150,10 @@ python3 -m cli.qak doctor --brief
 <li><strong>Preview installation across all 7 harnesses:</strong><pre><code language="language-bash" class="language-bash">python3 -m cli.qak install --client all --host linux --dry-run
 </code></pre>
 On Windows with WSL2, pass <code>--host wsl</code> so MCP launchers wrap cleanly into WSL2.</li>
-<li><strong>Install for your active harness</strong> (example: Claude Code, Cursor, Codex, or Antigravity):<pre><code language="language-bash" class="language-bash"># Choose one or more: claude | cursor | codex | copilot | antigravity | opencode | gemini-cli
+<li><strong>Install for your active harness</strong> (example: Antigravity on Windows + WSL2, or Claude Code / Cursor / Codex on Linux):<pre><code language="language-bash" class="language-bash"># Choose one or more: claude | cursor | codex | copilot | antigravity | opencode | gemini-cli
+# Windows + WSL2 (wraps MCP launchers through wsl.exe):
+python3 -m cli.qak install --client antigravity --host wsl
+# Native Linux:
 python3 -m cli.qak install --client claude --host linux
 </code></pre>
 For <strong>Claude Code</strong>, this writes:<ul>
@@ -258,8 +263,8 @@ print(res)
 </ul>
 <h2 is-upgraded>Step 6.3: Boot Target (QEMU, SSH Board/AMI, Serial, or Replay)</h2>
 <ul>
-<li><strong>Local QEMU target:</strong> Call <code>qnx_target_up(driver="qemu", arch="x86_64")</code> (or use your running QEMU VM on <code>:2222</code>).</li>
-<li><strong>Existing QNX 8.0 hardware (Raspberry Pi 5) or AWS Graviton AMI (</strong><strong><code>aarch64le</code></strong><strong>):</strong><pre><code language="language-bash" class="language-bash">export QAK_SSH_HOSTS=&#34;192.168.1.*,*.compute.amazonaws.com&#34;
+<li><strong>Local QEMU target (`127.0.0.1:2222`):</strong> Call <code>qnx_target_register(name="qemu-x86_64", host="127.0.0.1", port=2222, user="qnxuser")</code> or <code>qnx_target_up(driver="qemu", arch="x86_64")</code>.</li>
+<li><strong>Existing QNX 8.0 hardware (Raspberry Pi 5) or AWS Graviton AMI (<code>aarch64le</code>):</strong><pre><code language="language-bash" class="language-bash">export QAK_SSH_HOSTS=&#34;127.0.0.1,localhost,192.168.1.*,*.compute.amazonaws.com&#34;
 </code></pre>
 Then ask your agent to call <code>qnx_target_register(name="devboard", host="<ip>", arch="aarch64le", host_key_fingerprint="SHA256:...")</code>.</li>
 <li><strong>Offline CI / No QEMU:</strong> Use <code>driver="replay"</code>.</li>

@@ -57,22 +57,21 @@ Duration: 04:00
 
 ### Host Preparation (Live QEMU Track)
 
-If you are setting up a fresh Ubuntu build box for QNX 8.0 QEMU targets:
+Follow our interactive **[QNX 8.0 Environment Setup Guide](qnx-environment-setup/index.html#0)** for Windows + WSL2 + nested KVM (`.wslconfig`) + QSTI QEMU (`127.0.0.1:2222`, user `qnxuser`, `~/.ssh/qnx-target`). For a bare Ubuntu host or `libvirt` `virbr0` setup:
 
 1. Obtain a non-commercial QNX SDP 8.0 license following [Get a Free Non-Commercial QNX 8.0 License](https://qnx.github.io/codelabs/get-non-commercial-qnx-license/) and install into `~/qnx800`.
-2. Install virtualization & OpenSSH packages and join the `kvm` / `libvirt` groups:
+2. Install virtualization & OpenSSH packages and join the `kvm` group (plus optional `libvirt` if using `virbr0`):
    ```bash
    sudo apt-get update
-   sudo apt-get install -y qemu-system-x86 libvirt-daemon-system bridge-utils python3-venv git openssh-client cmake
-   sudo adduser "$USER" kvm
-   sudo adduser "$USER" libvirt
+   sudo apt-get install -y qemu-system-x86 bridge-utils python3-venv git openssh-client cmake
+   sudo usermod -aG kvm "$USER"
+   # Optional for mkqnximage --run / virbr0:
+   # sudo apt-get install -y libvirt-daemon-system && sudo usermod -aG libvirt "$USER"
    # Log out and back in for group membership to take effect
    ```
-3. Generate an ed25519 SSH key if you do not already have one, and verify `virbr0`:
+3. Generate an ed25519 SSH key for QSTI QEMU (`~/.ssh/qnx-target` or `~/.ssh/id_ed25519`):
    ```bash
-   [ -f ~/.ssh/id_ed25519 ] || ssh-keygen -t ed25519 -N '' -f ~/.ssh/id_ed25519
-   virsh -c qemu:///system net-list
-   ~/qnx800/host/common/mkqnximage/qemu/check-net
+   [ -f ~/.ssh/qnx-target ] || ssh-keygen -t ed25519 -N '' -f ~/.ssh/qnx-target
    ```
 
 > aside negative
@@ -99,7 +98,10 @@ Create an isolated workspace and Python virtual environment so everything in thi
 2. **Configure security confinement boundaries:**
    ```bash
    export QAK_WORKSPACE="$QAK_LAB/work"
-   export QAK_ALLOW_TARGETS="dev*,cl*"
+   export QAK_ALLOW_TARGETS="qemu*,dev*,cl*"
+   export QAK_SSH_HOSTS="127.0.0.1,localhost"
+   export QAK_TRUST_FIRST_USE=1
+   export QAK_NONCE_SECRET="demo-secret-2026"
    export QAK_STATE_DIR="$QAK_LAB/state"
    export QAK_TARGETS_DIR="$QAK_LAB/targets"
    ```
@@ -134,9 +136,12 @@ Unlike single-client MCP servers or standalone skill folders, `qnx-agentic-kit` 
    ```
    On Windows with WSL2, pass `--host wsl` so MCP launchers wrap cleanly into WSL2.
 
-2. **Install for your active harness** (example: Claude Code, Cursor, Codex, or Antigravity):
+2. **Install for your active harness** (example: Antigravity on Windows + WSL2, or Claude Code / Cursor / Codex on Linux):
    ```bash
    # Choose one or more: claude | cursor | codex | copilot | antigravity | opencode | gemini-cli
+   # Windows + WSL2 (wraps MCP launchers through wsl.exe):
+   python3 -m cli.qak install --client antigravity --host wsl
+   # Native Linux:
    python3 -m cli.qak install --client claude --host linux
    ```
    For **Claude Code**, this writes:
