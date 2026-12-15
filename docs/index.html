@@ -27,7 +27,7 @@
                   environment="web"
                   feedback-link="https://github.com/KhyatiNinad/qnx-agentic-kit/issues">
     
-      <google-codelab-step label="1. What You Will Build" duration="2">
+      <google-codelab-step label="What You Will Build" duration="2">
         <p>In this codelab, you will install and operate <strong><code>qnx-agentic-kit</code></strong> (<code>qak</code> CLI + <code>qnx-kit</code> 53-tool MCP server + <code>H1</code>–<code>H8</code> hooks + 14 Agent Skills) to turn <strong>any</strong> AI coding harness — Claude Code, Cursor, Codex CLI, GitHub Copilot, Antigravity, OpenCode, or Gemini CLI — into a disciplined <strong>QNX Neutrino RTOS 8.0</strong> engineering environment.</p>
 <p class="image-container"><img alt="QNX Agentic Kit — One Kit, Four Layers" src="img/8f817fa6f88a5ae4.svg"></p>
 <p class="image-container"><img alt="QNX Agentic Dev Kit Architecture" src="img/a836a87a56ee9a39.svg"></p>
@@ -49,7 +49,7 @@
 
       </google-codelab-step>
     
-      <google-codelab-step label="2. Before You Begin" duration="4">
+      <google-codelab-step label="Before You Begin" duration="4">
         <h2 is-upgraded>System Requirements</h2>
 <p class="image-container"><img alt="QNX Agentic Kit Deployment Topology" src="img/1b19bc0cbccf0dce.svg"></p>
 <table>
@@ -101,9 +101,7 @@ virsh -c qemu:///system net-list
 
       </google-codelab-step>
     
-      <google-codelab-step label="3. Install 
-qnx-agentic-kit &amp; Run 
-qak doctor" duration="4">
+      <google-codelab-step label="Install qnx-agentic-kit &amp; Run qak doctor" duration="4">
         <p>Create an isolated workspace and Python virtual environment so everything in this codelab is clean and reproducible.</p>
 <ol type="1">
 <li><strong>Clone and install in editable mode (with MCP and test dependencies):</strong><pre><code language="language-bash" class="language-bash">export QAK_LAB=&#34;$HOME/qak-codelab&#34;
@@ -144,12 +142,8 @@ python3 -m cli.qak doctor --brief
 
       </google-codelab-step>
     
-      <google-codelab-step label="4. Wire All 7 AI Harnesses &amp; Verify MCP Health" duration="4">
-        <p>Unlike single-client MCP servers or standalone skill folders, <code>qnx-agentic-kit</code> generates <strong>client-native MCP configs, policy hooks (</strong></p>
-<p><strong><code>H1</code></strong></p>
-<p><strong>–</strong></p>
-<p><strong><code>H8</code></strong></p>
-<p><strong>), slash commands, and 14 canonical skills</strong> for 7 harnesses from one source of truth.</p>
+      <google-codelab-step label="Wire All 7 AI Harnesses &amp; Verify MCP Health" duration="4">
+        <p>Unlike single-client MCP servers or standalone skill folders, <code>qnx-agentic-kit</code> generates <strong>client-native MCP configs, policy hooks (<code>H1</code>–<code>H8</code>), slash commands, and 14 canonical skills</strong> for 7 harnesses from one source of truth.</p>
 <ol type="1">
 <li><strong>Preview installation across all 7 harnesses:</strong><pre><code language="language-bash" class="language-bash">python3 -m cli.qak install --client all --host linux --dry-run
 </code></pre>
@@ -191,10 +185,7 @@ print(&#34;AUDIT:&#34;, qnx_tool_audit())
 
       </google-codelab-step>
     
-      <google-codelab-step label="5. Enforce Real-Time Safety &amp; Porting Hygiene (
-R01–
-R09 &amp; 
-M7)" duration="5">
+      <google-codelab-step label="Enforce Real-Time Safety &amp; Porting Hygiene (R01–R09 &amp; M7)" duration="5">
         <p>Before compiling anything for QNX 8.0, <code>qnx-agentic-kit</code> guards the edit loop against real-time violations and non-portable Linux APIs.</p>
 <h2 is-upgraded>Exercise A: Catch Real-Time Violations with <code>M3</code> (<code>R01</code>–<code>R09</code>)</h2>
 <ol type="1">
@@ -250,7 +241,7 @@ print(qnx_port_audit(snippet))
 
       </google-codelab-step>
     
-      <google-codelab-step label="6. Scaffold, Cross-Build &amp; Run Safely on Target" duration="6">
+      <google-codelab-step label="Scaffold, Cross-Build &amp; Run Safely on Target" duration="6">
         <h2 is-upgraded>Step 6.1: Scaffold a Deterministic QNX Project (<code>M2</code>)</h2>
 <p>Generate a QNX 8.0 <code>rt_loop</code> project (includes <code>mlockall</code>, <code>CLOCK_MONOTONIC</code> + <code>clock_nanosleep(TIMER_ABSTIME)</code>, <code>CMakeLists.txt</code>, and <code>qak-budgets.yaml</code>):</p>
 <pre><code language="language-bash" class="language-bash">python3 -c &#39;
@@ -286,10 +277,7 @@ Then ask your agent to call <code>qnx_target_register(name="devboard", host="<ip
 
       </google-codelab-step>
     
-      <google-codelab-step label="7. Debug Crashes with Core Provenance (
-qnx_get_crash) &amp; Live 
-pidin/
-slog2" duration="6">
+      <google-codelab-step label="Debug Crashes with Core Provenance (qnx_get_crash) &amp; Live pidin/slog2" duration="6">
         <h2 is-upgraded>Part A: Verified Crash Backtrace (<code>dumper</code> + GNU Build ID + GDB/MI2)</h2>
 <p>Create a small crashing program <code>$QAK_LAB/work/crash_demo.c</code>:</p>
 <pre><code language="language-c" class="language-c">#include &lt;stdio.h&gt;
@@ -343,9 +331,7 @@ int main(void) {
 
       </google-codelab-step>
     
-      <google-codelab-step label="8. Capture 
-.kev Trace Evidence, RTA &amp; Statistical Comparison (
-M5)" duration="5">
+      <google-codelab-step label="Capture .kev Trace Evidence, RTA &amp; Statistical Comparison (M5)" duration="5">
         <p>Every real-time performance claim in <code>qnx-agentic-kit</code> must be backed by <code>M5</code> evidence and tagged with its <strong>Timing Grade</strong>:</p>
 <ul>
 <li><strong>Grade A:</strong> Bare-metal physical QNX hardware target</li>
@@ -382,8 +368,7 @@ print(&#34;Report written:&#34;, rep[&#34;output_path&#34;], &#34;Grade:&#34;, r
 
       </google-codelab-step>
     
-      <google-codelab-step label="9. Autonomy Nonces, Cryptographic Ledger, Bundles &amp; 
-QNX-Bench" duration="4">
+      <google-codelab-step label="Autonomy Nonces, Cryptographic Ledger, Bundles &amp; QNX-Bench" duration="4">
         <ol type="1">
 <li><strong>Test </strong><strong><code>L3</code></strong><strong> single-use HMAC-SHA256 approval nonces (</strong><strong><code>H8_autonomy_guard</code></strong><strong>):</strong><pre><code language="language-bash" class="language-bash">TOKEN=$(python3 -c &#39;from cli.qak.approve import issue_token; print(issue_token(&#34;target_actuate&#34;)[&#34;token&#34;])&#39;)
 echo &#34;Issued token: ${TOKEN:0:24}...&#34;
@@ -414,7 +399,7 @@ python3 -m pytest -q
 
       </google-codelab-step>
     
-      <google-codelab-step label="10. Clean Up &amp; Next Steps" duration="1">
+      <google-codelab-step label="Clean Up &amp; Next Steps" duration="1">
         <ol type="1">
 <li>Stop any running target (<code>qnx_target_down</code>) and remove the temporary codelab workspace: <pre><code language="language-bash" class="language-bash">rm -rf &#34;$QAK_LAB&#34;
 </code></pre>
