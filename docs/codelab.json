@@ -1,0 +1,31 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2026-12-15T10:56:20+05:30",
+  "id": "qnx-agentic-dev-kit",
+  "duration": 41,
+  "title": "Build, Guard, and Verify QNX 8.0 Real-Time Systems with QNX Agentic Kit",
+  "authors": "QNX Harness Adapter Team",
+  "summary": "Install qnx-agentic-kit across 7 AI coding harnesses, enforce real-time lint hooks (R01-R09), build and run safely on QNX OS 8.0 targets, debug crashes with verified core provenance, capture .kev RTA evidence, and seal receipts in a cryptographic ledger.",
+  "source": "codelab-qnx-agentic-kit.md",
+  "theme": "",
+  "status": [
+    "published"
+  ],
+  "category": [
+    "gettingstarted",
+    "real-time\u0026safety",
+    "ai\u0026tooling"
+  ],
+  "tags": [
+    "agentic",
+    "codelab",
+    "mcp",
+    "qnx8",
+    "real-time"
+  ],
+  "feedback": "https://github.com/KhyatiNinad/qnx-agentic-kit/issues",
+  "url": "qnx-agentic-dev-kit"
+}

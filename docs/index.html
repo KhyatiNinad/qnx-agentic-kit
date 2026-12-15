@@ -1,0 +1,444 @@
+
+<!doctype html>
+
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>Build, Guard, and Verify QNX 8.0 Real-Time Systems with QNX Agentic Kit</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14"></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  id="qnx-agentic-dev-kit"
+                  title="Build, Guard, and Verify QNX 8.0 Real-Time Systems with QNX Agentic Kit"
+                  environment="web"
+                  feedback-link="https://github.com/KhyatiNinad/qnx-agentic-kit/issues">
+    
+      <google-codelab-step label="1. What You Will Build" duration="2">
+        <p>In this codelab, you will install and operate <strong><code>qnx-agentic-kit</code></strong> (<code>qak</code> CLI + <code>qnx-kit</code> 53-tool MCP server + <code>H1</code>–<code>H8</code> hooks + 14 Agent Skills) to turn <strong>any</strong> AI coding harness — Claude Code, Cursor, Codex CLI, GitHub Copilot, Antigravity, OpenCode, or Gemini CLI — into a disciplined <strong>QNX Neutrino RTOS 8.0</strong> engineering environment.</p>
+<p class="image-container"><img alt="QNX Agentic Kit — One Kit, Four Layers" src="img/8f817fa6f88a5ae4.svg"></p>
+<p class="image-container"><img alt="QNX Agentic Dev Kit Architecture" src="img/a836a87a56ee9a39.svg"></p>
+<p><strong>What you will do step by step:</strong></p>
+<ol type="1">
+<li>Install <code>qnx-agentic-kit</code> and run <code>qak doctor</code> to verify QNX SDP 8.0, <code>qcc</code>, QEMU/KVM, and <code>traceprinter</code>.</li>
+<li>Wire all <strong>7 AI coding harnesses</strong> from one canonical source via <code>qak install</code> and verify zero drift.</li>
+<li>Trigger and fix real-time safety violations (<code>R01</code>–<code>R09</code>) and Linux-to-QNX 8.0 porting issues (<code>M7</code> 36+ rules) <strong>before code compiles</strong>.</li>
+<li>Scaffold a deterministic QNX C/C++ loop (<code>M2</code>), cross-compile with <code>qnx_build</code> (<code>-fdiagnostics-format=json</code> + ELF build ID), and deploy safely without <code>ETXTBSY</code> or orphan processes.</li>
+<li>Debug a crashing QNX binary using <strong><code>qnx_get_crash</code></strong> (<code>dumper</code> pulse + GNU build-ID provenance + <code>ntox86_64-gdb</code> MI2) and observe <code>core_mismatch</code> refusal on stale cores.</li>
+<li>Inspect live thread states (<code>pidin</code> <code>SEND</code>/<code>RECEIVE</code>/<code>REPLY</code>/<code>MUTEX</code>) and <code>slog2</code> logs, and stop a hung user-space process safely with <code>/proc/<pid>/ctl</code> verification.</li>
+<li>Capture <code>.kev</code> kernel trace evidence, run fixed-priority Response Time Analysis (RTA) and Mann-Whitney U regression checks with <strong>Grade A/B/C</strong> timing caveats.</li>
+<li>Issue single-use HMAC-SHA256 <code>L3</code> approval tokens, verify the SHA-256 hash-chained ledger, scrub secrets, and replay an offline evidence bundle.</li>
+</ol>
+<p class="image-container"><img alt="Closed-Loop QNX Verification &amp; Crash Provenance" src="img/4f653c6017317055.svg"></p>
+<aside class="special"><p><strong>Two Ways to Complete This Lab:</strong> Every step below supports <strong>Track A (Live QNX 8.0 Target — QEMU/KVM, AWS Graviton AMI, or Raspberry Pi 5)</strong> AND <strong>Track B (Offline / CI Replay Mode — zero QNX SDP or QEMU required)</strong> using <code>driver="replay"</code> and <code>qak</code> stdlib tooling.</p>
+</aside>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="2. Before You Begin" duration="4">
+        <h2 is-upgraded>System Requirements</h2>
+<p class="image-container"><img alt="QNX Agentic Kit Deployment Topology" src="img/1b19bc0cbccf0dce.svg"></p>
+<table>
+<tr><td colspan="1" rowspan="1"><p>Requirement</p>
+</td><td colspan="1" rowspan="1"><p>Track A: Live QNX 8.0 Target</p>
+</td><td colspan="1" rowspan="1"><p>Track B: Offline / CI Replay</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><strong>OS</strong></p>
+</td><td colspan="1" rowspan="1"><p>Ubuntu 22.04+ / WSL2 Linux x86_64 (or macOS/Windows client via <code>ssh -T</code> to Linux build host)</p>
+</td><td colspan="1" rowspan="1"><p>Linux, macOS, WSL2, or Windows</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><strong>Python</strong></p>
+</td><td colspan="1" rowspan="1"><p>Python <strong>3.10+</strong> (<code>python3 --version</code>)</p>
+</td><td colspan="1" rowspan="1"><p>Python <strong>3.10+</strong></p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><strong>QNX SDP 8.0</strong></p>
+</td><td colspan="1" rowspan="1"><p>Installed via QNX Software Center (<code>~/qnx800/qnxsdp-env.sh</code>) with free non-commercial license</p>
+</td><td colspan="1" rowspan="1"><p>Not required</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><strong>Target</strong></p>
+</td><td colspan="1" rowspan="1"><p>QEMU (<code>qemu-system-x86_64</code> + <code>/dev/kvm</code> + <code>libvirt</code> <code>virbr0</code>) OR SSH-reachable QNX 8.0 board/AMI (<code>aarch64le</code>)</p>
+</td><td colspan="1" rowspan="1"><p>Built-in <code>ReplayDriver</code> + 30-task <code>QNX-Bench</code></p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><strong>AI Client</strong></p>
+</td><td colspan="1" rowspan="1"><p>Any of: Claude Code, Cursor, Codex CLI, GitHub Copilot, Antigravity, OpenCode, Gemini CLI</p>
+</td><td colspan="1" rowspan="1"><p>Optional (CLI/Python checks work standalone)</p>
+</td></tr>
+</table>
+<h2 is-upgraded>Host Preparation (Live QEMU Track)</h2>
+<p>If you are setting up a fresh Ubuntu build box for QNX 8.0 QEMU targets:</p>
+<ol type="1">
+<li>Obtain a non-commercial QNX SDP 8.0 license following <a href="https://qnx.github.io/codelabs/get-non-commercial-qnx-license/" target="_blank">Get a Free Non-Commercial QNX 8.0 License</a> and install into <code>~/qnx800</code>.</li>
+<li>Install virtualization &amp; OpenSSH packages and join the <code>kvm</code> / <code>libvirt</code> groups: <pre><code language="language-bash" class="language-bash">sudo apt-get update
+sudo apt-get install -y qemu-system-x86 libvirt-daemon-system bridge-utils python3-venv git openssh-client cmake
+sudo adduser &#34;$USER&#34; kvm
+sudo adduser &#34;$USER&#34; libvirt
+# Log out and back in for group membership to take effect
+</code></pre>
+</li>
+<li>Generate an ed25519 SSH key if you do not already have one, and verify <code>virbr0</code>: <pre><code language="language-bash" class="language-bash">[ -f ~/.ssh/id_ed25519 ] || ssh-keygen -t ed25519 -N &#39;&#39; -f ~/.ssh/id_ed25519
+virsh -c qemu:///system net-list
+~/qnx800/host/common/mkqnximage/qemu/check-net
+</code></pre>
+</li>
+</ol>
+<aside class="warning"><p><strong>Security Notice: </strong><code>qnx_build</code> executes a project&#39;s own <code>Makefile</code> or <code>CMakeLists.txt</code> on the build host. Only point <code>qnx-kit</code> at repositories you trust, confine host paths with <code>QAK_WORKSPACE</code>, and restrict target names with <code>QAK_ALLOW_TARGETS</code>.</p>
+</aside>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="3. Install 
+qnx-agentic-kit &amp; Run 
+qak doctor" duration="4">
+        <p>Create an isolated workspace and Python virtual environment so everything in this codelab is clean and reproducible.</p>
+<ol type="1">
+<li><strong>Clone and install in editable mode (with MCP and test dependencies):</strong><pre><code language="language-bash" class="language-bash">export QAK_LAB=&#34;$HOME/qak-codelab&#34;
+mkdir -p &#34;$QAK_LAB/work&#34; &amp;&amp; cd &#34;$QAK_LAB&#34;
+
+git clone https://github.com/KhyatiNinad/qnx-agentic-kit.git
+python3 -m venv &#34;$QAK_LAB/venv&#34;
+source &#34;$QAK_LAB/venv/bin/activate&#34;
+pip install -e &#34;./qnx-agentic-kit[mcp,dev]&#34;
+</code></pre>
+</li>
+<li><strong>Configure security confinement boundaries:</strong><pre><code language="language-bash" class="language-bash">export QAK_WORKSPACE=&#34;$QAK_LAB/work&#34;
+export QAK_ALLOW_TARGETS=&#34;dev*,cl*&#34;
+export QAK_STATE_DIR=&#34;$QAK_LAB/state&#34;
+export QAK_TARGETS_DIR=&#34;$QAK_LAB/targets&#34;
+</code></pre>
+<ul>
+<li><code>QAK_WORKSPACE</code>: Confines all host file/build paths via <code>os.path.realpath()</code> (prevents symlink escape).</li>
+<li><code>QAK_ALLOW_TARGETS</code>: Comma-separated globs of permitted target names.</li>
+<li><code>QAK_STATE_DIR</code> / <code>QAK_TARGETS_DIR</code>: Stores target images, pinned <code>known_hosts</code>, binary snapshots, and downloaded cores.</li>
+</ul>
+</li>
+<li><strong>Source QNX SDP 8.0 (Track A) and run </strong><strong><code>qak doctor</code></strong><strong>:</strong><pre><code language="language-bash" class="language-bash">cd &#34;$QAK_LAB/qnx-agentic-kit&#34;
+# Track A (live SDP):
+[ -f ~/qnx800/qnxsdp-env.sh ] &amp;&amp; source ~/qnx800/qnxsdp-env.sh
+
+python3 -m cli.qak doctor
+python3 -m cli.qak doctor --brief
+</code></pre>
+</li>
+</ol>
+<p><strong>Checkpoint (Expected Output):</strong></p>
+<ul>
+<li>Track A prints <code>Overall Status: PASS</code>, showing <code>+ QNX_HOST</code>, <code>+ QNX_TARGET</code>, <code>[✓] qcc</code>, <code>[✓] mkqnximage</code>, <code>[✓] qemu-system-x86_64</code>, <code>[✓] traceprinter</code>, and KVM timing potential.</li>
+<li>Track B (without SDP sourced) prints <code>WARN | SDP: Not Sourced | qcc: Missing | KVM: None (Grade C timing)</code> and still lets you run all offline lint, porting, replay, RTA, and ledger workflows.</li>
+</ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="4. Wire All 7 AI Harnesses &amp; Verify MCP Health" duration="4">
+        <p>Unlike single-client MCP servers or standalone skill folders, <code>qnx-agentic-kit</code> generates <strong>client-native MCP configs, policy hooks (</strong></p>
+<p><strong><code>H1</code></strong></p>
+<p><strong>–</strong></p>
+<p><strong><code>H8</code></strong></p>
+<p><strong>), slash commands, and 14 canonical skills</strong> for 7 harnesses from one source of truth.</p>
+<ol type="1">
+<li><strong>Preview installation across all 7 harnesses:</strong><pre><code language="language-bash" class="language-bash">python3 -m cli.qak install --client all --host linux --dry-run
+</code></pre>
+On Windows with WSL2, pass <code>--host wsl</code> so MCP launchers wrap cleanly into WSL2.</li>
+<li><strong>Install for your active harness</strong> (example: Claude Code, Cursor, Codex, or Antigravity):<pre><code language="language-bash" class="language-bash"># Choose one or more: claude | cursor | codex | copilot | antigravity | opencode | gemini-cli
+python3 -m cli.qak install --client claude --host linux
+</code></pre>
+For <strong>Claude Code</strong>, this writes:<ul>
+<li><code>.claude/settings.json</code> — wires <code>H1_session_start</code> .. <code>H8_autonomy_guard</code> via <code>hooks/qnx-kit-hook.sh</code>.</li>
+<li><code>claude_desktop_config.json</code> — registers the <code>qnx-kit</code> stdio MCP server (<code>python3 -m mcp.qnx_kit_server.server</code>).</li>
+</ul>
+Remote Build Box Setup (Agent on macOS/Windows -&gt; QNX SDP on Linux Host)If your editor runs on macOS or Windows and QNX SDP 8.0 + KVM live on a Linux build box (<code>buildbox</code>), add <code>qnx-kit</code> over <code>ssh -T</code>:<pre><code language="language-bash" class="language-bash">claude mcp add -s project qnx-kit -- ssh -T buildbox env \
+  &#34;QAK_ALLOW_TARGETS=&#39;dev*&#39;&#34; \
+  &#34;QAK_WORKSPACE=/home/$USER/qak-codelab/work&#34; \
+  /home/$USER/qak-codelab/venv/bin/python -m mcp.qnx_kit_server.server
+</code></pre>
+</li>
+<li><strong>Verify zero adapter drift and audit all 53 MCP tools:</strong><pre><code language="language-bash" class="language-bash">python3 harnesses/_base/verify.py
+python3 -c &#39;
+from mcp.qnx_kit_server.modules.m12_server_quality import qnx_mcp_health, qnx_tool_audit
+print(&#34;HEALTH:&#34;, qnx_mcp_health())
+print(&#34;AUDIT:&#34;, qnx_tool_audit())
+&#39;
+</code></pre>
+</li>
+</ol>
+<p><strong>Checkpoint:</strong></p>
+<ul>
+<li><code>harnesses/_base/verify.py</code> reports <code>"all_passed": true</code> across all 7 clients.</li>
+<li><code>qnx_mcp_health()</code> reports <code>"registered_tools": 53, "status": "ok"</code>.</li>
+<li><code>qnx_tool_audit()</code> reports <code>"missing_handlers": [], "orphan_handlers": [], "schema_issues": []</code>.</li>
+</ul>
+<ol type="1" start="4">
+<li><strong>Prompt your AI agent to confirm MCP connectivity:</strong><pre><code language="language-text" class="language-text">Run qnx_env_check and qnx_mcp_health, then summarize what QNX tools and safety hooks are active.
+</code></pre>
+</li>
+</ol>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="5. Enforce Real-Time Safety &amp; Porting Hygiene (
+R01–
+R09 &amp; 
+M7)" duration="5">
+        <p>Before compiling anything for QNX 8.0, <code>qnx-agentic-kit</code> guards the edit loop against real-time violations and non-portable Linux APIs.</p>
+<h2 is-upgraded>Exercise A: Catch Real-Time Violations with <code>M3</code> (<code>R01</code>–<code>R09</code>)</h2>
+<ol type="1">
+<li>Create a deliberately flawed real-time control loop in <code>$QAK_LAB/work/bad_servo.c</code>:<pre><code language="language-bash" class="language-bash">cat &gt; &#34;$QAK_LAB/work/bad_servo.c&#34; &lt;&lt;&#39;EOF&#39;
+#include &lt;pthread.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;stdio.h&gt;
+
+void *worker(void *arg) {
+    while (1) {
+        char *buf = malloc(128);   // R03: heap alloc in hot loop
+        printf(&#34;tick\n&#34;);          // R09: stdio in hot path
+        free(buf);
+    }
+    return NULL;
+}
+
+int main(void) {                   // R08: missing mlockall(MCL_CURRENT | MCL_FUTURE)
+    pthread_t t;
+    pthread_create(&amp;t, NULL, worker, NULL); // R07: missing SCHED_FIFO attrs
+    return 0;
+}
+EOF
+</code></pre>
+</li>
+<li>Run <code>qak lint</code> from CLI (and verify the <code>W1</code> seeded-fault recall benchmark):<pre><code language="language-bash" class="language-bash">python3 -m cli.qak lint &#34;$QAK_LAB/work/bad_servo.c&#34; --json
+python3 bench/seeded_faults/w1/run_w1_recall.py --include-fixtures
+</code></pre>
+</li>
+<li>Simulate what <code>H2_post_edit</code> + <code>H3_pre_shell</code> do automatically inside your harness:<pre><code language="language-bash" class="language-bash">echo &#34;{\&#34;command\&#34;: \&#34;git add \$QNX_TARGET/usr/include\&#34;}&#34; | python3 hooks/policy/h3_pre_shell.py
+</code></pre>
+Notice <code>H3_pre_shell</code> returns <code>"decision": "block"</code> (exit code <code>1</code>), preventing accidental QNX SDK leakage into Git.</li>
+</ol>
+<h2 is-upgraded>Exercise B: Catch Linux-to-QNX 8.0 Porting Bugs (<code>M7</code> 36+ Rules)</h2>
+<p>Test <code>qnx_port_audit</code> against common LLM porting hallucinations (<code><sys/epoll.h></code>, <code>sched_setaffinity</code>, and QNX 7.x Adaptive Partitioning <code>SCHED_APS_*</code> which was removed in QNX 8.0):</p>
+<pre><code language="language-bash" class="language-bash">python3 -c &#39;
+from mcp.qnx_kit_server.modules.m07_ports import qnx_port_audit
+snippet = &#34;&#34;&#34;
+#include &lt;sys/epoll.h&gt;
+void pin_cpu() { sched_setaffinity(0, 0, NULL); }
+void aps_old() { SchedCtl(SCHED_APS_QUERY_PARMS, 0, 0); }
+&#34;&#34;&#34;
+print(qnx_port_audit(snippet))
+&#39;
+</code></pre>
+<p><strong>Checkpoint:</strong></p>
+<ul>
+<li><code>bad_servo.c</code> triggers <code>R03</code>, <code>R07</code>, <code>R08</code>, <code>R09</code>.</li>
+<li><code>run_w1_recall.py</code> outputs <code>precision=1.000 recall=1.000 f1=1.000</code>.</li>
+<li><code>qnx_port_audit</code> flags <code>PORT-001</code> (<code>epoll.h</code> → <code>ionotify</code>/<code>poll</code>), <code>PORT-019</code> (<code>sched_setaffinity</code> → <code>ThreadCtl(_NTO_TCTL_RUNMASK, ...)</code>), and <code>PORT-034</code> (<code>SCHED_APS</code> removed in QNX OS 8.0).</li>
+</ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="6. Scaffold, Cross-Build &amp; Run Safely on Target" duration="6">
+        <h2 is-upgraded>Step 6.1: Scaffold a Deterministic QNX Project (<code>M2</code>)</h2>
+<p>Generate a QNX 8.0 <code>rt_loop</code> project (includes <code>mlockall</code>, <code>CLOCK_MONOTONIC</code> + <code>clock_nanosleep(TIMER_ABSTIME)</code>, <code>CMakeLists.txt</code>, and <code>qak-budgets.yaml</code>):</p>
+<pre><code language="language-bash" class="language-bash">python3 -c &#39;
+from mcp.qnx_kit_server.modules.m02_scaffold import qnx_scaffold_project
+res = qnx_scaffold_project(&#34;servo_demo&#34;, template=&#34;rt_loop&#34;, dry_run=False, output_dir=&#34;&#39;&#34;$QAK_LAB/work/servo_demo&#34;&#39;&#34;)
+print(res)
+&#39;
+</code></pre>
+<h2 is-upgraded>Step 6.2: Ground QNX APIs &amp; Cross-Build (<code>M1</code> + <code>M4</code>)</h2>
+<p>Before editing, ask your agent (or invoke <code>qnx_api_lookup("clock_nanosleep")</code> and <code>qnx_build</code>):</p>
+<ul>
+<li><strong>Track A (Live SDP): </strong><code>qnx_build</code> auto-sources <code>qnxsdp-env.sh</code>, validates flags via <code>check_build_args</code>, passes <code>-fdiagnostics-format=json</code>, generates a QNX CMake toolchain if needed, and inspects built ELF headers for <code>ldqnx</code> and GNU <code>build_id</code>.</li>
+<li><strong>Break-build exercise:</strong> Introduce a typo in <code>servo_demo/src/main.cpp</code> and run <code>qnx_build</code> to observe structured <code>diagnostics[]</code> (<code>file</code>, <code>line</code>, <code>column</code>, <code>severity</code>, <code>message</code>), then revert it.</li>
+</ul>
+<h2 is-upgraded>Step 6.3: Boot Target (QEMU, SSH Board/AMI, Serial, or Replay)</h2>
+<ul>
+<li><strong>Local QEMU target:</strong> Call <code>qnx_target_up(driver="qemu", arch="x86_64")</code> (or use your running QEMU VM on <code>:2222</code>).</li>
+<li><strong>Existing QNX 8.0 hardware (Raspberry Pi 5) or AWS Graviton AMI (</strong><strong><code>aarch64le</code></strong><strong>):</strong><pre><code language="language-bash" class="language-bash">export QAK_SSH_HOSTS=&#34;192.168.1.*,*.compute.amazonaws.com&#34;
+</code></pre>
+Then ask your agent to call <code>qnx_target_register(name="devboard", host="<ip>", arch="aarch64le", host_key_fingerprint="SHA256:...")</code>.</li>
+<li><strong>Offline CI / No QEMU:</strong> Use <code>driver="replay"</code>.</li>
+</ul>
+<h2 is-upgraded>Step 6.4: Content-Addressed Deploy &amp; Bounded Run (<code>qnx_kit_run</code>)</h2>
+<p>When you run <code>qnx_deploy_run(local_path=..., args=[...], timeout_s=10)</code>:</p>
+<ol type="1">
+<li>The host binary is snapshotted under <code>~/.qnx_kit/state/targets/<name>/runs/<run_id>/bin/</code>.</li>
+<li>The binary is uploaded to a <strong>content-addressed</strong> path <code>/tmp/qnx_kit/apps/<sha256_16>/<name></code> (preventing QNX&#39;s <code>scp: Resource busy</code> error when overwriting a running binary).</li>
+<li>On target, <code>qnx_kit_run</code> runs the program in its own <code>setpgid</code> process group with a POSIX timer deadline, capped stdout/stderr, stdin on <code>/dev/null</code>, and <code>-S</code> disconnect cleanup — leaving <strong>zero orphan processes</strong> on timeout or cancellation.</li>
+</ol>
+<aside class="special"><p><strong>Non-Root Execution:</strong> Set <code>QAK_RUN_AS=1000:1000</code> on the MCP server to drop <code>qnx_deploy_run</code> and <code>qnx_run_start</code> child privileges to an unprivileged UID/GID (<code>setgroups</code>/<code>setgid</code>/<code>setuid</code> verified in <code>qnx_kit_run.c</code>) while the runner retains root only to collect dumper cores.</p>
+</aside>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="7. Debug Crashes with Core Provenance (
+qnx_get_crash) &amp; Live 
+pidin/
+slog2" duration="6">
+        <h2 is-upgraded>Part A: Verified Crash Backtrace (<code>dumper</code> + GNU Build ID + GDB/MI2)</h2>
+<p>Create a small crashing program <code>$QAK_LAB/work/crash_demo.c</code>:</p>
+<pre><code language="language-c" class="language-c">#include &lt;stdio.h&gt;
+
+struct sensor { int offset; };
+
+static int read_cal(const struct sensor *s) {
+    return s-&gt;offset; // NULL dereference when s == NULL
+}
+
+int main(void) {
+    const struct sensor *ptr = NULL;
+    printf(&#34;reading=%d\n&#34;, read_cal(ptr));
+    return 0;
+}
+</code></pre>
+<p>Compile with debug symbols (<code>-g</code> and GNU build ID, default on <code>qcc</code>), deploy with <code>qnx_deploy_run</code>, and inspect the crash:</p>
+<ol type="1">
+<li><code>qnx_kit_run</code> registers a QNX pulse (<code>MsgRegisterEvent</code> + <code>DCMD_DUMPER_NOTIFYEVENT</code> on <code>/proc/dumper</code>) before <code>fork()</code>, receives the PID pulse, queries <code>DCMD_DUMPER_GETPATH</code>, and moves the core into the run directory.</li>
+<li>Calling <code>qnx_get_crash(target="qemu", run_id="<run_id>")</code> downloads the core (with size + SHA-256 verification), validates <strong>executable path + PID + GNU build ID</strong>, and drives <code>ntox86_64-gdb --interpreter=mi2</code> to return: <ul>
+<li><code>signal_name</code>: <code>"SIGSEGV"</code>, <code>si_code_name</code>: <code>"SEGV_MAPERR (address not mapped)"</code>, <code>fault_address</code>: <code>"0x0"</code></li>
+<li><code>user_frame</code>: <code>read_cal</code> at <code>crash_demo.c:6</code> with local <code>s = 0x0</code> and source context lines</li>
+<li><code>threads[]</code>: stacks for up to 64 threads</li>
+<li><code>provenance.verified</code>: <code>true</code></li>
+</ul>
+</li>
+</ol>
+<aside class="warning"><p><strong>Try Breaking Provenance:</strong> Rebuild <code>crash_demo.c</code> and pass the <em>new</em> binary with the <em>old </em><code>core_path</code> to <code>qnx_get_crash</code>. <code>qnx-kit</code> immediately refuses it with <code>core_mismatch</code> instead of printing misleading line numbers from the wrong build.</p>
+</aside>
+<h2 is-upgraded>Part B: Diagnose Deadlocks &amp; Logs Without a Target Shell</h2>
+<p>Use <code>qnx_run_start</code>, <code>qnx_run_poll</code> (byte-cursor offsets), <code>qnx_pidin_parse(target=...)</code>, <code>qnx_hogs_top(target=...)</code>, <code>qnx_logs(target=..., min_severity="warning")</code>, and <code>qnx_process_stop(pid=...)</code>:</p>
+<table>
+<tr><td colspan="1" rowspan="1"><p>QNX <code>pidin</code> Thread State</p>
+</td><td colspan="1" rowspan="1"><p>What It Means</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><code>RECEIVE</code></p>
+</td><td colspan="1" rowspan="1"><p>Normal idle server thread blocked in <code>MsgReceive()</code> waiting for clients.</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><code>SEND</code></p>
+</td><td colspan="1" rowspan="1"><p>Client called <code>MsgSend()</code> and server has not received it yet (<code>blocked_on</code> = server PID).</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><code>REPLY</code></p>
+</td><td colspan="1" rowspan="1"><p>Server received the message and has not called <code>MsgReply()</code> yet (<code>blocked_on</code> = server PID).</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><code>MUTEX</code></p>
+</td><td colspan="1" rowspan="1"><p>Thread waiting on a mutex owned by another thread (<code>pid-tid</code>). Look for priority inversion (<code>R01</code>/<code>R02</code>).</p>
+</td></tr>
+</table>
+<p><code>qnx_process_stop</code> inspects <code>/proc/<pid>/ctl</code> (<code>DCMD_PROC_INFO</code> creation <code>start_time</code> token + <code>/proc/<pid>/exefile</code>), refuses PID 1, <code>procnto*</code>, critical processes, and system directories (<code>/proc/boot</code>, <code>/bin</code>, <code>/sbin</code>, <code>/usr</code>, <code>/system</code>), and re-verifies identity right before <code>DCMD_PROC_SIGNAL</code>.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="8. Capture 
+.kev Trace Evidence, RTA &amp; Statistical Comparison (
+M5)" duration="5">
+        <p>Every real-time performance claim in <code>qnx-agentic-kit</code> must be backed by <code>M5</code> evidence and tagged with its <strong>Timing Grade</strong>:</p>
+<ul>
+<li><strong>Grade A:</strong> Bare-metal physical QNX hardware target</li>
+<li><strong>Grade B:</strong> Hardware-accelerated hypervisor (KVM)</li>
+<li><strong>Grade C:</strong> QEMU TCG / simulator / fixture — always emits <code>TIMING_CAVEAT: QEMU timing is relative only — not hardware-grade</code></li>
+</ul>
+<ol type="1">
+<li><strong>Ingest trace data (live </strong><strong><code>.kev</code></strong><strong> via </strong><strong><code>qnx_rt_capture_kev</code></strong><strong> or sample </strong><strong><code>traceprinter</code></strong><strong> text), compute RTA schedulability, and compare baseline vs candidate latencies:</strong><pre><code language="language-bash" class="language-bash">python3 -c &#39;
+from mcp.qnx_kit_server.modules.m05_evidence import (
+    qnx_rt_capture_kev, qnx_rt_analyze, qnx_rt_schedulability, qnx_rt_compare, qnx_rt_report
+)
+sample = &#34;\n&#34;.join([
+    &#34;t:1000 c:0 p:1 tid:2 PRIO=20 THRUNNING&#34;,
+    &#34;t:2200 c:0 p:1 tid:2 PRIO=20 THREADY&#34;,
+    &#34;t:11000 c:0 p:1 tid:2 PRIO=20 THRUNNING&#34;,
+    &#34;t:12350 c:0 p:1 tid:2 PRIO=20 THREADY&#34;,
+])
+print(&#34;Ingest:&#34;, qnx_rt_capture_kev(traceprinter_text=sample, target=&#34;qemu_x86_64&#34;))
+print(&#34;IPC:&#34;, qnx_rt_analyze(&#34;ipc_blocking&#34;, trace_source=sample, target=&#34;qemu_x86_64&#34;))
+print(&#34;RTA:&#34;, qnx_rt_schedulability(trace_source=sample, target=&#34;qemu_x86_64&#34;))
+print(&#34;Compare:&#34;, qnx_rt_compare(
+    baseline_samples=[1400, 1450, 1390, 1420, 1410],
+    candidate_samples=[980, 1010, 975, 990, 995],
+    target=&#34;qemu_x86_64&#34;,
+))
+rep = qnx_rt_report(trace_source=sample, output_path=&#34;/tmp/qak-rt-report.html&#34;, target=&#34;qemu_x86_64&#34;)
+print(&#34;Report written:&#34;, rep[&#34;output_path&#34;], &#34;Grade:&#34;, rep[&#34;timing_grade&#34;])
+&#39;
+</code></pre>
+</li>
+<li>Open <code>/tmp/qak-rt-report.html</code> in a browser to inspect the embedded SVG latency histogram, RTA table, and <code>Grade C</code> caveat banner.</li>
+</ol>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="9. Autonomy Nonces, Cryptographic Ledger, Bundles &amp; 
+QNX-Bench" duration="4">
+        <ol type="1">
+<li><strong>Test </strong><strong><code>L3</code></strong><strong> single-use HMAC-SHA256 approval nonces (</strong><strong><code>H8_autonomy_guard</code></strong><strong>):</strong><pre><code language="language-bash" class="language-bash">TOKEN=$(python3 -c &#39;from cli.qak.approve import issue_token; print(issue_token(&#34;target_actuate&#34;)[&#34;token&#34;])&#39;)
+echo &#34;Issued token: ${TOKEN:0:24}...&#34;
+</code></pre>
+<ul>
+<li><code>H8_autonomy_guard</code> verifies the HMAC signature, binds it to the <code>target_actuate</code> operation, and marks the nonce spent in <code>~/.qnx_kit/used_nonces.jsonl</code> so replays fail closed.</li>
+</ul>
+</li>
+<li><strong>Record, verify, scrub, and bundle evidence:</strong><pre><code language="language-bash" class="language-bash">python3 -m cli.qak ledger add --kind codelab --summary &#34;Completed full QNX 8.0 codelab loop&#34;
+python3 -m cli.qak ledger verify
+python3 -m cli.qak attest
+python3 -m cli.qak scrub &#34;$QAK_LAB/work&#34; --dry-run
+</code></pre>
+</li>
+<li><strong>Run the 30-task, 7-harness </strong><strong><code>QNX-Bench</code></strong><strong> evaluation matrix &amp; full test suite:</strong><pre><code language="language-bash" class="language-bash">python3 -m bench.report_matrix --condition C4
+python3 -m unittest discover -s tests -v
+python3 -m pytest -q
+</code></pre>
+</li>
+</ol>
+<p><strong>Checkpoint:</strong></p>
+<ul>
+<li><code>qak ledger verify</code> returns <code>VALID</code>.</li>
+<li><code>bench.report_matrix</code> outputs <code>tasks=30 pass@1=1.00 lint_clean=1.00 evidence=1.00</code> across all 7 harnesses.</li>
+<li><code>unittest</code> and <code>pytest</code> report <strong>25/25 PASS</strong>.</li>
+</ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="10. Clean Up &amp; Next Steps" duration="1">
+        <ol type="1">
+<li>Stop any running target (<code>qnx_target_down</code>) and remove the temporary codelab workspace: <pre><code language="language-bash" class="language-bash">rm -rf &#34;$QAK_LAB&#34;
+</code></pre>
+</li>
+<li><strong>Continue exploring:</strong><ul>
+<li><a href="../README.md" target="_blank">README.md</a> — 53-tool MCP hierarchy, architecture diagrams, and security model</li>
+<li><a href="../implementation-plan-new.md" target="_blank">implementation-plan-new.md</a> — v2 engineering architecture &amp; roadmap</li>
+<li><a href="../test-plan.md" target="_blank">test-plan.md</a> — L1–L11 test matrix</li>
+<li><a href="../codelab/codelab.md" target="_blank">codelab/codelab.md</a> — 20-minute offline smoke lab</li>
+<li><a href="https://qnx.github.io/codelabs/" target="_blank">QNX Codelabs Portal</a> — official QNX SDP 8.0 codelabs</li>
+</ul>
+</li>
+</ol>
+
+
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+
+</body>
+</html>

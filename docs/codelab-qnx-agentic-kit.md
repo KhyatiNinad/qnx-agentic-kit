@@ -19,6 +19,8 @@ Duration: 02:00
 
 In this codelab, you will install and operate **`qnx-agentic-kit`** (`qak` CLI + `qnx-kit` 53-tool MCP server + `H1`–`H8` hooks + 14 Agent Skills) to turn **any** AI coding harness — Claude Code, Cursor, Codex CLI, GitHub Copilot, Antigravity, OpenCode, or Gemini CLI — into a disciplined **QNX Neutrino RTOS 8.0** engineering environment.
 
+![QNX Agentic Kit — One Kit, Four Layers](img/hero-four-layers.svg)
+
 ![QNX Agentic Dev Kit Architecture](img/kit-architecture.svg)
 
 **What you will do step by step:**
@@ -42,6 +44,8 @@ In this codelab, you will install and operate **`qnx-agentic-kit`** (`qak` CLI +
 Duration: 04:00
 
 ### System Requirements
+
+![QNX Agentic Kit Deployment Topology](img/deployment-topology.svg)
 
 | Requirement | Track A: Live QNX 8.0 Target | Track B: Offline / CI Replay |
 |---|---|---|
