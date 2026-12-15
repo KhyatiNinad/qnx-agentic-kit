@@ -410,8 +410,8 @@ Duration: 01:00
    rm -rf "$QAK_LAB"
    ```
 2. **Continue exploring:**
-   - [README.md](../README.md) — 53-tool MCP hierarchy, architecture diagrams, and security model
-   - [implementation-plan-new.md](../implementation-plan-new.md) — v2 engineering architecture & roadmap
-   - [test-plan.md](../test-plan.md) — L1–L11 test matrix
-   - [codelab/codelab.md](../codelab/codelab.md) — 20-minute offline smoke lab
+   - [README.md](https://github.com/KhyatiNinad/qnx-agentic-kit/blob/main/README.md) — 53-tool MCP hierarchy, architecture diagrams, and security model
+   - [implementation-plan-new.md](https://github.com/KhyatiNinad/qnx-agentic-kit/blob/main/implementation-plan-new.md) — v2 engineering architecture & roadmap
+   - [test-plan.md](https://github.com/KhyatiNinad/qnx-agentic-kit/blob/main/test-plan.md) — L1–L11 test matrix
+   - [codelab/codelab.md](https://github.com/KhyatiNinad/qnx-agentic-kit/blob/main/codelab/codelab.md) — 20-minute offline smoke lab
    - [QNX Codelabs Portal](https://qnx.github.io/codelabs/) — official QNX SDP 8.0 codelabs
