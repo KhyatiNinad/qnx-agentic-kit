@@ -8,7 +8,7 @@ harnesses:
     description: "Anthropic Claude Code CLI & plugin marketplace"
     hook_format: "json_settings"
     config_dir: ".claude"
-    mcp_config: "claude_desktop_config.json"
+    mcp_config: ".mcp.json"
     bench_runner_cmd: "claude -p '{prompt}' --mcp-config {mcp_config}"
 
   cursor:
@@ -24,10 +24,10 @@ harnesses:
     name: "OpenAI Codex CLI"
     tier: 1
     description: "Codex terminal CLI harness"
-    hook_format: "shell_only"
+    hook_format: "json_settings_shell_only"
     config_dir: ".codex"
-    mcp_config: ".codex/mcp.json"
-    bench_runner_cmd: "codex exec --prompt '{prompt}'"
+    mcp_config: ".codex/config.toml"
+    bench_runner_cmd: "codex exec '{prompt}'"
 
   copilot:
     name: "GitHub Copilot"
@@ -35,7 +35,7 @@ harnesses:
     description: "GitHub Copilot CLI and VS Code Agent integration"
     hook_format: "github_hooks"
     config_dir: ".github/hooks"
-    mcp_config: ".vscode/settings.json"
+    mcp_config: ".vscode/mcp.json"
     bench_runner_cmd: "gh copilot --prompt '{prompt}'"
 
   antigravity:
@@ -50,10 +50,10 @@ harnesses:
   opencode:
     name: "OpenCode"
     tier: 2
-    description: "OpenCode community markdown skills engine"
+    description: "OpenCode skills engine and local MCP server"
     hook_format: "none"
     config_dir: ".opencode/skills"
-    mcp_config: "none"
+    mcp_config: "opencode.json"
     bench_runner_cmd: ""
 
   gemini-cli:
@@ -62,5 +62,5 @@ harnesses:
     description: "Google Gemini developer CLI"
     hook_format: "none"
     config_dir: ".gemini"
-    mcp_config: "gemini_mcp.json"
+    mcp_config: ".gemini/settings.json"
     bench_runner_cmd: ""

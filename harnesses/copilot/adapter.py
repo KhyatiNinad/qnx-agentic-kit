@@ -1,5 +1,7 @@
-"""GitHub Copilot harness adapter for QNX Agentic Kit.
+"""GitHub Copilot (VS Code Agent & Copilot CLI) harness adapter for QNX Agentic Kit.
 
+Writes `.vscode/mcp.json` (`servers.qnx-kit`) for VS Code Copilot Agent Mode
+and `.github/hooks/hooks.json` for Copilot policy hooks (H1-H8).
 QNX is a descriptor only. Not affiliated with BlackBerry/QNX.
 """
 
@@ -12,14 +14,14 @@ from typing import List
 MCP_SERVER_ID = "qnx-kit"
 
 _HOOK_MAP: dict[str, str | None] = {
-    "H1_session_start": "session.start",
-    "H2_post_edit": "file.edit.post",
-    "H3_pre_shell": "shell.exec.pre",
-    "H4_mcp_guard": "tool.invoke.pre",
-    "H5_stop_gate": "session.complete",
-    "H6_rt_reminder": "prompt.submit",
-    "H7_secret_guard": "shell.exec.pre",
-    "H8_autonomy_guard": "tool.invoke.pre",
+    "H1_session_start": "sessionStart",
+    "H2_post_edit": "postToolUse",
+    "H3_pre_shell": "preToolUse",
+    "H4_mcp_guard": "preToolUse",
+    "H5_stop_gate": "stop",
+    "H6_rt_reminder": "userPromptSubmitted",
+    "H7_secret_guard": "preToolUse",
+    "H8_autonomy_guard": "preToolUse",
 }
 
 _HOOK_DESCRIPTIONS: dict[str, str] = {
@@ -33,67 +35,62 @@ _HOOK_DESCRIPTIONS: dict[str, str] = {
     "H8_autonomy_guard": "Enforce autonomy level L0-L3",
 }
 
-_HOOK_SCRIPT = "qnx-kit-hook.sh"
-
 
 def _mcp_server_entry(host_os: str) -> dict:
     from harnesses._base.renderer import build_mcp_server_entry
-    return build_mcp_server_entry(host_os)
+    entry = build_mcp_server_entry(host_os)
+    return {"type": "stdio", **entry}
 
 
-def _hook_script(host_os: str) -> str:
-    from harnesses._base.renderer import resolve_hook_script_path
-    return resolve_hook_script_path(host_os)
+def _hook_cmd(logical_id: str, host_os: str) -> str:
+    from harnesses._base.renderer import build_hook_command
+    return build_hook_command(logical_id, host_os)
 
 
 def get_hook_config(host_os: str = "wsl") -> dict:
-    """Return hooks block for .github/hooks/qnx-kit.json."""
-    script = _hook_script(host_os)
-    hooks: list[dict] = []
+    """Return hooks block for .github/hooks/hooks.json."""
+    hooks_by_event: dict[str, list[dict]] = {}
     for logical_id, copilot_event in _HOOK_MAP.items():
         if copilot_event is None:
             continue
-        hooks.append(
-            {
-                "event": copilot_event,
-                "hook_id": logical_id,
-                "description": _HOOK_DESCRIPTIONS.get(logical_id, ""),
-                "script": script,
-                "args": ["--hook", logical_id],
-            }
-        )
-    return {"hooks": hooks}
+        cmd = _hook_cmd(logical_id, host_os)
+        entry = {
+            "type": "command",
+            "bash": cmd if host_os != "windows" else _hook_cmd(logical_id, "linux"),
+            "powershell": cmd if host_os == "windows" else _hook_cmd(logical_id, "wsl"),
+            "comment": _HOOK_DESCRIPTIONS.get(logical_id, ""),
+        }
+        hooks_by_event.setdefault(copilot_event, []).append(entry)
+    return {"version": 1, "hooks": hooks_by_event}
 
 
 def get_mcp_config(host_os: str = "wsl") -> dict:
-    """Return MCP entry for .vscode/settings.json."""
-    return {"github.copilot.mcpServers": {MCP_SERVER_ID: _mcp_server_entry(host_os)}}
+    """Return MCP entry for .vscode/mcp.json."""
+    return {"servers": {MCP_SERVER_ID: _mcp_server_entry(host_os)}}
 
 
 def install(project_dir: Path, host_os: str = "wsl", dry_run: bool = False) -> List[str]:
-    """Write GitHub Copilot config files; return list of paths written."""
+    """Write GitHub Copilot config files (`.vscode/mcp.json` and `.github/hooks/hooks.json`)."""
     written: list[str] = []
 
-    # .vscode/settings.json (merge with existing if present)
-    vscode_path = project_dir / ".vscode" / "settings.json"
+    mcp_path = project_dir / ".vscode" / "mcp.json"
     mcp_cfg = get_mcp_config(host_os)
-    if not dry_run and vscode_path.exists():
+    if not dry_run and mcp_path.exists():
         try:
-            existing = json.loads(vscode_path.read_text(encoding="utf-8"))
+            existing = json.loads(mcp_path.read_text(encoding="utf-8"))
             if isinstance(existing, dict):
-                existing_mcp = existing.get("github.copilot.mcpServers", {})
-                if not isinstance(existing_mcp, dict):
-                    existing_mcp = {}
-                existing_mcp.update(mcp_cfg["github.copilot.mcpServers"])
-                existing["github.copilot.mcpServers"] = existing_mcp
+                existing_servers = existing.get("servers", {})
+                if not isinstance(existing_servers, dict):
+                    existing_servers = {}
+                existing_servers.update(mcp_cfg["servers"])
+                existing["servers"] = existing_servers
                 mcp_cfg = existing
         except (json.JSONDecodeError, OSError):
             pass
-    _write_json(vscode_path, mcp_cfg, dry_run)
-    written.append(str(vscode_path))
+    _write_json(mcp_path, mcp_cfg, dry_run)
+    written.append(str(mcp_path))
 
-    # .github/hooks/qnx-kit.json
-    hooks_path = project_dir / ".github" / "hooks" / "qnx-kit.json"
+    hooks_path = project_dir / ".github" / "hooks" / "hooks.json"
     _write_json(hooks_path, get_hook_config(host_os), dry_run)
     written.append(str(hooks_path))
 

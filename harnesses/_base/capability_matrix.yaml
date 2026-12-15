@@ -57,8 +57,8 @@ antigravity:
 
 opencode:
   tier: 2
-  has_mcp: false
-  mcp_transport: "none"
+  has_mcp: true
+  mcp_transport: "stdio"
   has_edit_hooks: false
   has_shell_hooks: false
   has_stop_hook: false

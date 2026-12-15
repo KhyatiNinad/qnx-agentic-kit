@@ -11,7 +11,7 @@
 
 ## What Is `qnx-agentic-kit`?
 
-**`qnx-agentic-kit`** is a complete, harness-agnostic engineering kit for **QNX OS 8.0** teams who want AI coding agents to build, lint, deploy, debug, and profile real-time targets safely. With one `qak install` command, it wires **53 typed MCP tools**, **14 domain skills**, and **8 deterministic policy hooks (`H1`–`H8`)** into **7 AI harnesses** (`claude`, `codex`, `gemini-cli`, `antigravity`, `opencode`, `cursor`, and `copilot`) — replacing ad-hoc SSH shells with bounded, process-group-tracked runs that leave zero orphan processes. When a binary faults, `qnx_get_crash` matches `/proc/dumper` cores against the local ELF's GNU Build ID and PID before returning a GDB/MI2 source-level backtrace, refusing stale symbols (`core_mismatch`), while `.kev` trace tools report schedulability with explicit **Grade C (QEMU)** vs hardware timing provenance. You don't even need QNX SDP 8.0 installed to explore the kit: on any machine you can run `qak doctor` to inspect missing host tools and fix hints, validate all 7 harness configs, and run the **25 offline unit and security tests** (`pytest -q`).
+**`qnx-agentic-kit`** is a complete, harness-agnostic engineering kit for **QNX OS 8.0** teams who want AI coding agents to build, lint, deploy, debug, and profile real-time targets safely. With one `qak install` command, it wires **53 typed MCP tools**, **14 domain skills**, and **8 deterministic policy hooks (`H1`–`H8`)** into **7 AI harnesses** (`claude`, `codex`, `gemini-cli`, `antigravity`, `opencode`, `cursor`, and `copilot`) — replacing ad-hoc SSH shells with bounded, process-group-tracked runs that leave zero orphan processes. When a binary faults, `qnx_get_crash` matches `/proc/dumper` cores against the local ELF's GNU Build ID and PID before returning a GDB/MI2 source-level backtrace, refusing stale symbols (`core_mismatch`), while `.kev` trace tools report schedulability with explicit **Grade C (QEMU)** vs hardware timing provenance. You don't even need QNX SDP 8.0 installed to explore the kit: on any machine you can run `qak doctor` to inspect missing host tools and fix hints, validate all 7 harness configs, and run the **26 offline unit and security tests** (`python -m unittest discover -s tests -v` / `pytest -q`).
 
 ## Where Everything Runs (Deployment Topology)
 
@@ -270,11 +270,25 @@ bash codelab/test.sh
 
 | Check | Scope | Observed Result |
 |---|---|---|
-| **Offline Unit & Contract Suite** | `python3 -m unittest discover -s tests -v` / `pytest` | **25/25 PASS** (53-tool schema/annotation audit, cooperative cancellation, `QAK_WORKSPACE` confinement, `check_build_args`, ELF build-ID & `core_mismatch` provenance, GDB/MI2 parser, `QAK_ALLOW_TARGETS`/`QAK_SSH_HOSTS`, 36+ porting rules, `H3`/`H4`/`H7`/`H8`, Zip Slip, HMAC single-use nonces) |
+| **Offline Unit & Contract Suite** | `python3 -m unittest discover -s tests -v` / `pytest` | **26/26 PASS** (53-tool schema/annotation audit, live Claude/Codex/Cursor hook envelope protocol & 7-adapter config schemas, cooperative cancellation, `QAK_WORKSPACE` confinement, `check_build_args`, ELF build-ID & `core_mismatch` provenance, GDB/MI2 parser, `QAK_ALLOW_TARGETS`/`QAK_SSH_HOSTS`, 36+ porting rules, `H3`/`H4`/`H7`/`H8`, Zip Slip, HMAC single-use nonces) |
 | **7-Harness Config Generator** | `python3 harnesses/_base/verify.py` | **7/7 PASS** (`claude`, `cursor`, `codex`, `copilot`, `antigravity`, `opencode`, `gemini-cli`) |
 | **Seeded-Fault RT Lint** | `python3 bench/seeded_faults/w1/run_w1_recall.py --include-fixtures` | **`precision=1.000, recall=1.000, f1=1.000`** (`tp=12, fp=0, fn=0`) |
 | **`QNX-Bench` Matrix (Replay)** | `python3 -m bench.report_matrix --condition C4` | **30/30 tasks × 7/7 harnesses** (`pass@1=1.00, lint_clean=1.00, evidence=1.00, grade=C`) |
 | **Live QNX 8.0 QEMU RT Probe** | `qnx_rt_probe` on QEMU x86_64 | **QNX 8.0 QEMU PASS** (`100 samples, p50=979.17us, p99=1345.08us, grade=C`) |
+
+### Multi-Harness Testing Status (Windows 11 + WSL2 Ubuntu 24.04 + QNX 8.0 QSTI QEMU)
+
+| # | Harness | Generated Configs (`--host wsl`) | Verification Status | Notes |
+|---|---|---|---|---|
+| 1 | `antigravity` | `.agents/plugins/qnx-agentic-kit/{plugin.json,mcp_config.json,hooks.json,skills/,agents/,rules/}` | **Live IDE PASS** | Verified in Antigravity IDE; `verify.py` PASS |
+| 2 | `codex` | `.codex/config.toml`, `.codex/hooks.json` | **Live CLI + Desktop PASS** | `codex-cli 0.178.0-alpha.5` & Codex Desktop: `SessionStart`, `UserPromptSubmit` (`H6`), `Stop` hooks + live `qnx_env_check` (`PASS`) and `qnx_rt_lint` (`R03`) via WSL2 MCP (`startup_timeout_sec = 30`) |
+| 3 | `cursor` | `.cursor/mcp.json`, `.cursor/hooks.json` | **Live IDE PASS** | `Cursor 3.34.23` (Grok Build): `.cursor/hooks.json` (`beforeMCPExecution`, `beforeSubmitPrompt`, `permission: deny` + exit `2`) & MCP verified in Cursor UI |
+| 4 | `copilot` | `.vscode/mcp.json`, `.github/hooks/hooks.json` | **Live VS Code PASS** | `VS Code 1.150.0` (`github.copilot-chat 0.78.0`): `.vscode/mcp.json` (`servers.qnx-kit`) & `.github/hooks/hooks.json` verified in VS Code UI |
+| 5 | `claude` | `.mcp.json`, `.claude/settings.json` | **Config + Hooks Verified** | `claude.exe 2.1.346` detects `.mcp.json`; `H1`/`H2`/`H3`/`H6` hook commands pass native envelope checks; MSIX `claude_desktop_config.json` wired (`claude auth login` needed only for headless `claude -p`) |
+| 6 | `gemini-cli` | `.gemini/settings.json` | **MCP Connected (Auth Pending for `-p`)** | `@google/gemini-cli 0.73.0`: `gemini.cmd mcp list` reports `✓ qnx-kit ... Connected` via WSL2; requires interactive browser OAuth (`gemini.cmd`) or `GEMINI_API_KEY` for live `-p` prompts |
+| 7 | `opencode` | `opencode.json`, `.opencode/skills/*/SKILL.md` | **MCP + 14 Skills Connected** | `opencode-ai 1.19.6`: `opencode.cmd mcp list` reports `✓ qnx-kit connected`; `opencode.cmd debug skill` loads all 14 `qnx-*` skills (use `opencode.cmd providers login` for fast cloud `opencode run`) |
+
+Full verification details are recorded in [HARNESS_VERIFICATION_REPORT.md](HARNESS_VERIFICATION_REPORT.md).
 
 ---
 

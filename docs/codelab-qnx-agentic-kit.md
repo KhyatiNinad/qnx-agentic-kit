@@ -140,8 +140,8 @@ Unlike single-client MCP servers or standalone skill folders, `qnx-agentic-kit` 
    python3 -m cli.qak install --client claude --host linux
    ```
    For **Claude Code**, this writes:
-   - `.claude/settings.json` — wires `H1_session_start` .. `H8_autonomy_guard` via `hooks/qnx-kit-hook.sh`.
-   - `claude_desktop_config.json` — registers the `qnx-kit` stdio MCP server (`python3 -m mcp.qnx_kit_server.server`).
+   - `.claude/settings.json` — wires `H1_session_start` .. `H8_autonomy_guard` via WSL2/Windows-safe hook commands.
+   - `.mcp.json` — registers the `qnx-kit` stdio MCP server (`qnx_kit_server.server`). (For Claude Desktop, use `qak config --client claude --output ...claude_desktop_config.json`.)
 
    <details>
    <summary>Remote Build Box Setup (Agent on macOS/Windows -> QNX SDP on Linux Host)</summary>

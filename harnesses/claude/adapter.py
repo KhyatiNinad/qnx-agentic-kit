@@ -29,9 +29,8 @@ def _mcp_server_entry(host_os: str) -> dict:
 
 
 def _hook_script_cmd(logical_id: str, host_os: str) -> str:
-    from harnesses._base.renderer import resolve_hook_script_path
-    script = resolve_hook_script_path(host_os)
-    return f"bash '{script}' --hook {logical_id}"
+    from harnesses._base.renderer import build_hook_command
+    return build_hook_command(logical_id, host_os)
 
 
 def get_hook_config(host_os: str = "wsl") -> dict:
@@ -54,19 +53,19 @@ def get_hook_config(host_os: str = "wsl") -> dict:
 
 
 def get_mcp_config(host_os: str = "wsl") -> dict:
-    """Return MCP entry for claude_desktop_config.json."""
+    """Return MCP entry for .mcp.json (Claude Code project-scoped MCP)."""
     return {"mcpServers": {MCP_SERVER_ID: _mcp_server_entry(host_os)}}
 
 
 def install(project_dir: Path, host_os: str = "wsl", dry_run: bool = False) -> List[str]:
-    """Write Claude config files; return list of paths written (or would-write if dry_run)."""
+    """Write Claude Code config files (.claude/settings.json and .mcp.json); return paths written."""
     written: list[str] = []
 
     settings_path = project_dir / ".claude" / "settings.json"
     _write_json(settings_path, get_hook_config(host_os), dry_run)
     written.append(str(settings_path))
 
-    mcp_path = project_dir / "claude_desktop_config.json"
+    mcp_path = project_dir / ".mcp.json"
     _write_json(mcp_path, get_mcp_config(host_os), dry_run)
     written.append(str(mcp_path))
 

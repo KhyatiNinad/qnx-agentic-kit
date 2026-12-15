@@ -13,6 +13,11 @@ import sys
 from pathlib import Path
 from typing import Any
 
+try:
+    from ._protocol import emit_hook_result, normalize_payload, read_stdin_json
+except ImportError:
+    from _protocol import emit_hook_result, normalize_payload, read_stdin_json
+
 _C_EXTENSIONS = {".c", ".cc", ".cpp", ".cxx", ".h", ".hh", ".hpp"}
 
 
@@ -46,6 +51,7 @@ def _load_lint_engine():
 
 
 def evaluate(payload: dict[str, Any]) -> dict[str, Any]:
+    payload = normalize_payload(payload)
     file_path = str(payload.get("file_path") or payload.get("path") or "")
     content = payload.get("content")
 
@@ -110,9 +116,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="H2 Post-Edit RT Lint Hook")
     parser.add_argument("--hook", default="H2_post_edit", help="Logical hook ID")
     parser.parse_args(argv)
-    payload = _read_stdin_json()
-    print(json.dumps(evaluate(payload)))
-    return 0
+    payload = read_stdin_json()
+    res = evaluate(payload)
+    return emit_hook_result(payload, res)
 
 
 if __name__ == "__main__":

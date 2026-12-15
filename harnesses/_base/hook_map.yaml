@@ -29,7 +29,7 @@ events:
   H4_mcp_guard:
     description: "Guards MCP deploy/verify tool invocations; ensures prerequisites and ledgers"
     claude: "PreToolUse"
-    cursor: "beforeToolExecution"
+    cursor: "beforeMCPExecution"
     codex: null
     copilot: "tool.invoke.pre"
     antigravity: "on_tool_call"
@@ -45,8 +45,8 @@ events:
   H6_rt_reminder:
     description: "Fires on user prompt submission; detects deadline/RT keywords and enforces evidence discipline"
     claude: "UserPromptSubmit"
-    cursor: "promptSubmit"
-    codex: "prompt_input"
+    cursor: "beforeSubmitPrompt"
+    codex: "UserPromptSubmit"
     copilot: "prompt.submit"
     antigravity: "on_user_message"
 
@@ -61,7 +61,7 @@ events:
   H8_autonomy_guard:
     description: "Enforces autonomy level L0-L3; blocks Level 3 actuator/flash operations without token"
     claude: "PreToolUse"
-    cursor: "beforeToolExecution"
-    codex: "before_shell"
+    cursor: "beforeMCPExecution"
+    codex: "PreToolUse"
     copilot: "tool.invoke.pre"
     antigravity: "on_tool_call"

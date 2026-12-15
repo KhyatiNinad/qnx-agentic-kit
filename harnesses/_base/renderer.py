@@ -1,8 +1,22 @@
 """Configuration and hook renderer across agent harnesses."""
 
+from __future__ import annotations
+
 import json
+import sys
 from pathlib import Path
-from typing import Dict, Any
+from typing import Any, Dict
+
+_HOOK_POLICY_FILES: Dict[str, str] = {
+    "H1_session_start": "h1_session_start.py",
+    "H2_post_edit": "h2_post_edit.py",
+    "H3_pre_shell": "h3_pre_shell.py",
+    "H4_mcp_guard": "h4_mcp_guard.py",
+    "H5_stop_gate": "h5_stop_gate.py",
+    "H6_rt_reminder": "h6_rt_reminder.py",
+    "H7_secret_guard": "h7_secret_guard.py",
+    "H8_autonomy_guard": "h8_autonomy_guard.py",
+}
 
 
 def _to_wsl_path(path: Path) -> str:
@@ -23,6 +37,23 @@ def resolve_hook_script_path(host_os: str = "wsl") -> str:
     return str(hook_path.resolve())
 
 
+def build_hook_command(logical_id: str, host_os: str = "wsl") -> str:
+    """Return an executable hook command string for the target host OS."""
+    if host_os == "wsl":
+        script = resolve_hook_script_path("wsl")
+        return (
+            f"wsl.exe -d Ubuntu-24.04 -- bash -lc "
+            f"\"source ~/qnx800/qnxsdp-env.sh >/dev/null 2>&1 || true; '{script}' --hook {logical_id}\""
+        )
+    if host_os == "windows":
+        policy_file = _HOOK_POLICY_FILES.get(logical_id)
+        if policy_file:
+            py_script = (Path(__file__).resolve().parents[2] / "hooks" / "policy" / policy_file).resolve()
+            return f'python "{py_script}" --hook {logical_id}'
+    script = resolve_hook_script_path(host_os)
+    return f"bash '{script}' --hook {logical_id}"
+
+
 def build_mcp_server_entry(host_os: str = "wsl") -> Dict[str, Any]:
     """Build the canonical `qnx-kit` MCP server entry for a target host OS."""
     if host_os == "wsl":
@@ -37,7 +68,6 @@ def build_mcp_server_entry(host_os: str = "wsl") -> Dict[str, Any]:
             f"source ~/qnx800/qnxsdp-env.sh >/dev/null 2>&1 || true; cd '{kit_dir}' && PYTHONPATH='{kit_dir}/mcp' python3 -m qnx_kit_server.server",
         ]
     else:
-        kit_dir = str(Path(__file__).resolve().parents[2].resolve())
         command = "python3" if host_os in ("linux", "mac") else "python"
         args = ["-m", "qnx_kit_server.server"]
 
@@ -49,6 +79,29 @@ def build_mcp_server_entry(host_os: str = "wsl") -> Dict[str, Any]:
             **({} if host_os == "wsl" else {"PYTHONPATH": str((Path(__file__).resolve().parents[2] / "mcp").resolve())}),
         },
     }
+
+
+def _toml_str(value: str) -> str:
+    return json.dumps(value)
+
+
+def render_codex_toml(host_os: str = "wsl") -> str:
+    """Render `.codex/config.toml` with `[mcp_servers.qnx-kit]`."""
+    entry = build_mcp_server_entry(host_os=host_os)
+    args_toml = ", ".join(_toml_str(a) for a in entry["args"])
+    lines = [
+        "[mcp_servers.qnx-kit]",
+        f"command = {_toml_str(entry['command'])}",
+        f"args = [{args_toml}]",
+        "startup_timeout_sec = 30",
+    ]
+    env = entry.get("env") or {}
+    if env:
+        lines.append("")
+        lines.append("[mcp_servers.qnx-kit.env]")
+        for k, v in env.items():
+            lines.append(f"{k} = {_toml_str(str(v))}")
+    return "\n".join(lines) + "\n"
 
 
 def render_mcp_config(harness_name: str, host_os: str = "wsl") -> Dict[str, Any]:
@@ -69,8 +122,11 @@ def render_mcp_config(harness_name: str, host_os: str = "wsl") -> Dict[str, Any]
         }
     elif harness_name == "copilot":
         return {
-            "github.copilot.mcpServers": {
-                "qnx-kit": server_entry
+            "servers": {
+                "qnx-kit": {
+                    "type": "stdio",
+                    **server_entry,
+                }
             }
         }
 

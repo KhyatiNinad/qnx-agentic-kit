@@ -12,6 +12,11 @@ import json
 import sys
 from typing import Any
 
+try:
+    from ._protocol import emit_hook_result, normalize_payload, read_stdin_json
+except ImportError:
+    from _protocol import emit_hook_result, normalize_payload, read_stdin_json
+
 # Each entry maps tool_name -> list of required argument groups (tuple = any key in tuple satisfies)
 _GUARDED_TOOLS: dict[str, tuple[tuple[str, ...], ...]] = {
     "qnx_deploy_run": (("local_path", "binary"), ("target",)),
@@ -34,6 +39,7 @@ def _read_stdin_json() -> dict[str, Any]:
 
 
 def evaluate(payload: dict[str, Any]) -> dict[str, Any]:
+    payload = normalize_payload(payload)
     tool_name = str(payload.get("tool_name") or payload.get("tool") or "")
     raw_args = payload.get("arguments") or payload.get("args") or payload.get("tool_input") or {}
     if isinstance(raw_args, str):
@@ -81,10 +87,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="H4 MCP Tool Guard Hook")
     parser.add_argument("--hook", default="H4_mcp_guard", help="Logical hook ID")
     parser.parse_args(argv)
-    payload = _read_stdin_json()
+    payload = read_stdin_json()
     res = evaluate(payload)
-    print(json.dumps(res))
-    return 1 if res.get("decision") == "block" else 0
+    return emit_hook_result(payload, res)
 
 
 if __name__ == "__main__":

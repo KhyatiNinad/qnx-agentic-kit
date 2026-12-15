@@ -18,6 +18,11 @@ import sys
 from pathlib import Path
 from typing import Any
 
+try:
+    from ._protocol import emit_hook_result, normalize_payload, read_stdin_json
+except ImportError:
+    from _protocol import emit_hook_result, normalize_payload, read_stdin_json
+
 _REMOTE_WRITE_TOKENS = (
     "rm", "mv", "cp", "dd", "slay", "mkqnximage", "flash", "reboot",
     "shutdown", "chmod", "chown", "tee", "mkdir", "touch", "ln", "install",
@@ -150,6 +155,7 @@ def _check_ssh_write(tokens: list[str], cmd_str: str) -> bool:
 
 
 def evaluate(payload: dict[str, Any]) -> dict[str, Any]:
+    payload = normalize_payload(payload)
     cmd = str(payload.get("command") or payload.get("cmd") or payload.get("raw") or "").strip()
     if not cmd:
         return {"hook": "H3_pre_shell", "decision": "allow", "reason": "Empty command."}
@@ -217,10 +223,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="H3 Pre-Shell Safety Hook")
     parser.add_argument("--hook", default="H3_pre_shell", help="Logical hook ID")
     parser.parse_args(argv)
-    payload = _read_stdin_json()
+    payload = read_stdin_json()
     res = evaluate(payload)
-    print(json.dumps(res))
-    return 1 if res.get("decision") == "block" else 0
+    return emit_hook_result(payload, res)
 
 
 if __name__ == "__main__":

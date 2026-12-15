@@ -14,6 +14,11 @@ import re
 import sys
 from typing import Any
 
+try:
+    from ._protocol import emit_hook_result, read_stdin_json
+except ImportError:
+    from _protocol import emit_hook_result, read_stdin_json
+
 _SECRET_PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z0-9 ]*PRIVATE KEY-----"), "[REDACTED:PRIVATE_KEY]"),
     (re.compile(r"(https?://)([^:\s/@]+):([^@\s/]+)@"), r"\1[REDACTED]:[REDACTED]@"),
@@ -93,10 +98,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="H7 Secret Guard Hook")
     parser.add_argument("--hook", default="H7_secret_guard", help="Logical hook ID")
     parser.parse_args(argv)
-    payload = _read_stdin_json()
+    payload = read_stdin_json()
     res = evaluate(payload)
-    print(json.dumps(res))
-    return 1 if res.get("decision") == "block" else 0
+    return emit_hook_result(payload, res)
 
 
 if __name__ == "__main__":

@@ -40,6 +40,10 @@ def verify_adapter(client: str, host_os: str = "linux") -> Dict[str, Any]:
                     json.loads(p.read_text(encoding="utf-8"))
                 except json.JSONDecodeError as exc:
                     invalid_json.append(f"{f}: {exc}")
+            elif p.suffix == ".toml":
+                content = p.read_text(encoding="utf-8")
+                if "[mcp_servers.qnx-kit]" not in content:
+                    invalid_json.append(f"{f}: missing [mcp_servers.qnx-kit]")
         ok = bool(written) and not missing and not invalid_json
         return {
             "client": client,

@@ -1,12 +1,16 @@
 {
   "name": "qnx-kit",
-  "version": "1.2.0",
-  "description": "QNX Neutrino RTOS agentic harness plugin: 41 MCP tools, RT linter, governance hooks H1-H8, and evidence capture.",
+  "version": "0.2.0",
+  "description": "QNX Neutrino RTOS 8.0 agentic harness plugin: 53 MCP tools, RT linter, governance hooks H1-H8, and evidence capture.",
   "hooks": ".claude/settings.json",
   "mcpServers": {
     "qnx-kit": {
       "command": "python3",
-      "args": ["-m", "mcp.qnx_kit_server.server"]
+      "args": ["-m", "qnx_kit_server.server"],
+      "env": {
+        "PYTHONPATH": "mcp",
+        "QNX_KIT_LOG_LEVEL": "INFO"
+      }
     }
   }
 }

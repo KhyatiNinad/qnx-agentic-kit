@@ -17,6 +17,11 @@ import sys
 from pathlib import Path
 from typing import Any
 
+try:
+    from ._protocol import emit_hook_result, normalize_payload, read_stdin_json
+except ImportError:
+    from _protocol import emit_hook_result, normalize_payload, read_stdin_json
+
 _RT_EXTENSIONS = {".c", ".cc", ".cpp", ".cxx", ".h", ".hh", ".hpp"}
 _RT_FILENAMES = {"rt-budgets.yaml", "qak-budgets.yaml", "rt-spec.yaml"}
 
@@ -150,10 +155,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="H5 Stop Gate Hook")
     parser.add_argument("--hook", default="H5_stop_gate", help="Logical hook ID")
     parser.parse_args(argv)
-    payload = _read_stdin_json()
-    res = evaluate(payload)
-    print(json.dumps(res))
-    return 1 if res.get("decision") == "block" else 0
+    payload = read_stdin_json()
+    res = evaluate(normalize_payload(payload))
+    return emit_hook_result(payload, res)
 
 
 if __name__ == "__main__":

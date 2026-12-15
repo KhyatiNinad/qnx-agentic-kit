@@ -55,7 +55,7 @@ python3 -m cli.qak install --client claude --host wsl --dry-run
 
 Notice the two generated artifacts:
 1. `.claude/settings.json` — wires deterministic safety hooks `H1_session_start` through `H8_autonomy_guard`.
-2. `claude_desktop_config.json` — registers the `qnx-kit` stdio MCP server (`python3 -m mcp.qnx_kit_server.server`).
+2. `.mcp.json` — registers the `qnx-kit` stdio MCP server (`qnx_kit_server.server`).
 
 You can also inspect or print MCP configuration directly with:
 

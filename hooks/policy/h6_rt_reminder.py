@@ -13,6 +13,11 @@ import re
 import sys
 from typing import Any
 
+try:
+    from ._protocol import emit_hook_result, normalize_payload, read_stdin_json
+except ImportError:
+    from _protocol import emit_hook_result, normalize_payload, read_stdin_json
+
 _RT_KEYWORDS_RE = re.compile(
     r"\b(?:deadline|wcet|jitter|latency|real[- ]?time|periodic|isr|interrupt|priority|"
     r"mutex|prio_inherit|sched|fifo|rr|rta|schedulability|trace|kev|tracelogger|"
@@ -66,9 +71,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="H6 RT Prompt Reminder Hook")
     parser.add_argument("--hook", default="H6_rt_reminder", help="Logical hook ID")
     parser.parse_args(argv)
-    payload = _read_stdin_json()
-    print(json.dumps(evaluate(payload)))
-    return 0
+    payload = read_stdin_json()
+    res = evaluate(normalize_payload(payload))
+    return emit_hook_result(payload, res)
 
 
 if __name__ == "__main__":

@@ -15,11 +15,11 @@ _HOOK_MAP: dict[str, str | None] = {
     "H1_session_start": "sessionStart",
     "H2_post_edit": "afterFileEdit",
     "H3_pre_shell": "beforeShellExecution",
-    "H4_mcp_guard": "beforeToolExecution",
+    "H4_mcp_guard": "beforeMCPExecution",
     "H5_stop_gate": "stop",
-    "H6_rt_reminder": "promptSubmit",
+    "H6_rt_reminder": "beforeSubmitPrompt",
     "H7_secret_guard": "beforeShellExecution",
-    "H8_autonomy_guard": "beforeToolExecution",
+    "H8_autonomy_guard": "beforeMCPExecution",
 }
 
 
@@ -28,21 +28,20 @@ def _mcp_server_entry(host_os: str) -> dict:
     return build_mcp_server_entry(host_os)
 
 
-def _hook_script(host_os: str) -> str:
-    from harnesses._base.renderer import resolve_hook_script_path
-    return resolve_hook_script_path(host_os)
+def _hook_cmd(logical_id: str, host_os: str) -> str:
+    from harnesses._base.renderer import build_hook_command
+    return build_hook_command(logical_id, host_os)
 
 
 def get_hook_config(host_os: str = "wsl") -> dict:
     """Return Cursor .cursor/hooks.json configuration."""
-    script = _hook_script(host_os)
     hooks_by_event: dict[str, list[dict]] = {}
     for logical_id, cursor_event in _HOOK_MAP.items():
         if cursor_event is None:
             continue
         hooks_by_event.setdefault(cursor_event, []).append(
             {
-                "command": f"bash '{script}' --hook {logical_id}",
+                "command": _hook_cmd(logical_id, host_os),
             }
         )
     return {"version": 1, "hooks": hooks_by_event}

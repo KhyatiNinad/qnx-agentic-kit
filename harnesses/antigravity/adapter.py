@@ -41,9 +41,9 @@ def _mcp_server_entry(host_os: str) -> dict:
     return build_mcp_server_entry(host_os)
 
 
-def _hook_script(host_os: str) -> str:
-    from harnesses._base.renderer import resolve_hook_script_path
-    return resolve_hook_script_path(host_os)
+def _hook_cmd(logical_id: str, host_os: str) -> str:
+    from harnesses._base.renderer import build_hook_command
+    return build_hook_command(logical_id, host_os)
 
 
 def get_plugin_manifest(host_os: str = "wsl") -> dict:
@@ -65,14 +65,13 @@ def get_mcp_config(host_os: str = "wsl") -> dict:
 
 def get_hooks_config(host_os: str = "wsl") -> dict:
     """Return Antigravity plugin hooks.json payload."""
-    script = _hook_script(host_os)
     return {
         "hooks": [
             {
                 "event": agy_event,
                 "hook_id": logical_id,
                 "description": _HOOK_DESCRIPTIONS.get(logical_id, ""),
-                "command": f"bash '{script}' --hook {logical_id}",
+                "command": _hook_cmd(logical_id, host_os),
             }
             for logical_id, agy_event in _HOOK_MAP.items()
         ]

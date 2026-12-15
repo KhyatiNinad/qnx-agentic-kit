@@ -293,6 +293,71 @@ class TestMcpServerAndModules(unittest.TestCase):
             self.assertEqual(tp["tokenizer_kind"], "Unigram")
             self.assertEqual(tp["vocab_size"], 2)
 
+    def test_harness_envelope_protocol_and_7_adapter_schemas(self) -> None:
+        from hooks.policy import _protocol, h2_post_edit, h3_pre_shell, h6_rt_reminder
+        from harnesses._base.renderer import build_hook_command
+        from cli.qak.install import install_harness
+
+        # H3 blocks nested tool_input.command and emits PreToolUse deny with exit code 2
+        h3_payload = {"hook_event_name": "PreToolUse", "tool_name": "Bash", "tool_input": {"command": "sudo rm -rf /"}}
+        h3_res = h3_pre_shell.evaluate(h3_payload)
+        self.assertEqual(h3_res["decision"], "block")
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            rc = _protocol.emit_hook_result(h3_payload, h3_res)
+        self.assertEqual(rc, 2)
+        h3_out = json.loads(buf.getvalue().strip())
+        self.assertEqual(h3_out["hookSpecificOutput"]["permissionDecision"], "deny")
+
+        # H2 catches R03 from nested tool_input
+        h2_res = h2_post_edit.evaluate(
+            {"hook_event_name": "PostToolUse", "tool_name": "Edit", "tool_input": {"file_path": "isr.c", "content": "void f(){while(1){malloc(64);}}"}}
+        )
+        self.assertEqual(h2_res["decision"], "warn")
+        self.assertEqual(h2_res["findings"][0]["rule_id"], "R03")
+
+        # H6 injects RT_DISCIPLINE on deadline keywords
+        h6_res = h6_rt_reminder.evaluate({"hook_event_name": "UserPromptSubmit", "prompt": "check 500us deadline jitter"})
+        self.assertIn("RT_DISCIPLINE:", h6_res["injected_context"])
+
+        # Cursor beforeShellExecution blocks with permission="deny" and exit code 2
+        cur_payload = {"hook_event_name": "beforeShellExecution", "cursor_version": "3.34.23", "command": "sudo rm -rf /"}
+        cur_res = h3_pre_shell.evaluate(cur_payload)
+        cur_buf = io.StringIO()
+        with redirect_stdout(cur_buf):
+            cur_rc = _protocol.emit_hook_result(cur_payload, cur_res)
+        self.assertEqual(cur_rc, 2)
+        self.assertEqual(json.loads(cur_buf.getvalue().strip())["permission"], "deny")
+
+        # Windows vs WSL hook command formatting
+        self.assertTrue(build_hook_command("H1_session_start", "wsl").startswith("wsl.exe "))
+        self.assertTrue(build_hook_command("H1_session_start", "windows").startswith("python "))
+
+        # Install all 7 clients in a temp dir and validate client-native file paths
+        with tempfile.TemporaryDirectory() as tmp:
+            tpath = Path(tmp)
+            res = install_harness("all", host_os="wsl", dry_run=False, project_dir=tpath)
+            self.assertEqual(res["status"], "ok", res)
+            for rel in (
+                ".mcp.json",
+                ".claude/settings.json",
+                ".codex/config.toml",
+                ".codex/hooks.json",
+                ".vscode/mcp.json",
+                ".github/hooks/hooks.json",
+                ".cursor/mcp.json",
+                ".cursor/hooks.json",
+                ".agents/plugins/qnx-agentic-kit/plugin.json",
+                ".agents/plugins/qnx-agentic-kit/mcp_config.json",
+                ".agents/plugins/qnx-agentic-kit/hooks.json",
+                "opencode.json",
+                ".gemini/settings.json",
+            ):
+                self.assertTrue((tpath / rel).is_file(), f"Missing {rel}")
+            codex_hooks = json.loads((tpath / ".codex/hooks.json").read_text(encoding="utf-8"))
+            self.assertIn("SessionStart", codex_hooks["hooks"])
+            self.assertIn("PreToolUse", codex_hooks["hooks"])
+
 
 if __name__ == "__main__":
     unittest.main()
